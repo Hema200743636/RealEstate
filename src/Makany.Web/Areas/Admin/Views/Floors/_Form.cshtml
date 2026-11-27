@@ -1,0 +1,19 @@
+@model FloorFormViewModel
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input type="hidden" asp-for="Id" />
+<div class="form-grid">
+    <div>
+        <label asp-for="BuildingId"></label>
+        <select asp-for="BuildingId" asp-items="Model.Buildings" class="form-control"></select>
+        <span asp-validation-for="BuildingId" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="Number"></label>
+        <input asp-for="Number" class="form-control" type="number" min="0" />
+        <span asp-validation-for="Number" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" placeholder="Ground, First..." />
+    </div>
+</div>

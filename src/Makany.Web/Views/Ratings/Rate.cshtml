@@ -1,0 +1,34 @@
+@model RatingInputViewModel
+@{
+    ViewData["Title"] = "Rate your agent";
+    ViewData["Subtitle"] = "Your feedback helps the sales team improve.";
+}
+<div class="card" style="max-width:640px">
+    <form method="post" asp-action="Rate" class="stack">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="LeadId" />
+        <div>
+            <h2 class="mb-0">How was @(Model.AgentName ?? "your agent")?</h2>
+            <p class="muted">Lead: @Model.LeadName</p>
+        </div>
+        <div>
+            <label>Your rating</label>
+            <div class="rating-input">
+                @for (var i = 5; i >= 1; i--)
+                {
+                    <input type="radio" id="star-@i" name="Stars" value="@i" checked="@(Model.Stars == i)" />
+                    <label for="star-@i" title="@i star(s)">★</label>
+                }
+            </div>
+            <span asp-validation-for="Stars" class="field-error"></span>
+        </div>
+        <div>
+            <label asp-for="Comment"></label>
+            <textarea asp-for="Comment" class="form-control" placeholder="What went well? What could be better?"></textarea>
+        </div>
+        <div class="row">
+            <button type="submit" class="btn btn-primary">Submit rating</button>
+            <a class="btn btn-ghost" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</div>

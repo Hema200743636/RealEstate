@@ -1,0 +1,36 @@
+@model PaymentPlanFormViewModel
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input type="hidden" asp-for="Id" />
+<div class="form-grid">
+    <div class="full">
+        <label asp-for="UnitId"></label>
+        <select asp-for="UnitId" asp-items="Model.Units" class="form-control"></select>
+        <span asp-validation-for="UnitId" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" placeholder="10% down / 8 years" />
+        <span asp-validation-for="Name" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="DownPaymentPercent"></label>
+        <input asp-for="DownPaymentPercent" class="form-control" type="number" step="0.5" min="0" max="100" />
+    </div>
+    <div>
+        <label asp-for="Years"></label>
+        <input asp-for="Years" class="form-control" type="number" min="1" max="30" />
+    </div>
+    <div>
+        <label asp-for="Frequency"></label>
+        <select asp-for="Frequency" class="form-control">
+            @foreach (var frequency in Enum.GetValues<InstallmentFrequency>())
+            {
+                <option value="@frequency">@frequency.Label()</option>
+            }
+        </select>
+    </div>
+    <div>
+        <label asp-for="AnnualInterestRate"></label>
+        <input asp-for="AnnualInterestRate" class="form-control" type="number" step="0.1" min="0" max="100" />
+    </div>
+</div>

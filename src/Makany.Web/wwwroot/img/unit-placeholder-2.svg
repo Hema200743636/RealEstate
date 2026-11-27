@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Living room illustration">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F1FF"/><stop offset="1" stop-color="#E4DEFB"/></linearGradient>
+    <linearGradient id="sofa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6C5CE7"/><stop offset="1" stop-color="#4B3FC0"/></linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#wall)"/>
+  <rect y="360" width="800" height="140" fill="#D8D0F5"/>
+  <rect x="60" y="80" width="220" height="160" rx="10" fill="#FFFFFF" opacity=".85"/>
+  <rect x="72" y="92" width="196" height="136" rx="6" fill="#C9BFF3"/>
+  <circle cx="170" cy="160" r="34" fill="#FFFFFF" opacity=".7"/>
+  <rect x="330" y="250" width="380" height="110" rx="22" fill="url(#sofa)"/>
+  <rect x="330" y="300" width="380" height="60" rx="18" fill="#3E348F"/>
+  <rect x="300" y="286" width="40" height="94" rx="14" fill="#6C5CE7"/>
+  <rect x="700" y="286" width="40" height="94" rx="14" fill="#6C5CE7"/>
+  <rect x="380" y="190" width="120" height="70" rx="8" fill="#FFFFFF" opacity=".9"/>
+  <rect x="420" y="360" width="200" height="16" rx="8" fill="#FFFFFF" opacity=".6"/>
+  <ellipse cx="600" cy="400" rx="110" ry="18" fill="#B7A9EE" opacity=".6"/>
+  <text x="36" y="466" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#4A3FA0">Living room · demo image</text>
+</svg>

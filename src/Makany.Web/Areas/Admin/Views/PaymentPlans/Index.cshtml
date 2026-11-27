@@ -1,0 +1,45 @@
+@model List<PaymentPlan>
+@{
+    ViewData["Title"] = "Payment plans";
+    ViewData["Subtitle"] = "Down payment, duration and frequency per unit.";
+}
+<div class="card">
+    <div class="card-header">
+        <div><h2 class="card-title">@Model.Count plans</h2></div>
+        <div class="row">
+            <form method="get" asp-action="Index" class="row">
+                <input name="search" value="@ViewBag.Search" class="form-control" placeholder="Unit number" style="width:160px" />
+                <button type="submit" class="btn btn-outline btn-sm">Search</button>
+            </form>
+            <a class="btn btn-primary" asp-action="Create">New plan</a>
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table class="table">
+            <thead><tr><th>Unit</th><th>Plan</th><th class="num">Down %</th><th class="num">Years</th><th>Frequency</th><th class="actions"></th></tr></thead>
+            <tbody>
+            @foreach (var plan in Model)
+            {
+                <tr>
+                    <td>
+                        <div class="cell-title">@plan.Unit?.UnitType.Label() @plan.Unit?.UnitNumber</div>
+                        <div class="cell-sub">@plan.Unit?.Floor?.Building?.Project?.Name</div>
+                    </td>
+                    <td>@plan.Name</td>
+                    <td class="num">@plan.DownPaymentPercent.ToString("0.#")%</td>
+                    <td class="num">@plan.Years</td>
+                    <td>@plan.Frequency.Label()</td>
+                    <td class="actions">
+                        <a class="btn btn-outline btn-sm" asp-action="Edit" asp-route-id="@plan.Id">Edit</a>
+                        <form asp-action="Delete" method="post" style="display:inline" data-confirm="Remove this payment plan?">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@plan.Id" />
+                            <button type="submit" class="btn btn-ghost btn-sm">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

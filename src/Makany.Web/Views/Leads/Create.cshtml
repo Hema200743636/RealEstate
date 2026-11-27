@@ -1,0 +1,14 @@
+@model LeadFormViewModel
+@{
+    ViewData["Title"] = "New lead";
+    ViewData["Subtitle"] = "For a person who has no account yet. The lead can be linked to an account later.";
+}
+<div class="card" style="max-width:900px">
+    <form method="post" asp-action="Create" class="stack">
+        <partial name="_LeadForm" model="Model" />
+        <div class="row">
+            <button type="submit" class="btn btn-primary">Create lead</button>
+            <a class="btn btn-ghost" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</div>

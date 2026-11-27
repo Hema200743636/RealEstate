@@ -1,0 +1,57 @@
+@model List<FollowUp>
+@{
+    ViewData["Title"] = "My follow-ups";
+    ViewData["Subtitle"] = "Today's calls plus everything overdue.";
+    var today = (DateOnly)ViewBag.Today;
+    var overdue = Model.Where(f => f.NextFollowUpDate < today).ToList();
+    var dueToday = Model.Where(f => f.NextFollowUpDate == today).ToList();
+    var upcoming = Model.Where(f => f.NextFollowUpDate > today).ToList();
+}
+<div class="grid grid-3">
+    <div class="kpi tone-danger"><div class="label">Overdue</div><div class="value">@overdue.Count</div><div class="hint">Follow-up date passed</div></div>
+    <div class="kpi tone-warning"><div class="label">Today</div><div class="value">@dueToday.Count</div><div class="hint">Due today</div></div>
+    <div class="kpi tone-primary"><div class="label">Upcoming</div><div class="value">@upcoming.Count</div><div class="hint">Scheduled ahead</div></div>
+</div>
+
+@foreach (var group in new[] { ("Overdue", overdue), ("Due today", dueToday), ("Upcoming", upcoming) })
+{
+    <div class="card mt-2">
+        <div class="card-header">
+            <div>
+                <h2 class="card-title">@group.Item1</h2>
+                <p class="card-sub">@group.Item2.Count follow-up(s)</p>
+            </div>
+        </div>
+        @if (group.Item2.Count == 0)
+        {
+            <p class="muted mb-0">Nothing here. Good work.</p>
+        }
+        else
+        {
+            <div class="table-wrap">
+                <table class="table">
+                    <thead>
+                        <tr><th>Lead</th><th>Type</th><th>Last note</th><th>Due</th><th class="actions"></th></tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var followUp in group.Item2)
+                    {
+                        <tr>
+                            <td>
+                                <div class="cell-title">@followUp.Lead?.FullName</div>
+                                <div class="cell-sub">@followUp.Lead?.Phone</div>
+                            </td>
+                            <td><span class="chip">@followUp.Type.Label()</span></td>
+                            <td class="cell-sub" style="max-width:320px">@followUp.Notes</td>
+                            <td>@Ui.DayLabel(followUp.NextFollowUpDate!.Value)</td>
+                            <td class="actions">
+                                <a class="btn btn-outline btn-sm" asp-action="Details" asp-route-id="@followUp.LeadId">Open lead</a>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+}

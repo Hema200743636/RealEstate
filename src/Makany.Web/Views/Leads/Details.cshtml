@@ -1,0 +1,300 @@
+@model LeadDetailsViewModel
+@{
+    ViewData["Title"] = Model.Lead.FullName;
+    ViewData["Subtitle"] = $"Lead #{Model.Lead.Id} · created {Model.Lead.CreatedAt:dd MMM yyyy}";
+    var today = DateOnly.FromDateTime(DateTime.Now);
+}
+<div class="card">
+    <div class="row-between">
+        <div class="row" style="gap:14px">
+            <span class="avatar lg">@Ui.Initials(Model.Lead.FullName)</span>
+            <div>
+                <div class="row" style="gap:8px">
+                    <h2 class="mb-0">@Model.Lead.FullName</h2>
+                    <span class="@Ui.StatusClass(Model.Lead.Status)">@Model.Lead.Status.Label()</span>
+                    <span class="chip">@Model.Lead.Source.Label()</span>
+                </div>
+                <div class="muted small mt-1">
+                    @Model.Lead.Phone
+                    @if (!string.IsNullOrEmpty(Model.Lead.Email))
+                    {
+                        <span>· @Model.Lead.Email</span>
+                    }
+                    @if (Model.Lead.Customer is not null)
+                    {
+                        <span>· linked customer account</span>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <a class="btn btn-outline" asp-action="Edit" asp-route-id="@Model.Lead.Id">Edit lead</a>
+            @if (Model.CanAssign)
+            {
+                <form asp-action="Delete" method="post" data-confirm="Delete this lead? The history is kept but the lead is hidden.">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.Lead.Id" />
+                    <button type="submit" class="btn btn-ghost">Delete</button>
+                </form>
+            }
+        </div>
+    </div>
+
+    @if (Model.Lead.Status == LeadStatus.Lost && Model.Lead.LostReason is not null)
+    {
+        <div class="alert alert-danger mt-2 mb-0">
+            <svg class="icon"><use href="#i-alert" /></svg>
+            <span><strong>Lost:</strong> @Model.Lead.LostReason.Name @(string.IsNullOrWhiteSpace(Model.Lead.LostReasonNotes) ? "" : "· " + Model.Lead.LostReasonNotes)</span>
+        </div>
+    }
+
+    <div class="divider"></div>
+    <div class="grid grid-4">
+        <div class="spec"><div class="k">Assigned agent</div><div class="v">@(Model.Lead.AssignedAgent?.FullName ?? "Unassigned")</div></div>
+        <div class="spec"><div class="k">Status changed</div><div class="v">@(Model.Lead.StatusChangedAt is null ? "-" : Model.Lead.StatusChangedAt.Value.ToString("dd MMM yyyy"))</div></div>
+        <div class="spec"><div class="k">Open follow-up</div><div class="v">@(Model.FollowUps.Where(f => f.NextFollowUpDate is not null).OrderBy(f => f.NextFollowUpDate).Select(f => f.NextFollowUpDate).FirstOrDefault()?.ToString("dd MMM") ?? "-")</div></div>
+        <div class="spec"><div class="k">Customer rating</div><div class="v">@(Model.Rating is null ? "Not rated" : $"{Model.Rating.Stars}/5")</div></div>
+    </div>
+</div>
+
+<div class="grid grid-sidebar mt-2">
+    <div class="stack">
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">Timeline</h2>
+                    <p class="card-sub">Status changes, follow-ups, visits and notes.</p>
+                </div>
+            </div>
+            @if (Model.Activities.Count == 0)
+            {
+                <p class="muted mb-0">No activity recorded yet.</p>
+            }
+            else
+            {
+                <ul class="timeline">
+                    @foreach (var activity in Model.Activities)
+                    {
+                        <li>
+                            <span class="dot"></span>
+                            <div class="t-title">@activity.Title</div>
+                            <div class="t-meta">@activity.CreatedAt.ToString("dd MMM yyyy HH:mm") · @(activity.CreatedByName ?? "System")</div>
+                            @if (!string.IsNullOrWhiteSpace(activity.Description))
+                            {
+                                <div class="t-desc">@activity.Description</div>
+                            }
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">Follow-ups</h2>
+                    <p class="card-sub">Calls, meetings and next steps.</p>
+                </div>
+            </div>
+            @if (Model.FollowUps.Count == 0)
+            {
+                <p class="muted mb-0">No follow-ups logged yet.</p>
+            }
+            else
+            {
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead><tr><th>Type</th><th>Date</th><th>Notes</th><th>Next</th></tr></thead>
+                        <tbody>
+                        @foreach (var followUp in Model.FollowUps)
+                        {
+                            <tr>
+                                <td><span class="chip">@followUp.Type.Label()</span></td>
+                                <td>@followUp.DueDate.ToString("dd MMM yyyy")</td>
+                                <td class="cell-sub">@followUp.Notes</td>
+                                <td>
+                                    @if (followUp.NextFollowUpDate is null)
+                                    {
+                                        <span class="cell-sub">-</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge @(followUp.NextFollowUpDate < today ? "badge-danger" : "badge-info")">@Ui.DayLabel(followUp.NextFollowUpDate.Value)</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">Site visits</h2>
+                    <p class="card-sub">Visits booked for this lead.</p>
+                </div>
+            </div>
+            @if (Model.Visits.Count == 0)
+            {
+                <p class="muted mb-0">No visits booked yet.</p>
+            }
+            else
+            {
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead><tr><th>When</th><th>Project</th><th>Status</th></tr></thead>
+                        <tbody>
+                        @foreach (var visit in Model.Visits)
+                        {
+                            <tr>
+                                <td>@visit.VisitDate.ToString("dd MMM yyyy") · @visit.VisitTime.ToString("HH:mm")</td>
+                                <td>@visit.Project?.Name</td>
+                                <td><span class="@Ui.StatusClass(visit.Status)">@visit.Status.Label()</span></td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="stack">
+        <div class="card">
+            <h2 class="card-title">Change status</h2>
+            <form asp-action="ChangeStatus" method="post" class="stack mt-1" id="status-form">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="LeadId" value="@Model.Lead.Id" />
+                <div>
+                    <label>New status</label>
+                    <select name="Status" class="form-control" id="status-select">
+                        @foreach (var status in Model.Statuses)
+                        {
+                            <option value="@status" selected="@(Model.Lead.Status == status)">@status.Label()</option>
+                        }
+                    </select>
+                </div>
+                <div id="lost-fields" hidden="@(Model.Lead.Status != LeadStatus.Lost)">
+                    <label>Lost reason (required)</label>
+                    <select name="LostReasonId" class="form-control">
+                        <option value="">Choose a reason</option>
+                        @foreach (var reason in Model.LostReasons)
+                        {
+                            <option value="@reason.Id" selected="@(Model.Lead.LostReasonId == reason.Id)">@reason.Name</option>
+                        }
+                    </select>
+                    <label class="mt-1">Notes</label>
+                    <input name="LostReasonNotes" value="@Model.Lead.LostReasonNotes" class="form-control" placeholder="Why was the lead lost?" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Update status</button>
+            </form>
+        </div>
+
+        @if (Model.CanAssign)
+        {
+            <div class="card">
+                <h2 class="card-title">Assignment</h2>
+                <p class="card-sub">Exactly one agent owns this lead.</p>
+                <form asp-action="Assign" method="post" class="row mt-1">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="leadId" value="@Model.Lead.Id" />
+                    <select name="agentId" asp-items="Model.Agents" class="form-control" style="flex:1">
+                        <option value="">Unassigned</option>
+                    </select>
+                    <button type="submit" class="btn btn-outline btn-sm">Assign</button>
+                </form>
+            </div>
+        }
+
+        <div class="card">
+            <h2 class="card-title">Log a follow-up</h2>
+            <form asp-action="FollowUp" method="post" class="stack mt-1">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="LeadId" value="@Model.Lead.Id" />
+                <div class="grid grid-2" style="gap:10px">
+                    <div>
+                        <label>Type</label>
+                        <select name="Type" class="form-control">
+                            @foreach (var type in Enum.GetValues<FollowUpType>())
+                            {
+                                <option value="@type">@type.Label()</option>
+                            }
+                        </select>
+                    </div>
+                    <div>
+                        <label>Date</label>
+                        <input type="date" name="DueDate" value="@(today.ToString("yyyy-MM-dd"))" class="form-control" />
+                    </div>
+                </div>
+                <div>
+                    <label>Notes</label>
+                    <textarea name="Notes" class="form-control" placeholder="What was discussed?" required></textarea>
+                </div>
+                <div>
+                    <label>Next follow-up date</label>
+                    <input type="date" name="NextFollowUpDate" class="form-control" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Save follow-up</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title">Interested units</h2>
+            @if (Model.InterestedUnits.Count == 0)
+            {
+                <p class="muted mb-0">No units linked yet.</p>
+            }
+            else
+            {
+                <div class="stack mt-1">
+                    @foreach (var unit in Model.InterestedUnits)
+                    {
+                        <a class="row-between" asp-controller="Units" asp-action="Details" asp-route-id="@unit.Id">
+                            <span>
+                                <span class="cell-title">@unit.UnitType.Label() @unit.UnitNumber</span><br />
+                                <span class="cell-sub">@unit.Floor?.Building?.Project?.Name</span>
+                            </span>
+                            <span class="cell-title">@unit.Price.MoneyShort()</span>
+                        </a>
+                    }
+                </div>
+            }
+        </div>
+
+        @if (Model.Rating is not null)
+        {
+            <div class="card">
+                <h2 class="card-title">Customer rating</h2>
+                <div class="rating">@Ui.Stars(Model.Rating.Stars)</div>
+                <p class="small muted mb-0 mt-1">@(Model.Rating.Comment ?? "No comment")</p>
+                <p class="small muted mb-0">By @(Model.Rating.Customer?.FullName) · @Model.Rating.CreatedAt.ToString("dd MMM yyyy")</p>
+            </div>
+        }
+
+        <div class="card">
+            <h2 class="card-title">Add a note</h2>
+            <form asp-action="Note" method="post" class="stack mt-1">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="leadId" value="@Model.Lead.Id" />
+                <textarea name="note" class="form-control" placeholder="Anything worth remembering about this lead" required></textarea>
+                <button type="submit" class="btn btn-outline btn-sm">Add note</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            var select = document.getElementById('status-select');
+            var fields = document.getElementById('lost-fields');
+            if (!select || !fields) return;
+            function sync() { fields.hidden = select.value !== 'Lost'; }
+            select.addEventListener('change', sync);
+            sync();
+        })();
+    </script>
+}

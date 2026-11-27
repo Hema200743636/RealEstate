@@ -1,0 +1,9 @@
+@model KpiCard
+<div class="kpi tone-@Model.Tone">
+    <div class="label">@Model.Label</div>
+    <div class="value">@Model.Value</div>
+    @if (!string.IsNullOrEmpty(Model.Hint))
+    {
+        <div class="hint">@Model.Hint</div>
+    }
+</div>

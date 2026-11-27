@@ -1,0 +1,25 @@
+@model LostReasonFormViewModel
+@{
+    ViewData["Title"] = "New lost reason";
+}
+<div class="card" style="max-width:620px">
+    <form method="post" asp-action="Create" class="stack">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div>
+            <label asp-for="Name"></label>
+            <input asp-for="Name" class="form-control" placeholder="Price too high" />
+            <span asp-validation-for="Name" class="field-error"></span>
+        </div>
+        <div>
+            <label asp-for="SortOrder"></label>
+            <input asp-for="SortOrder" class="form-control" type="number" />
+        </div>
+        <div>
+            <label class="checkbox"><input asp-for="IsActive" /> Active</label>
+        </div>
+        <div class="row">
+            <button type="submit" class="btn btn-primary">Add reason</button>
+            <a class="btn btn-ghost" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</div>

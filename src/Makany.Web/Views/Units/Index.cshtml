@@ -1,0 +1,163 @@
+@model UnitSearchViewModel
+@{
+    ViewData["Title"] = "Find your unit";
+    ViewData["Subtitle"] = "Search across every project by price, area, rooms, type and delivery date.";
+    var query = new Dictionary<string, string?>
+    {
+        ["Location"] = Model.Location,
+        ["MinPrice"] = Model.MinPrice?.ToString(),
+        ["MaxPrice"] = Model.MaxPrice?.ToString(),
+        ["MinArea"] = Model.MinArea?.ToString(),
+        ["MaxArea"] = Model.MaxArea?.ToString(),
+        ["Bedrooms"] = Model.Bedrooms?.ToString(),
+        ["UnitType"] = Model.UnitType?.ToString(),
+        ["FinishingType"] = Model.FinishingType?.ToString(),
+        ["DeliveryBefore"] = Model.DeliveryBefore?.ToString("yyyy-MM-dd"),
+        ["Status"] = Model.Status?.ToString(),
+        ["Sort"] = Model.Sort
+    };
+    var pager = new PaginationModel
+    {
+        Page = Model.Results.Page,
+        TotalPages = Model.Results.TotalPages,
+        BasePath = Context.Request.Path,
+        Query = query
+    };
+}
+
+<div class="card">
+    <form method="get" asp-action="Index">
+        <div class="filters">
+            <div>
+                <label>Location</label>
+                <select name="Location" class="form-control">
+                    <option value="">All locations</option>
+                    @foreach (var location in Model.Locations)
+                    {
+                        <option value="@location" selected="@(Model.Location == location)">@location</option>
+                    }
+                </select>
+            </div>
+            <div>
+                <label>Price range (EGP)</label>
+                <div class="input-group">
+                    <input type="number" name="MinPrice" value="@Model.MinPrice" class="form-control" placeholder="Min" />
+                    <input type="number" name="MaxPrice" value="@Model.MaxPrice" class="form-control" placeholder="Max" />
+                </div>
+            </div>
+            <div>
+                <label>Area (m²)</label>
+                <div class="input-group">
+                    <input type="number" name="MinArea" value="@Model.MinArea" class="form-control" placeholder="Min" />
+                    <input type="number" name="MaxArea" value="@Model.MaxArea" class="form-control" placeholder="Max" />
+                </div>
+            </div>
+            <div>
+                <label>Bedrooms</label>
+                <select name="Bedrooms" class="form-control">
+                    <option value="">Any</option>
+                    @for (var i = 1; i <= 5; i++)
+                    {
+                        <option value="@i" selected="@(Model.Bedrooms == i)">@i+</option>
+                    }
+                </select>
+            </div>
+            <div>
+                <label>Unit type</label>
+                <select name="UnitType" class="form-control">
+                    <option value="">Any type</option>
+                    @foreach (var type in Enum.GetValues<UnitType>())
+                    {
+                        <option value="@type" selected="@(Model.UnitType == type)">@type.Label()</option>
+                    }
+                </select>
+            </div>
+            <div>
+                <label>Finishing</label>
+                <select name="FinishingType" class="form-control">
+                    <option value="">Any</option>
+                    @foreach (var finishing in Enum.GetValues<FinishingType>())
+                    {
+                        <option value="@finishing" selected="@(Model.FinishingType == finishing)">@finishing.Label()</option>
+                    }
+                </select>
+            </div>
+            <div>
+                <label>Delivery before</label>
+                <input type="date" name="DeliveryBefore" value="@(Model.DeliveryBefore?.ToString("yyyy-MM-dd"))" class="form-control" />
+            </div>
+            <div>
+                <label>Status</label>
+                <select name="Status" class="form-control">
+                    @foreach (var status in Enum.GetValues<UnitStatus>())
+                    {
+                        <option value="@status" selected="@(Model.Status == status)">@status.Label()</option>
+                    }
+                </select>
+            </div>
+            <div class="actions" style="grid-column: span 2">
+                <button type="submit" class="btn btn-primary">
+                    <svg class="icon"><use href="#i-search" /></svg> Search
+                </button>
+                <a class="btn btn-ghost" asp-action="Index">Reset</a>
+                @if (Model.CompareIds.Count > 0)
+                {
+                    <a class="btn btn-outline" asp-action="Compare">
+                        <svg class="icon"><use href="#i-compare" /></svg> Compare (@Model.CompareIds.Count)
+                    </a>
+                }
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="row-between mt-2">
+    <div>
+        <strong>@Model.Results.TotalCount</strong> units found
+        @if (Model.HasFilters)
+        {
+            <span class="muted">· filters applied</span>
+        }
+        else
+        {
+            <span class="muted">· only available units are shown by default</span>
+        }
+    </div>
+    <form method="get" asp-action="Index" class="row">
+        @foreach (var item in query.Where(q => q.Key != "Sort" && q.Key != "Page" && !string.IsNullOrEmpty(q.Value)))
+        {
+            <input type="hidden" name="@item.Key" value="@item.Value" />
+        }
+        <label class="mb-0 small muted">Sort</label>
+        <select name="Sort" class="form-control" style="width:auto" onchange="this.form.submit()">
+            <option value="newest" selected="@(Model.Sort == "newest")">Newest</option>
+            <option value="price_asc" selected="@(Model.Sort == "price_asc")">Price: low to high</option>
+            <option value="price_desc" selected="@(Model.Sort == "price_desc")">Price: high to low</option>
+            <option value="area_asc" selected="@(Model.Sort == "area_asc")">Area: small to large</option>
+            <option value="area_desc" selected="@(Model.Sort == "area_desc")">Area: large to small</option>
+            <option value="delivery" selected="@(Model.Sort == "delivery")">Delivery date</option>
+        </select>
+    </form>
+</div>
+
+@if (Model.Results.Count == 0)
+{
+    <div class="card mt-2">
+        <div class="empty">
+            <svg class="icon icon-lg"><use href="#i-search" /></svg>
+            <h3>No units match these filters</h3>
+            <p>Try widening the price range or removing the delivery date.</p>
+            <a class="btn btn-outline" asp-action="Index">Clear filters</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="grid grid-3 mt-2">
+        @foreach (var unit in Model.Results)
+        {
+            <partial name="_UnitCard" model="unit" />
+        }
+    </div>
+    <partial name="_Pagination" model="pager" />
+}

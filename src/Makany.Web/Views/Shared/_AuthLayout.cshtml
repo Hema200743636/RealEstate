@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Makany</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <partial name="_Icons" />
+    <div class="auth">
+        <aside class="auth-aside">
+            <a class="brand" asp-controller="Account" asp-action="Login">
+                <span class="brand-mark">E</span>
+                <span>Makany<small>Real estate sales platform</small></span>
+            </a>
+            <div>
+                <h2>Everything your sales team needs, in one place.</h2>
+                <p>Projects and units, a search customers actually enjoy, leads that never slip, site visits and dashboards that show what is really happening.</p>
+                <div class="auth-features">
+                    <div class="auth-feature"><span class="tick"><svg class="icon"><use href="#i-search" /></svg></span> Advanced unit search, favorites and comparison</div>
+                    <div class="auth-feature"><span class="tick"><svg class="icon"><use href="#i-users" /></svg></span> Lead pipeline with follow-ups and lost reasons</div>
+                    <div class="auth-feature"><span class="tick"><svg class="icon"><use href="#i-calendar" /></svg></span> Site visit booking and confirmation</div>
+                    <div class="auth-feature"><span class="tick"><svg class="icon"><use href="#i-chart" /></svg></span> Sales and manager dashboards</div>
+                </div>
+            </div>
+            <p class="small" style="color:#8F8FB5">ASP.NET Core MVC practice project · Customer, Sales, Manager and Admin roles</p>
+        </aside>
+        <main class="auth-main">
+            <div class="auth-card">
+                @{
+                    var success = TempData["Success"] as string;
+                    var error = TempData["Error"] as string;
+                    var info = TempData["Info"] as string;
+                }
+                @if (!string.IsNullOrEmpty(success))
+                {
+                    <div class="alert alert-success"><span>@success</span></div>
+                }
+                @if (!string.IsNullOrEmpty(error))
+                {
+                    <div class="alert alert-danger"><span>@error</span></div>
+                }
+                @if (!string.IsNullOrEmpty(info))
+                {
+                    <div class="alert alert-info"><span>@info</span></div>
+                }
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+</body>
+</html>

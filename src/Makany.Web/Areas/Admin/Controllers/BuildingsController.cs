@@ -1,0 +1,101 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using Makany.Data;
+using Makany.Domain.Common;
+using Makany.Domain.Entities;
+using Makany.Web.Services;
+using Makany.Web.ViewModels.Admin;
+
+namespace Makany.Web.Areas.Admin.Controllers;
+
+/// <summary>FR-10: Admin manages buildings inside a project.</summary>
+[Area("Admin")]
+[Authorize(Policy = Policies.AdminOnly)]
+public class BuildingsController : Controller
+{
+    private readonly MakanyDbContext _db;
+
+    public BuildingsController(MakanyDbContext db) => _db = db;
+
+    public async Task<IActionResult> Index(int? projectId, CancellationToken ct)
+    {
+        var query = _db.Buildings.AsNoTracking().Include(b => b.Project).Include(b => b.Floors).AsQueryable();
+        if (projectId.HasValue) query = query.Where(b => b.ProjectId == projectId.Value);
+
+        ViewBag.Projects = await ProjectListAsync(ct);
+        ViewBag.ProjectId = projectId;
+        return View(await query.OrderBy(b => b.Project!.Name).ThenBy(b => b.Name).ToListAsync(ct));
+    }
+
+    public async Task<IActionResult> Create(int? projectId, CancellationToken ct) =>
+        View(new BuildingFormViewModel { ProjectId = projectId ?? 0, Projects = await ProjectListAsync(ct) });
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create(BuildingFormViewModel model, CancellationToken ct)
+    {
+        if (!ModelState.IsValid)
+        {
+            model.Projects = await ProjectListAsync(ct);
+            return View(model);
+        }
+
+        _db.Buildings.Add(new Building { ProjectId = model.ProjectId, Name = model.Name.Trim() });
+        await _db.SaveChangesAsync(ct);
+        TempData["Success"] = "Building created.";
+        return RedirectToAction(nameof(Index), new { projectId = model.ProjectId });
+    }
+
+    public async Task<IActionResult> Edit(int id, CancellationToken ct)
+    {
+        var building = await _db.Buildings.AsNoTracking().FirstOrDefaultAsync(b => b.Id == id, ct);
+        if (building is null) return NotFound();
+
+        return View(new BuildingFormViewModel
+        {
+            Id = building.Id,
+            ProjectId = building.ProjectId,
+            Name = building.Name,
+            Projects = await ProjectListAsync(ct)
+        });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(BuildingFormViewModel model, CancellationToken ct)
+    {
+        if (!ModelState.IsValid)
+        {
+            model.Projects = await ProjectListAsync(ct);
+            return View(model);
+        }
+
+        var building = await _db.Buildings.FirstOrDefaultAsync(b => b.Id == model.Id, ct);
+        if (building is null) return NotFound();
+
+        building.ProjectId = model.ProjectId;
+        building.Name = model.Name.Trim();
+        await _db.SaveChangesAsync(ct);
+        TempData["Success"] = "Building updated.";
+        return RedirectToAction(nameof(Index), new { projectId = model.ProjectId });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Delete(int id, CancellationToken ct)
+    {
+        var building = await _db.Buildings.FirstOrDefaultAsync(b => b.Id == id, ct);
+        if (building is null) return NotFound();
+
+        building.SoftDelete();
+        await _db.SaveChangesAsync(ct);
+        TempData["Success"] = "Building deleted.";
+        return RedirectToAction(nameof(Index), new { projectId = building.ProjectId });
+    }
+
+    private async Task<List<SelectListItem>> ProjectListAsync(CancellationToken ct) =>
+        await _db.Projects.AsNoTracking().OrderBy(p => p.Name)
+            .Select(p => new SelectListItem(p.Name, p.Id.ToString())).ToListAsync(ct);
+}

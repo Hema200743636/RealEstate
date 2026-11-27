@@ -1,0 +1,67 @@
+@model VisitListViewModel
+@{
+    ViewData["Title"] = "My site visits";
+    ViewData["Subtitle"] = "Book a visit from any unit page, then track it here.";
+}
+<div class="grid grid-3">
+    <div class="kpi tone-primary"><div class="label">Upcoming</div><div class="value">@Model.UpcomingCount</div><div class="hint">Pending or confirmed</div></div>
+    <div class="kpi tone-info"><div class="label">Today</div><div class="value">@Model.TodayCount</div><div class="hint">Visits scheduled for today</div></div>
+    <div class="kpi"><div class="label">Total visits</div><div class="value">@Model.Visits.Count</div><div class="hint">All time</div></div>
+</div>
+
+<div class="card mt-2">
+    <div class="card-header">
+        <div>
+            <h2 class="card-title">Visit history</h2>
+            <p class="card-sub">Cancel a visit at least a day before if your plans change.</p>
+        </div>
+        <a class="btn btn-primary" asp-action="Book">
+            <svg class="icon"><use href="#i-plus" /></svg> Book a visit
+        </a>
+    </div>
+
+    @if (Model.Visits.Count == 0)
+    {
+        <div class="empty">
+            <svg class="icon icon-lg"><use href="#i-calendar" /></svg>
+            <h3>No visits yet</h3>
+            <p>Open a unit and choose "Book a site visit".</p>
+            <a class="btn btn-outline" asp-controller="Units" asp-action="Index">Find a unit</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr><th>When</th><th>Project</th><th>Unit</th><th>Agent</th><th>Status</th><th class="actions"></th></tr>
+                </thead>
+                <tbody>
+                @foreach (var visit in Model.Visits)
+                {
+                    <tr>
+                        <td>
+                            <div class="cell-title">@Ui.DayLabel(visit.VisitDate)</div>
+                            <div class="cell-sub">@visit.VisitTime.ToString("HH:mm")</div>
+                        </td>
+                        <td>@visit.Project?.Name</td>
+                        <td>@(visit.Unit is null ? "General visit" : $"{visit.Unit.UnitType.Label()} {visit.Unit.UnitNumber}")</td>
+                        <td>@(visit.AssignedAgent?.FullName ?? "To be assigned")</td>
+                        <td><span class="@Ui.StatusClass(visit.Status)">@visit.Status.Label()</span></td>
+                        <td class="actions">
+                            @if (visit.Status is VisitStatus.Pending or VisitStatus.Confirmed && visit.VisitDate >= DateOnly.FromDateTime(DateTime.Now))
+                            {
+                                <form asp-action="Cancel" method="post" data-confirm="Cancel this visit?">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@visit.Id" />
+                                    <button type="submit" class="btn btn-ghost btn-sm">Cancel</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

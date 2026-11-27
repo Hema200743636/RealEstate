@@ -1,0 +1,68 @@
+@model UnitFormViewModel
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input type="hidden" asp-for="Id" />
+<div class="form-grid">
+    <div class="full">
+        <label asp-for="FloorId"></label>
+        <select asp-for="FloorId" asp-items="Model.Floors" class="form-control"></select>
+        <span asp-validation-for="FloorId" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="UnitNumber"></label>
+        <input asp-for="UnitNumber" class="form-control" placeholder="A101" />
+        <span asp-validation-for="UnitNumber" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="UnitType"></label>
+        <select asp-for="UnitType" class="form-control">
+            @foreach (var type in Enum.GetValues<UnitType>())
+            {
+                <option value="@type">@type.Label()</option>
+            }
+        </select>
+    </div>
+    <div>
+        <label asp-for="FinishingType"></label>
+        <select asp-for="FinishingType" class="form-control">
+            @foreach (var finishing in Enum.GetValues<FinishingType>())
+            {
+                <option value="@finishing">@finishing.Label()</option>
+            }
+        </select>
+    </div>
+    <div>
+        <label asp-for="Status"></label>
+        <select asp-for="Status" class="form-control">
+            @foreach (var status in Enum.GetValues<UnitStatus>())
+            {
+                <option value="@status">@status.Label()</option>
+            }
+        </select>
+    </div>
+    <div>
+        <label asp-for="Price"></label>
+        <input asp-for="Price" class="form-control" type="number" step="1000" />
+        <span asp-validation-for="Price" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="Area"></label>
+        <input asp-for="Area" class="form-control" type="number" step="1" />
+        <span asp-validation-for="Area" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="Bedrooms"></label>
+        <input asp-for="Bedrooms" class="form-control" type="number" min="0" max="20" />
+    </div>
+    <div>
+        <label asp-for="Bathrooms"></label>
+        <input asp-for="Bathrooms" class="form-control" type="number" min="0" max="20" />
+    </div>
+    <div>
+        <label asp-for="DeliveryDate"></label>
+        <input asp-for="DeliveryDate" type="date" class="form-control" />
+    </div>
+    <div class="full">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+</div>

@@ -1,0 +1,142 @@
+@model ManagerDashboardViewModel
+@{
+    ViewData["Title"] = "Manager dashboard";
+    ViewData["Subtitle"] = "Team performance, projects and the visits coming up.";
+}
+<div class="card">
+    <form method="get" asp-action="Manager" class="row">
+        <div>
+            <label>From</label>
+            <input type="date" name="from" value="@Model.Filter.From?.ToString("yyyy-MM-dd")" class="form-control" />
+        </div>
+        <div>
+            <label>To</label>
+            <input type="date" name="to" value="@Model.Filter.To?.ToString("yyyy-MM-dd")" class="form-control" />
+        </div>
+        <div>
+            <label>Project</label>
+            <select name="projectId" asp-items="Model.Filter.Projects" class="form-control" style="width:auto">
+                <option value="">All projects</option>
+            </select>
+        </div>
+        <div class="actions" style="align-self:flex-end">
+            <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+            <a class="btn btn-ghost btn-sm" asp-action="Manager">Reset</a>
+        </div>
+        <span class="muted small" style="align-self:flex-end">@Model.Filter.RangeLabel</span>
+    </form>
+</div>
+
+<div class="grid grid-5 mt-2">
+    @foreach (var kpi in Model.Kpis)
+    {
+        <partial name="_KpiCard" model="kpi" />
+    }
+</div>
+
+<div class="card mt-2">
+    <div class="card-header">
+        <div>
+            <h2 class="card-title">Agent performance</h2>
+            <p class="card-sub">Leads, visits, closed deals and the customer rating.</p>
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr><th>Agent</th><th class="num">Leads</th><th class="num">Visits</th><th class="num">Won</th><th class="num">Lost</th><th class="num">Conversion</th><th>Rating</th></tr>
+            </thead>
+            <tbody>
+            @foreach (var agent in Model.AgentPerformance)
+            {
+                <tr>
+                    <td>
+                        <div class="row" style="gap:10px">
+                            <span class="avatar sm">@Ui.Initials(agent.AgentName)</span>
+                            <span class="cell-title">@agent.AgentName</span>
+                        </div>
+                    </td>
+                    <td class="num">@agent.Leads</td>
+                    <td class="num">@agent.Visits</td>
+                    <td class="num">@agent.Won</td>
+                    <td class="num">@agent.Lost</td>
+                    <td class="num">@Ui.Percent(agent.ConversionRate)</td>
+                    <td>
+                        @if (agent.AverageRating is null)
+                        {
+                            <span class="cell-sub">No ratings</span>
+                        }
+                        else
+                        {
+                            <span class="rating">@Ui.Stars((int)Math.Round(agent.AverageRating.Value))</span>
+                            <span class="cell-sub">@agent.AverageRating.Value.ToString("0.0") (@agent.RatingCount)</span>
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="grid grid-2 mt-2">
+    <div class="card">
+        <h2 class="card-title">Project performance</h2>
+        <div class="table-wrap mt-1">
+            <table class="table">
+                <thead><tr><th>Project</th><th class="num">Leads</th><th class="num">Visits</th><th class="num">Reserved</th><th class="num">Sold</th><th class="num">Sales value</th></tr></thead>
+                <tbody>
+                @foreach (var project in Model.ProjectPerformance)
+                {
+                    <tr>
+                        <td class="cell-title">@project.ProjectName</td>
+                        <td class="num">@project.Leads</td>
+                        <td class="num">@project.Visits</td>
+                        <td class="num">@project.ReservedUnits</td>
+                        <td class="num">@project.SoldUnits</td>
+                        <td class="num">@project.SalesValue.MoneyShort()</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="stack">
+        <div class="card">
+            <h2 class="card-title">Pipeline</h2>
+            <div class="mt-1">
+                @foreach (var bar in Model.StatusBreakdown)
+                {
+                    <div class="bar-row">
+                        <span>@bar.Status.Label()</span>
+                        <div class="bar"><span style="width:@(bar.Percent.ToString("0.#"))%"></span></div>
+                        <span class="mono">@bar.Count</span>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="card">
+            <h2 class="card-title">Next visits</h2>
+            @if (Model.UpcomingVisits.Count == 0)
+            {
+                <p class="muted mb-0">No visits booked.</p>
+            }
+            else
+            {
+                <div class="stack mt-1">
+                    @foreach (var visit in Model.UpcomingVisits)
+                    {
+                        <div class="row-between">
+                            <span>
+                                <span class="cell-title">@(visit.Customer?.FullName ?? "Customer")</span><br />
+                                <span class="cell-sub">@visit.Project?.Name · @visit.AssignedAgent?.FullName</span>
+                            </span>
+                            <span class="badge badge-info">@Ui.DayLabel(visit.VisitDate)</span>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

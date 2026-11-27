@@ -1,0 +1,62 @@
+@model RatingListViewModel
+@{
+    ViewData["Title"] = "Rate your sales agent";
+    ViewData["Subtitle"] = "After your deal is closed you can rate the agent who handled it.";
+}
+@if (Model.Items.Count == 0)
+{
+    <div class="card">
+        <div class="empty">
+            <svg class="icon icon-lg"><use href="#i-star" /></svg>
+            <h3>Nothing to rate yet</h3>
+            <p>Once a sales agent closes your request you can rate them here.</p>
+            <a class="btn btn-primary" asp-controller="Units" asp-action="Index">Browse units</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h2 class="card-title">Your requests</h2>
+                <p class="card-sub">@Model.PendingCount waiting for your rating.</p>
+            </div>
+        </div>
+        <div class="stack">
+            @foreach (var item in Model.Items)
+            {
+                <div class="row-between" style="padding:14px;border:1px solid var(--border);border-radius:12px">
+                    <div>
+                        <div class="row" style="gap:8px">
+                            <strong>@item.Lead.FullName</strong>
+                            <span class="@Ui.StatusClass(item.Lead.Status)">@item.Lead.Status.Label()</span>
+                        </div>
+                        <div class="muted small">Agent: @item.AgentName · updated @((item.Lead.StatusChangedAt ?? item.Lead.CreatedAt).ToString("dd MMM yyyy"))</div>
+                        @if (item.ExistingRating is not null)
+                        {
+                            <div class="mt-1">
+                                <span class="rating">@Ui.Stars(item.ExistingRating.Stars)</span>
+                                <span class="cell-sub">@(item.ExistingRating.Comment ?? "")</span>
+                            </div>
+                        }
+                    </div>
+                    <div>
+                        @if (item.CanRate)
+                        {
+                            <a class="btn btn-primary btn-sm" asp-action="Rate" asp-route-leadId="@item.Lead.Id">Rate agent</a>
+                        }
+                        else if (item.ExistingRating is not null)
+                        {
+                            <span class="badge badge-success">Rated</span>
+                        }
+                        else
+                        {
+                            <span class="cell-sub">Not closed yet</span>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}

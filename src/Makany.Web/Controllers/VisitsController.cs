@@ -1,0 +1,175 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using Makany.Data;
+using Makany.Domain.Common;
+using Makany.Domain.Entities;
+using Makany.Domain.Enums;
+using Makany.Web.Services;
+using Makany.Web.ViewModels.Visits;
+
+namespace Makany.Web.Controllers;
+
+[Authorize]
+public class VisitsController : Controller
+{
+    private readonly IVisitService _visits;
+    private readonly MakanyDbContext _db;
+    private readonly UserManager<ApplicationUser> _users;
+
+    public VisitsController(IVisitService visits, MakanyDbContext db, UserManager<ApplicationUser> users)
+    {
+        _visits = visits;
+        _db = db;
+        _users = users;
+    }
+
+    /// <summary>FR-34: a customer sees and cancels their own visits.</summary>
+    [Authorize(Roles = Roles.Customer)]
+    public async Task<IActionResult> Index(CancellationToken ct)
+    {
+        var userId = _users.GetUserId(User);
+        var visits = await _visits.ForCustomerAsync(userId!, ct);
+        var today = DateOnly.FromDateTime(DateTime.Now);
+        return View(new VisitListViewModel
+        {
+            Visits = visits,
+            IsStaff = false,
+            UpcomingCount = visits.Count(v => v.VisitDate >= today && v.Status is VisitStatus.Pending or VisitStatus.Confirmed),
+            TodayCount = visits.Count(v => v.VisitDate == today)
+        });
+    }
+
+    /// <summary>FR-32: book a site visit by choosing a project, date and time.</summary>
+    [Authorize(Roles = Roles.Customer)]
+    public async Task<IActionResult> Book(int? unitId, int? projectId, CancellationToken ct)
+    {
+        var vm = new VisitBookingViewModel();
+        await FillBookingListsAsync(vm, unitId, projectId, ct);
+        return View(vm);
+    }
+
+    [Authorize(Roles = Roles.Customer)]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Book(VisitBookingViewModel model, CancellationToken ct)
+    {
+        if (!ModelState.IsValid)
+        {
+            await FillBookingListsAsync(model, model.UnitId, model.ProjectId, ct);
+            return View(model);
+        }
+
+        var userId = _users.GetUserId(User)!;
+        var result = await _visits.BookAsync(userId, model, ct);
+        if (!result.Succeeded)
+        {
+            ModelState.AddModelError(string.Empty, result.Error!);
+            await FillBookingListsAsync(model, model.UnitId, model.ProjectId, ct);
+            return View(model);
+        }
+
+        TempData["Success"] = $"Your visit is booked for {model.VisitDate:dd MMM yyyy} at {model.VisitTime:HH:mm}. " +
+                              "A sales agent will confirm it.";
+        return RedirectToAction(nameof(Index));
+    }
+
+    [Authorize(Roles = Roles.Customer)]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Cancel(int id, string? reason, CancellationToken ct)
+    {
+        var userId = _users.GetUserId(User)!;
+        var result = await _visits.CancelAsync(id, userId, reason, ct);
+        TempData[result.Succeeded ? "Success" : "Error"] = result.Succeeded ? "Visit cancelled." : result.Error;
+        return RedirectToAction(nameof(Index));
+    }
+
+    /// <summary>FR-35: Sales see the visits of their leads and update the status.</summary>
+    [Authorize(Policy = Policies.Staff)]
+    public async Task<IActionResult> Manage(VisitStatus? status, DateOnly? from, DateOnly? to, CancellationToken ct)
+    {
+        var isSales = User.IsInRole(Roles.Sales) && !User.IsInRole(Roles.Manager) && !User.IsInRole(Roles.Admin);
+        var agentScope = isSales ? _users.GetUserId(User) : null;
+        var visits = await _visits.QueryAsync(status, from, to, agentScope, ct);
+        var today = DateOnly.FromDateTime(DateTime.Now);
+
+        return View(new VisitListViewModel
+        {
+            Visits = visits,
+            IsStaff = true,
+            Status = status,
+            From = from,
+            To = to,
+            UpcomingCount = visits.Count(v => v.VisitDate >= today && v.Status is VisitStatus.Pending or VisitStatus.Confirmed),
+            TodayCount = visits.Count(v => v.VisitDate == today)
+        });
+    }
+
+    [Authorize(Policy = Policies.Staff)]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> UpdateStatus(VisitStatusInputViewModel input, CancellationToken ct)
+    {
+        var privileged = User.IsInRole(Roles.Manager) || User.IsInRole(Roles.Admin);
+        var userId = _users.GetUserId(User)!;
+
+        if (!await _visits.CanManageAsync(input.VisitId, userId, privileged, ct))
+            return Forbid();
+
+        var user = await _users.GetUserAsync(User);
+        var result = await _visits.UpdateStatusAsync(input.VisitId, input.Status, input.Reason, userId,
+            user?.FullName ?? "Staff", ct);
+
+        TempData[result.Succeeded ? "Success" : "Error"] = result.Succeeded ? $"Visit marked {input.Status.Label()}." : result.Error;
+        return RedirectToAction(nameof(Manage));
+    }
+
+    /// <summary>Units of a project for the booking form (only available units, BR-07).</summary>
+    [Authorize(Roles = Roles.Customer)]
+    public async Task<IActionResult> UnitsForProject(int projectId, CancellationToken ct)
+    {
+        var units = await _db.Units.AsNoTracking()
+            .Where(u => u.Floor!.Building!.ProjectId == projectId && u.Status == UnitStatus.Available)
+            .OrderBy(u => (double)u.Price)
+            .Select(u => new { id = u.Id, text = $"{u.UnitType} {u.UnitNumber} - {u.Area:0} m² - {u.Price:N0} EGP" })
+            .ToListAsync(ct);
+        return Json(units);
+    }
+
+    private async Task FillBookingListsAsync(VisitBookingViewModel vm, int? unitId, int? projectId, CancellationToken ct)
+    {
+        vm.Projects = await _db.Projects.AsNoTracking().OrderBy(p => p.Name)
+            .Select(p => new SelectListItem(p.Name, p.Id.ToString()))
+            .ToListAsync(ct);
+
+        if (unitId.HasValue)
+        {
+            var unit = await _db.Units.AsNoTracking()
+                .Include(u => u.Floor!).ThenInclude(f => f.Building!).ThenInclude(b => b.Project)
+                .FirstOrDefaultAsync(u => u.Id == unitId.Value, ct);
+            if (unit is not null)
+            {
+                vm.UnitId = unit.Id;
+                vm.ProjectId = unit.Floor!.Building!.ProjectId;
+                vm.UnitName = $"{unit.UnitType} {unit.UnitNumber}";
+                vm.ProjectName = unit.Floor.Building.Project?.Name;
+            }
+        }
+        else if (projectId.HasValue)
+        {
+            vm.ProjectId = projectId.Value;
+        }
+
+        if (vm.ProjectId == 0 && vm.Projects.Count > 0)
+            vm.ProjectId = int.Parse(vm.Projects[0].Value!);
+
+        vm.Units = await _db.Units.AsNoTracking()
+            .Where(u => u.Floor!.Building!.ProjectId == vm.ProjectId && u.Status == UnitStatus.Available)
+            .OrderBy(u => (double)u.Price)
+            .Select(u => new SelectListItem($"{u.UnitType} {u.UnitNumber} - {u.Area:0} m²", u.Id.ToString()))
+            .ToListAsync(ct);
+    }
+}

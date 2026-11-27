@@ -1,0 +1,66 @@
+@model UserListViewModel
+@{
+    ViewData["Title"] = "Users";
+    ViewData["Subtitle"] = "Admin, Manager, Sales and Customer accounts.";
+}
+<div class="card">
+    <form method="get" asp-action="Index" class="filters mb-2">
+        <div>
+            <label>Search</label>
+            <input name="search" value="@Model.Search" class="form-control" placeholder="Name, email or phone" />
+        </div>
+        <div>
+            <label>Role</label>
+            <select name="role" asp-items="Model.Roles" class="form-control">
+                <option value="">All roles</option>
+            </select>
+        </div>
+        <div class="actions">
+            <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+            <a class="btn btn-ghost btn-sm" asp-action="Index">Reset</a>
+        </div>
+    </form>
+
+    <div class="card-header">
+        <div>
+            <h2 class="card-title">@Model.Users.Count users</h2>
+            <p class="card-sub">@Model.ActiveCount active · @Model.InactiveCount inactive</p>
+        </div>
+        <a class="btn btn-primary" asp-action="Create">New user</a>
+    </div>
+
+    <div class="table-wrap">
+        <table class="table">
+            <thead><tr><th>User</th><th>Role</th><th>Phone</th><th class="num">Leads</th><th class="num">Rating</th><th>Status</th><th class="actions"></th></tr></thead>
+            <tbody>
+            @foreach (var user in Model.Users)
+            {
+                <tr>
+                    <td>
+                        <div class="cell-user">
+                            <span class="avatar">@Ui.Initials(user.FullName)</span>
+                            <div>
+                                <div class="cell-title">@user.FullName</div>
+                                <div class="cell-sub">@user.Email</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="chip">@user.Role</span></td>
+                    <td class="cell-sub">@user.PhoneNumber</td>
+                    <td class="num">@(user.Role == Roles.Sales ? user.LeadCount.ToString() : "—")</td>
+                    <td class="num">@(user.AverageRating.HasValue ? user.AverageRating.Value.ToString("0.0") + " ★" : "—")</td>
+                    <td><span class="@(user.IsActive ? "badge badge-success" : "badge badge-muted")">@(user.IsActive ? "Active" : "Inactive")</span></td>
+                    <td class="actions">
+                        <a class="btn btn-outline btn-sm" asp-action="Edit" asp-route-id="@user.Id">Edit</a>
+                        <form asp-action="ToggleActive" method="post" style="display:inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@user.Id" />
+                            <button type="submit" class="btn btn-ghost btn-sm">@(user.IsActive ? "Deactivate" : "Activate")</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

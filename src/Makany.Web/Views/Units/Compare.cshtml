@@ -1,0 +1,84 @@
+@model CompareViewModel
+@{
+    ViewData["Title"] = "Compare units";
+    ViewData["Subtitle"] = "Side by side on price, area, rooms, finishing and payment plan.";
+    var rows = new (string Label, Func<Unit, string> Value)[]
+    {
+        ("Project", u => u.Floor?.Building?.Project?.Name ?? "-"),
+        ("Location", u => u.Floor?.Building?.Project?.Location ?? "-"),
+        ("Price", u => u.Price.Money()),
+        ("Area", u => u.Area.ToString("0") + " m²"),
+        ("Bedrooms", u => u.Bedrooms.ToString()),
+        ("Bathrooms", u => u.Bathrooms.ToString()),
+        ("Type", u => u.UnitType.Label()),
+        ("Finishing", u => u.FinishingType.Label()),
+        ("Status", u => u.Status.Label()),
+        ("Delivery", u => Ui.DateLabel(u.DeliveryDate)),
+        ("Payment plans", u => u.PaymentPlans.Any() ? string.Join(", ", u.PaymentPlans.Select(p => $"{p.DownPaymentPercent:0.#}% / {p.Years}y")) : "-")
+    };
+}
+
+@if (Model.Units.Count == 0)
+{
+    <div class="card">
+        <div class="empty">
+            <svg class="icon icon-lg"><use href="#i-compare" /></svg>
+            <h3>Nothing to compare yet</h3>
+            <p>Add 2 to 4 units from the search page.</p>
+            <a class="btn btn-primary" asp-controller="Units" asp-action="Index">Browse units</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="table-wrap">
+            <table class="table compare-table">
+                <thead>
+                    <tr>
+                        <th></th>
+                        @foreach (var unit in Model.Units)
+                        {
+                            <th>
+                                <div class="cell-title">@unit.UnitType.Label() @unit.UnitNumber</div>
+                                <div class="cell-sub">@unit.Floor?.Building?.Project?.Name</div>
+                                <form asp-action="RemoveFromCompare" method="post" class="mt-1">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@unit.Id" />
+                                    <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
+                                    <button type="submit" class="btn btn-ghost btn-sm">Remove</button>
+                                </form>
+                            </th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in rows)
+                    {
+                        <tr>
+                            <td>@row.Label</td>
+                            @foreach (var unit in Model.Units)
+                            {
+                                <td>@row.Value(unit)</td>
+                            }
+                        </tr>
+                    }
+                    <tr>
+                        <td></td>
+                        @foreach (var unit in Model.Units)
+                        {
+                            <td><a class="btn btn-primary btn-sm" asp-action="Details" asp-route-id="@unit.Id">Open unit</a></td>
+                        }
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="row mt-2">
+        <a class="btn btn-outline" asp-action="Index">Keep searching</a>
+        @if (Model.CanAddMore)
+        {
+            <span class="muted small">You can add @(4 - Model.Units.Count) more unit(s).</span>
+        }
+    </div>
+}

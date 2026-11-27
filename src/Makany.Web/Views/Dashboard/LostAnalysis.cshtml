@@ -1,0 +1,102 @@
+@model LostAnalysisViewModel
+@{
+    ViewData["Title"] = "Lost lead analysis";
+    ViewData["Subtitle"] = "Why leads are lost, grouped by reason.";
+}
+<div class="card">
+    <form method="get" asp-action="LostAnalysis" class="row">
+        <div>
+            <label>From</label>
+            <input type="date" name="from" value="@Model.Filter.From?.ToString("yyyy-MM-dd")" class="form-control" />
+        </div>
+        <div>
+            <label>To</label>
+            <input type="date" name="to" value="@Model.Filter.To?.ToString("yyyy-MM-dd")" class="form-control" />
+        </div>
+        <div>
+            <label>Project</label>
+            <select name="projectId" asp-items="Model.Filter.Projects" class="form-control" style="width:auto">
+                <option value="">All projects</option>
+            </select>
+        </div>
+        <div class="actions" style="align-self:flex-end">
+            <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+            <a class="btn btn-ghost btn-sm" asp-action="LostAnalysis">Reset</a>
+        </div>
+    </form>
+</div>
+
+<div class="grid grid-3 mt-2">
+    <div class="kpi tone-danger"><div class="label">Lost leads</div><div class="value">@Model.TotalLost</div><div class="hint">In the selected range</div></div>
+    <div class="kpi tone-warning"><div class="label">Reasons recorded</div><div class="value">@Model.Rows.Count</div><div class="hint">Distinct lost reasons</div></div>
+    <div class="kpi"><div class="label">Top reason</div><div class="value" style="font-size:1.2rem">@(Model.Rows.FirstOrDefault()?.Reason ?? "-")</div><div class="hint">@(Model.Rows.FirstOrDefault() is null ? "" : $"{Model.Rows[0].Count} lead(s)")</div></div>
+</div>
+
+<div class="grid grid-2 mt-2">
+    <div class="card">
+        <h2 class="card-title">By reason</h2>
+        @if (Model.Rows.Count == 0)
+        {
+            <p class="muted mb-0">No lost leads in this range.</p>
+        }
+        else
+        {
+            <div class="mt-1">
+                @foreach (var row in Model.Rows)
+                {
+                    <div class="bar-row">
+                        <span>@row.Reason</span>
+                        <div class="bar"><span style="width:@(row.Percent.ToString("0.#"))%"></span></div>
+                        <span class="mono">@row.Count</span>
+                    </div>
+                }
+            </div>
+            <div class="table-wrap mt-2">
+                <table class="table">
+                    <thead><tr><th>Reason</th><th class="num">Leads</th><th class="num">Share</th><th class="num">Value at risk</th></tr></thead>
+                    <tbody>
+                    @foreach (var row in Model.Rows)
+                    {
+                        <tr>
+                            <td class="cell-title">@row.Reason</td>
+                            <td class="num">@row.Count</td>
+                            <td class="num">@Ui.Percent(row.Percent)</td>
+                            <td class="num">@row.LostValue.MoneyShort()</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
+    <div class="card">
+        <h2 class="card-title">Recent lost leads</h2>
+        @if (Model.RecentLostLeads.Count == 0)
+        {
+            <p class="muted mb-0">Nothing to show.</p>
+        }
+        else
+        {
+            <div class="table-wrap mt-1">
+                <table class="table">
+                    <thead><tr><th>Lead</th><th>Reason</th><th>Agent</th><th class="actions"></th></tr></thead>
+                    <tbody>
+                    @foreach (var lead in Model.RecentLostLeads)
+                    {
+                        <tr>
+                            <td>
+                                <div class="cell-title">@lead.FullName</div>
+                                <div class="cell-sub">@lead.Phone</div>
+                            </td>
+                            <td class="cell-sub">@(lead.LostReason?.Name ?? "-")</td>
+                            <td class="cell-sub">@(lead.AssignedAgent?.FullName ?? "-")</td>
+                            <td class="actions"><a class="btn btn-outline btn-sm" asp-controller="Leads" asp-action="Details" asp-route-id="@lead.Id">Open</a></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

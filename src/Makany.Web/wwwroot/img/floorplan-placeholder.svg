@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" role="img" aria-label="Floor plan">
+  <rect width="800" height="560" fill="#FCFBFF"/>
+  <rect x="40" y="40" width="720" height="480" fill="#FFFFFF" stroke="#241F52" stroke-width="6"/>
+  <g stroke="#241F52" stroke-width="4" fill="none">
+    <line x1="420" y1="40" x2="420" y2="300"/>
+    <line x1="40" y1="300" x2="760" y2="300"/>
+    <line x1="560" y1="300" x2="560" y2="520"/>
+  </g>
+  <g font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#4A3FA0">
+    <text x="150" y="170">Living Room</text>
+    <text x="480" y="170">Master Bedroom</text>
+    <text x="150" y="420">Kitchen</text>
+    <text x="620" y="420">Balcony</text>
+  </g>
+  <g font-family="Inter, Segoe UI, sans-serif" font-size="15" fill="#8A8AA3">
+    <text x="150" y="196">28 m²</text><text x="480" y="196">22 m²</text>
+    <text x="150" y="446">14 m²</text><text x="620" y="446">9 m²</text>
+  </g>
+  <g fill="#6C5CE7" opacity=".18">
+    <rect x="120" y="90" width="220" height="150" rx="8"/>
+    <rect x="450" y="90" width="240" height="150" rx="8"/>
+    <rect x="100" y="340" width="240" height="140" rx="8"/>
+    <rect x="590" y="340" width="150" height="140" rx="8"/>
+  </g>
+  <text x="40" y="30" font-family="Inter, Segoe UI, sans-serif" font-size="14" fill="#8A8AA3">Click a room below to open its 360° scene</text>
+</svg>

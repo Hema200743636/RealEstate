@@ -1,0 +1,273 @@
+erDiagram
+    AspNetRoles ||--o{ AspNetRoleClaims : "RoleId"
+    AspNetUsers ||--o{ AspNetUserClaims : "UserId"
+    AspNetUsers ||--o{ AspNetUserLogins : "UserId"
+    AspNetRoles ||--o{ AspNetUserRoles : "RoleId"
+    AspNetUsers ||--o{ AspNetUserRoles : "UserId"
+    AspNetUsers ||--o{ AspNetUserTokens : "UserId"
+    AspNetUsers ||--o{ Notifications : "UserId"
+    AspNetUsers ||--o{ Leads : "AssignedAgentId"
+    AspNetUsers ||--o{ Leads : "CustomerId"
+    LostReasons ||--o{ Leads : "LostReasonId"
+    Projects ||--o{ Buildings : "ProjectId"
+    AspNetUsers ||--o{ AgentRatings : "AgentId"
+    AspNetUsers ||--o{ AgentRatings : "CustomerId"
+    Leads ||--o{ AgentRatings : "LeadId"
+    Leads ||--o{ FollowUps : "LeadId"
+    Leads ||--o{ LeadActivities : "LeadId"
+    Buildings ||--o{ Floors : "BuildingId"
+    Floors ||--o{ Units : "FloorId"
+    AspNetUsers ||--o{ Favorites : "CustomerId"
+    Units ||--o{ Favorites : "UnitId"
+    Leads ||--o{ LeadInterests : "LeadId"
+    Units ||--o{ LeadInterests : "UnitId"
+    Units ||--o{ PaymentPlans : "UnitId"
+    AspNetUsers ||--o{ SiteVisits : "AssignedAgentId"
+    AspNetUsers ||--o{ SiteVisits : "CustomerId"
+    Leads ||--o{ SiteVisits : "LeadId"
+    Projects ||--o{ SiteVisits : "ProjectId"
+    Units ||--o{ SiteVisits : "UnitId"
+    Projects ||--o{ UnitMedia : "ProjectId"
+    Units ||--o{ UnitMedia : "UnitId"
+
+    AspNetRoles {
+        nvarchar_450 Id PK
+        nvarchar_256 Name
+        nvarchar_256 NormalizedName
+        nvarchar_max ConcurrencyStamp
+    }
+    AspNetUsers {
+        nvarchar_450 Id PK
+        nvarchar_120 FullName
+        bit IsActive
+        datetime2 CreatedAt
+        datetime2 DeactivatedAt
+        nvarchar_256 UserName
+        nvarchar_256 NormalizedUserName
+        nvarchar_256 Email
+        nvarchar_256 NormalizedEmail
+        bit EmailConfirmed
+        nvarchar_max PasswordHash
+        nvarchar_max SecurityStamp
+        nvarchar_max ConcurrencyStamp
+        nvarchar_450 PhoneNumber
+        bit PhoneNumberConfirmed
+        bit TwoFactorEnabled
+        datetimeoffset LockoutEnd
+        bit LockoutEnabled
+        int AccessFailedCount
+    }
+    LostReasons {
+        int Id PK
+        nvarchar_80 Name
+        bit IsActive
+        int SortOrder
+    }
+    Projects {
+        int Id PK
+        nvarchar_120 Name
+        nvarchar_120 Location
+        nvarchar_200 Address
+        nvarchar_2000 Description
+        date DeliveryDate
+        bit IsDeleted
+        datetime2 DeletedAt
+        datetime2 CreatedAt
+        datetime2 UpdatedAt
+        nvarchar_max CreatedById
+        nvarchar_max UpdatedById
+    }
+    AspNetRoleClaims {
+        int Id PK
+        nvarchar_450 RoleId FK
+        nvarchar_max ClaimType
+        nvarchar_max ClaimValue
+    }
+    AspNetUserClaims {
+        int Id PK
+        nvarchar_450 UserId FK
+        nvarchar_max ClaimType
+        nvarchar_max ClaimValue
+    }
+    AspNetUserLogins {
+        nvarchar_450 LoginProvider PK
+        nvarchar_450 ProviderKey PK
+        nvarchar_max ProviderDisplayName
+        nvarchar_450 UserId FK
+    }
+    AspNetUserRoles {
+        nvarchar_450 UserId PK,FK
+        nvarchar_450 RoleId PK,FK
+    }
+    AspNetUserTokens {
+        nvarchar_450 UserId PK,FK
+        nvarchar_450 LoginProvider PK
+        nvarchar_450 Name PK
+        nvarchar_max Value
+    }
+    Notifications {
+        int Id PK
+        nvarchar_450 UserId FK
+        nvarchar_150 Title
+        nvarchar_1000 Message
+        nvarchar_300 Url
+        bit IsRead
+        datetime2 CreatedAt
+        datetime2 ReadAt
+    }
+    Leads {
+        int Id PK
+        nvarchar_120 FullName
+        nvarchar_30 Phone
+        nvarchar_200 Email
+        int Source
+        int Status
+        nvarchar_450 AssignedAgentId FK
+        nvarchar_450 CustomerId FK
+        nvarchar_2000 Notes
+        int LostReasonId FK
+        nvarchar_1000 LostReasonNotes
+        datetime2 StatusChangedAt
+        bit IsDeleted
+        datetime2 DeletedAt
+        datetime2 CreatedAt
+        datetime2 UpdatedAt
+        nvarchar_max CreatedById
+        nvarchar_max UpdatedById
+    }
+    Buildings {
+        int Id PK
+        int ProjectId FK
+        nvarchar_80 Name
+        bit IsDeleted
+        datetime2 DeletedAt
+        datetime2 CreatedAt
+        datetime2 UpdatedAt
+        nvarchar_max CreatedById
+        nvarchar_max UpdatedById
+    }
+    AgentRatings {
+        int Id PK
+        int LeadId FK
+        nvarchar_450 CustomerId FK
+        nvarchar_450 AgentId FK
+        int Stars
+        nvarchar_1000 Comment
+        datetime2 CreatedAt
+    }
+    FollowUps {
+        int Id PK
+        int LeadId FK
+        int Type
+        date DueDate
+        nvarchar_2000 Notes
+        date NextFollowUpDate
+        bit IsCompleted
+        datetime2 CompletedAt
+        datetime2 CreatedAt
+        datetime2 UpdatedAt
+        nvarchar_max CreatedById
+        nvarchar_max UpdatedById
+    }
+    LeadActivities {
+        int Id PK
+        int LeadId FK
+        int Type
+        nvarchar_300 Title
+        nvarchar_2000 Description
+        int OldStatus
+        int NewStatus
+        datetime2 CreatedAt
+        nvarchar_max CreatedById
+        nvarchar_max CreatedByName
+    }
+    Floors {
+        int Id PK
+        int BuildingId FK
+        int Number
+        nvarchar_80 Name
+        bit IsDeleted
+        datetime2 DeletedAt
+        datetime2 CreatedAt
+        datetime2 UpdatedAt
+        nvarchar_max CreatedById
+        nvarchar_max UpdatedById
+    }
+    Units {
+        int Id PK
+        int FloorId FK
+        nvarchar_30 UnitNumber
+        int UnitType
+        int FinishingType
+        int Status
+        decimal_18_2 Price
+        decimal_10_2 Area
+        int Bedrooms
+        int Bathrooms
+        date DeliveryDate
+        nvarchar_2000 Description
+        bit IsDeleted
+        datetime2 DeletedAt
+        datetime2 CreatedAt
+        datetime2 UpdatedAt
+        nvarchar_max CreatedById
+        nvarchar_max UpdatedById
+    }
+    Favorites {
+        int Id PK
+        nvarchar_450 CustomerId FK
+        int UnitId FK
+        datetime2 CreatedAt
+    }
+    LeadInterests {
+        int Id PK
+        int LeadId FK
+        int UnitId FK
+        datetime2 CreatedAt
+    }
+    PaymentPlans {
+        int Id PK
+        int UnitId FK
+        nvarchar_80 Name
+        decimal_5_2 DownPaymentPercent
+        int Years
+        int Frequency
+        decimal_5_2 AnnualInterestRate
+        datetime2 CreatedAt
+        datetime2 UpdatedAt
+        nvarchar_max CreatedById
+        nvarchar_max UpdatedById
+    }
+    SiteVisits {
+        int Id PK
+        int LeadId FK
+        nvarchar_450 CustomerId FK
+        int ProjectId FK
+        int UnitId FK
+        date VisitDate
+        time VisitTime
+        int Status
+        nvarchar_1000 Notes
+        nvarchar_450 AssignedAgentId FK
+        datetime2 CancelledAt
+        nvarchar_max CancelReason
+        datetime2 CreatedAt
+        datetime2 UpdatedAt
+        nvarchar_max CreatedById
+        nvarchar_max UpdatedById
+    }
+    UnitMedia {
+        int Id PK
+        int UnitId FK
+        int ProjectId FK
+        int MediaType
+        nvarchar_500 Url
+        nvarchar_120 Title
+        bit IsCover
+        int SortOrder
+        bigint FileSizeBytes
+        datetime2 CreatedAt
+        datetime2 UpdatedAt
+        nvarchar_max CreatedById
+        nvarchar_max UpdatedById
+    }

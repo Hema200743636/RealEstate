@@ -1,0 +1,99 @@
+@model MediaListViewModel
+@{
+    ViewData["Title"] = "Media";
+    ViewData["Subtitle"] = "Images, videos, floor plans and 360° tours.";
+}
+<div class="card">
+    <form method="get" asp-action="Index" class="row mb-2">
+        <div>
+            <label>Project</label>
+            <select name="projectId" asp-items="Model.Projects" class="form-control" style="width:auto">
+                <option value="">All projects</option>
+            </select>
+        </div>
+        <div>
+            <label>Unit</label>
+            <select name="unitId" asp-items="Model.Units" class="form-control" style="width:auto">
+                <option value="">All units</option>
+            </select>
+        </div>
+        <div class="actions" style="align-self:flex-end">
+            <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+            <a class="btn btn-ghost btn-sm" asp-action="Index">Reset</a>
+        </div>
+    </form>
+
+    <div class="card-header">
+        <div>
+            <h2 class="card-title">@Model.Items.Count media items</h2>
+            <p class="card-sub">@(Model.OwnerLabel ?? "All owners")</p>
+        </div>
+        <a class="btn btn-primary" asp-action="Upload" asp-route-unitId="@Model.UnitId" asp-route-projectId="@Model.ProjectId">Upload media</a>
+    </div>
+
+    @if (Model.Items.Count == 0)
+    {
+        <div class="empty">
+            <svg class="icon icon-lg"><use href="#i-image" /></svg>
+            <h3>No media yet</h3>
+            <p>Upload an image or a 360° scene for a unit or a project.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="table">
+                <thead><tr><th></th><th>Type</th><th>Owner</th><th>Title</th><th class="num">Order</th><th class="actions"></th></tr></thead>
+                <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td>
+                            @if (item.MediaType == MediaType.Image || item.MediaType == MediaType.FloorPlan)
+                            {
+                                <img src="@item.Url" alt="" style="width:64px;height:46px;object-fit:cover;border-radius:8px" />
+                            }
+                            else
+                            {
+                                <span class="chip">@item.MediaType.Label()</span>
+                            }
+                        </td>
+                        <td>@item.MediaType.Label()</td>
+                        <td class="cell-sub">@(item.Unit is null ? item.Project?.Name : $"{item.Unit.UnitType.Label()} {item.Unit.UnitNumber}")</td>
+                        <td>@item.Title @(item.IsCover ? "(cover)" : "")</td>
+                        <td class="num">@item.SortOrder</td>
+                        <td class="actions">
+                            <form asp-action="Move" method="post" style="display:inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <input type="hidden" name="direction" value="-1" />
+                                <button type="submit" class="btn btn-ghost btn-sm">↑</button>
+                            </form>
+                            <form asp-action="Move" method="post" style="display:inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <input type="hidden" name="direction" value="1" />
+                                <button type="submit" class="btn btn-ghost btn-sm">↓</button>
+                            </form>
+                            @if (!item.IsCover)
+                            {
+                                <form asp-action="SetCover" method="post" style="display:inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <button type="submit" class="btn btn-ghost btn-sm">Set cover</button>
+                                </form>
+                            }
+                            <a class="btn btn-outline btn-sm" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                            <form asp-action="Delete" method="post" style="display:inline" data-confirm="Delete this media item?">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <button type="submit" class="btn btn-ghost btn-sm">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

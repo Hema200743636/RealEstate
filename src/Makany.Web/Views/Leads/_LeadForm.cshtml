@@ -1,0 +1,54 @@
+@model LeadFormViewModel
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input type="hidden" asp-for="Id" />
+<div class="form-grid">
+    <div>
+        <label asp-for="FullName"></label>
+        <input asp-for="FullName" class="form-control" placeholder="Full name" />
+        <span asp-validation-for="FullName" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="Phone"></label>
+        <input asp-for="Phone" class="form-control" placeholder="+201001234567" />
+        <span asp-validation-for="Phone" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="Email"></label>
+        <input asp-for="Email" class="form-control" placeholder="Optional" />
+        <span asp-validation-for="Email" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="Source"></label>
+        <select asp-for="Source" class="form-control">
+            @foreach (var source in Enum.GetValues<LeadSource>())
+            {
+                <option value="@source">@source.Label()</option>
+            }
+        </select>
+    </div>
+    @if (Model.CanAssign)
+    {
+        <div>
+            <label asp-for="AssignedAgentId"></label>
+            <select asp-for="AssignedAgentId" asp-items="Model.Agents" class="form-control">
+                <option value="">Unassigned</option>
+            </select>
+        </div>
+    }
+    <div class="full">
+        <label asp-for="Notes"></label>
+        <textarea asp-for="Notes" class="form-control" placeholder="Budget, preferred area, anything useful"></textarea>
+    </div>
+    <div class="full">
+        <label>Interested units</label>
+        <select name="SelectedUnitIds" multiple size="8" class="form-control">
+            @foreach (var unit in Model.AvailableUnits)
+            {
+                <option value="@unit.Id" selected="@Model.SelectedUnitIds.Contains(unit.Id)">
+                    @unit.Floor?.Building?.Project?.Name · @unit.UnitType.Label() @unit.UnitNumber · @unit.Area.ToString("0") m² · @unit.Price.MoneyShort()
+                </option>
+            }
+        </select>
+        <div class="hint">Hold Ctrl (or Cmd) to select more than one unit.</div>
+    </div>
+</div>

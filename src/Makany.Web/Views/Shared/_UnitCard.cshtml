@@ -1,0 +1,47 @@
+@model UnitCardViewModel
+<div class="unit-card">
+    <div class="unit-media">
+        <a asp-controller="Units" asp-action="Details" asp-route-id="@Model.Id">
+            <img src="@(Model.CoverImageUrl ?? "/img/unit-placeholder-1.svg")" alt="@Model.ProjectName unit @Model.UnitNumber" loading="lazy" />
+        </a>
+        <span class="@Ui.StatusClass(Model.Status)">@Model.Status.Label()</span>
+        @if (User.IsInRole(Roles.Customer))
+        {
+            <form asp-controller="Favorites" asp-action="Toggle" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="unitId" value="@Model.Id" />
+                <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
+                <button type="submit" class="fav @(Model.IsFavorite ? "on" : "")" title="@(Model.IsFavorite ? "Remove from favorites" : "Save to favorites")">
+                    <svg class="icon"><use href="#i-heart" /></svg>
+                </button>
+            </form>
+        }
+    </div>
+    <div class="unit-body">
+        <div class="row-between">
+            <span class="unit-price">@Model.Price.MoneyShort()</span>
+            <span class="chip">@Model.Area.ToString("0") m²</span>
+        </div>
+        <a class="unit-title" asp-controller="Units" asp-action="Details" asp-route-id="@Model.Id">@Model.UnitType.Label() @Model.UnitNumber</a>
+        <div class="unit-loc">@Model.ProjectName · @Model.Location</div>
+        <div class="unit-specs">
+            <span><svg class="icon"><use href="#i-bed" /></svg> @Model.Bedrooms beds</span>
+            <span><svg class="icon"><use href="#i-bath" /></svg> @Model.Bathrooms baths</span>
+            <span><svg class="icon"><use href="#i-tag" /></svg> @Model.FinishingType.Label()</span>
+        </div>
+        <div class="row" style="margin-top:10px">
+            <a class="btn btn-outline btn-sm" asp-controller="Units" asp-action="Details" asp-route-id="@Model.Id">View unit</a>
+            @if (User.IsInRole(Roles.Customer))
+            {
+                <form asp-controller="Units" asp-action="AddToCompare" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
+                    <button type="submit" class="btn btn-ghost btn-sm" disabled="@Model.IsCompared">
+                        @(Model.IsCompared ? "In compare" : "Compare")
+                    </button>
+                </form>
+            }
+        </div>
+    </div>
+</div>

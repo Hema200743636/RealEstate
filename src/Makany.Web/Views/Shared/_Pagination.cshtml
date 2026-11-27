@@ -1,0 +1,33 @@
+@model PaginationModel
+@if (Model.TotalPages > 1)
+{
+    <nav class="pagination" aria-label="Pagination">
+        @if (Model.HasPrevious)
+        {
+            <a href="@Model.Link(Model.Page - 1)">‹</a>
+        }
+        else
+        {
+            <span class="disabled">‹</span>
+        }
+        @for (var i = 1; i <= Model.TotalPages; i++)
+        {
+            if (i == Model.Page)
+            {
+                <span class="current">@i</span>
+            }
+            else
+            {
+                <a href="@Model.Link(i)">@i</a>
+            }
+        }
+        @if (Model.HasNext)
+        {
+            <a href="@Model.Link(Model.Page + 1)">›</a>
+        }
+        else
+        {
+            <span class="disabled">›</span>
+        }
+    </nav>
+}

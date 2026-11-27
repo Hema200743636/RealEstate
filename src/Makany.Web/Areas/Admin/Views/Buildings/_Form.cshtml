@@ -1,0 +1,15 @@
+@model BuildingFormViewModel
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input type="hidden" asp-for="Id" />
+<div class="form-grid">
+    <div>
+        <label asp-for="ProjectId"></label>
+        <select asp-for="ProjectId" asp-items="Model.Projects" class="form-control"></select>
+        <span asp-validation-for="ProjectId" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" placeholder="Building A" />
+        <span asp-validation-for="Name" class="field-error"></span>
+    </div>
+</div>

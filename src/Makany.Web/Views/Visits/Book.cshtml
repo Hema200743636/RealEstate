@@ -1,0 +1,69 @@
+@model VisitBookingViewModel
+@{
+    ViewData["Title"] = "Book a site visit";
+    ViewData["Subtitle"] = "Choose the project, date and time. A sales agent will confirm it.";
+}
+<div class="grid grid-sidebar">
+    <div class="card">
+        <form method="post" asp-action="Book" class="stack" id="visit-form" data-units-url="@Url.Action("UnitsForProject", "Visits")">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            @if (!string.IsNullOrEmpty(Model.UnitName))
+            {
+                <div class="alert alert-info">
+                    <svg class="icon"><use href="#i-home" /></svg>
+                    <span>You are booking a visit for <strong>@Model.UnitName</strong> in @Model.ProjectName.</span>
+                </div>
+            }
+            <div>
+                <label asp-for="ProjectId">Project</label>
+                <select asp-for="ProjectId" asp-items="Model.Projects" class="form-control" id="project-select">
+                    <option value="">Choose a project</option>
+                </select>
+                <span asp-validation-for="ProjectId" class="field-error"></span>
+            </div>
+            <div>
+                <label asp-for="UnitId">Unit (optional)</label>
+                <select asp-for="UnitId" asp-items="Model.Units" class="form-control" id="unit-select">
+                    <option value="">General visit (no specific unit)</option>
+                </select>
+                <div class="hint">Only available units are listed. Reserved and sold units cannot be visited.</div>
+            </div>
+            <div class="grid grid-2" style="gap:12px">
+                <div>
+                    <label asp-for="VisitDate">Date</label>
+                    <input asp-for="VisitDate" type="date" class="form-control" min="@(DateOnly.FromDateTime(DateTime.Now).ToString("yyyy-MM-dd"))" />
+                    <span asp-validation-for="VisitDate" class="field-error"></span>
+                </div>
+                <div>
+                    <label asp-for="VisitTime">Time</label>
+                    <input asp-for="VisitTime" type="time" class="form-control" />
+                    <span asp-validation-for="VisitTime" class="field-error"></span>
+                </div>
+            </div>
+            <div>
+                <label asp-for="Notes">Notes (optional)</label>
+                <textarea asp-for="Notes" class="form-control" placeholder="Anything the agent should know before the visit?"></textarea>
+            </div>
+            <div class="row">
+                <button type="submit" class="btn btn-primary btn-lg">Confirm booking</button>
+                <a class="btn btn-ghost" asp-action="Index">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="stack">
+        <div class="card">
+            <h2 class="card-title">How it works</h2>
+            <ol class="muted small" style="padding-left:18px">
+                <li>Pick a project and, if you like, a specific unit.</li>
+                <li>Choose a date and time in the future.</li>
+                <li>A sales agent confirms the visit and calls you.</li>
+                <li>The visit appears in "My visits" where you can cancel it.</li>
+            </ol>
+        </div>
+        <div class="card">
+            <h2 class="card-title">Good to know</h2>
+            <p class="small muted mb-0">Booking a visit creates a lead for you so the sales team can follow up. You can rate your agent after the deal closes.</p>
+        </div>
+    </div>
+</div>

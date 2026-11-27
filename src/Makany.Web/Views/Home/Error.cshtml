@@ -1,0 +1,13 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+<div class="card" style="max-width:640px;margin:40px auto">
+    <h1>Something went wrong</h1>
+    <p class="muted">An unexpected error happened while processing your request. Try again, and if it keeps happening contact an administrator.</p>
+    @if (Model.ShowRequestId)
+    {
+        <p class="small muted">Request ID: <code>@Model.RequestId</code></p>
+    }
+    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Back to home</a>
+</div>

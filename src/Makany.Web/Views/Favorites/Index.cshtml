@@ -1,0 +1,28 @@
+@model FavoritesViewModel
+@{
+    ViewData["Title"] = "Favorites";
+    ViewData["Subtitle"] = "Units you saved. Compare them or book a visit.";
+}
+@if (Model.Cards.Count == 0)
+{
+    <div class="card">
+        <div class="empty">
+            <svg class="icon icon-lg"><use href="#i-heart" /></svg>
+            <h3>No favorites yet</h3>
+            <p>Tap the heart on any unit to save it here.</p>
+            <a class="btn btn-primary" asp-controller="Units" asp-action="Index">Browse units</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="grid grid-3">
+        @foreach (var card in Model.Cards)
+        {
+            <partial name="_UnitCard" model="card" />
+        }
+    </div>
+    <div class="row mt-2">
+        <a class="btn btn-outline" asp-controller="Units" asp-action="Compare">Compare saved units</a>
+    </div>
+}

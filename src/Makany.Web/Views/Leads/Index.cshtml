@@ -1,0 +1,144 @@
+@model LeadListViewModel
+@{
+    ViewData["Title"] = "Leads";
+    ViewData["Subtitle"] = Model.CanAssign ? "All leads, with assignment and pipeline health." : "Your leads only.";
+    var statusTotal = Model.StatusCounts.Values.Sum();
+    var pager = new PaginationModel
+    {
+        Page = Model.Results.Page,
+        TotalPages = Model.Results.TotalPages,
+        BasePath = Context.Request.Path,
+        Query = new Dictionary<string, string?>
+        {
+            ["Search"] = Model.Filter.Search,
+            ["Status"] = Model.Filter.Status?.ToString(),
+            ["Source"] = Model.Filter.Source?.ToString(),
+            ["AgentId"] = Model.Filter.AgentId,
+            ["ProjectId"] = Model.Filter.ProjectId?.ToString(),
+            ["From"] = Model.Filter.From?.ToString("yyyy-MM-dd"),
+            ["To"] = Model.Filter.To?.ToString("yyyy-MM-dd")
+        }
+    };
+}
+<div class="row mb-2" style="gap:8px">
+    <a class="pill @(Model.Filter.Status is null ? "active" : "")" asp-action="Index">All (@statusTotal)</a>
+    @foreach (var status in Enum.GetValues<LeadStatus>())
+    {
+        var count = Model.StatusCounts.TryGetValue(status, out var c) ? c : 0;
+        <a class="pill @(Model.Filter.Status == status ? "active" : "")" asp-action="Index" asp-route-Status="@status">@status.Label() (@count)</a>
+    }
+</div>
+
+<div class="card">
+    <form method="get" asp-action="Index" class="filters mb-2">
+        <div>
+            <label>Search</label>
+            <input name="Search" value="@Model.Filter.Search" class="form-control" placeholder="Name, phone or email" />
+        </div>
+        <div>
+            <label>Status</label>
+            <select name="Status" class="form-control">
+                <option value="">Any status</option>
+                @foreach (var status in Enum.GetValues<LeadStatus>())
+                {
+                    <option value="@status" selected="@(Model.Filter.Status == status)">@status.Label()</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label>Source</label>
+            <select name="Source" class="form-control">
+                <option value="">Any source</option>
+                @foreach (var source in Enum.GetValues<LeadSource>())
+                {
+                    <option value="@source" selected="@(Model.Filter.Source == source)">@source.Label()</option>
+                }
+            </select>
+        </div>
+        @if (Model.CanAssign)
+        {
+            <div>
+                <label>Agent</label>
+                <select name="AgentId" asp-items="Model.Agents" class="form-control">
+                    <option value="">Any agent</option>
+                </select>
+            </div>
+        }
+        <div>
+            <label>Project interest</label>
+            <select name="ProjectId" asp-items="Model.Projects" class="form-control">
+                <option value="">Any project</option>
+            </select>
+        </div>
+        <div>
+            <label>Created from</label>
+            <input type="date" name="From" value="@(Model.Filter.From?.ToString("yyyy-MM-dd"))" class="form-control" />
+        </div>
+        <div>
+            <label>Created to</label>
+            <input type="date" name="To" value="@(Model.Filter.To?.ToString("yyyy-MM-dd"))" class="form-control" />
+        </div>
+        <div class="actions">
+            <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+            <a class="btn btn-ghost btn-sm" asp-action="Index">Reset</a>
+        </div>
+    </form>
+
+    <div class="card-header">
+        <div>
+            <h2 class="card-title">@Model.Results.TotalCount leads</h2>
+            <p class="card-sub">Showing @Model.Results.FirstItemNumber-@Model.Results.LastItemNumber</p>
+        </div>
+        <a class="btn btn-primary" asp-action="Create">
+            <svg class="icon"><use href="#i-plus" /></svg> New lead
+        </a>
+    </div>
+
+    @if (Model.Results.Count == 0)
+    {
+        <div class="empty">
+            <svg class="icon icon-lg"><use href="#i-users" /></svg>
+            <h3>No leads match these filters</h3>
+            <p>Try a different status or clear the search.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr><th>Lead</th><th>Source</th><th>Interested in</th><th>Agent</th><th>Next follow-up</th><th>Status</th><th class="actions"></th></tr>
+                </thead>
+                <tbody>
+                @foreach (var lead in Model.Results)
+                {
+                    <tr>
+                        <td>
+                            <div class="cell-title">@lead.FullName</div>
+                            <div class="cell-sub">@lead.Phone @(string.IsNullOrEmpty(lead.Email) ? "" : "· " + lead.Email)</div>
+                        </td>
+                        <td><span class="chip">@lead.Source.Label()</span></td>
+                        <td class="cell-sub">@(string.IsNullOrWhiteSpace(lead.InterestedUnits) ? "-" : lead.InterestedUnits)</td>
+                        <td>@(lead.AgentName ?? "Unassigned")</td>
+                        <td>
+                            @if (lead.NextFollowUp is null)
+                            {
+                                <span class="cell-sub">-</span>
+                            }
+                            else
+                            {
+                                <span class="badge @(lead.IsOverdue ? "badge-danger" : "badge-info")">@Ui.DayLabel(lead.NextFollowUp.Value)</span>
+                            }
+                        </td>
+                        <td><span class="@Ui.StatusClass(lead.Status)">@lead.Status.Label()</span></td>
+                        <td class="actions">
+                            <a class="btn btn-outline btn-sm" asp-action="Details" asp-route-id="@lead.Id">Open</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        <partial name="_Pagination" model="pager" />
+    }
+</div>

@@ -1,0 +1,67 @@
+@model List<AgentRating>
+@{
+    ViewData["Title"] = "Agent ratings";
+    ViewData["Subtitle"] = "What customers say about the agents who handled their deals.";
+    var agents = ViewBag.Agents as List<AgentRatingSummary> ?? new List<AgentRatingSummary>();
+    var overall = ViewBag.Overall as double?;
+}
+<div class="grid grid-3">
+    <div class="kpi tone-primary"><div class="label">Average rating</div><div class="value">@(overall?.ToString("0.0") ?? "-")</div><div class="hint">All agents, all time</div></div>
+    <div class="kpi"><div class="label">Ratings</div><div class="value">@Model.Count</div><div class="hint">Customer submissions</div></div>
+    <div class="kpi tone-success"><div class="label">Agents rated</div><div class="value">@agents.Count</div><div class="hint">With at least one rating</div></div>
+</div>
+
+<div class="grid grid-2 mt-2">
+    <div class="card">
+        <h2 class="card-title">By agent</h2>
+        @if (agents.Count == 0)
+        {
+            <p class="muted mb-0">No ratings yet.</p>
+        }
+        else
+        {
+            <div class="table-wrap mt-1">
+                <table class="table">
+                    <thead><tr><th>Agent</th><th class="num">Ratings</th><th class="num">Average</th><th class="num">5★</th><th class="num">1★</th></tr></thead>
+                    <tbody>
+                    @foreach (var agent in agents)
+                    {
+                        <tr>
+                            <td class="cell-title">@agent.AgentName</td>
+                            <td class="num">@agent.Count</td>
+                            <td class="num">@agent.Average.ToString("0.00")</td>
+                            <td class="num">@agent.FiveStar</td>
+                            <td class="num">@agent.OneStar</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
+    <div class="card">
+        <h2 class="card-title">Latest comments</h2>
+        @if (Model.Count == 0)
+        {
+            <p class="muted mb-0">No comments yet.</p>
+        }
+        else
+        {
+            <div class="stack mt-1">
+                @foreach (var rating in Model.Take(6))
+                {
+                    <div>
+                        <div class="row" style="gap:8px">
+                            <span class="rating">@Ui.Stars(rating.Stars)</span>
+                            <strong class="small">@rating.Agent?.FullName</strong>
+                            <span class="cell-sub">@rating.CreatedAt.ToString("dd MMM yyyy")</span>
+                        </div>
+                        <div class="small">@(rating.Comment ?? "No comment")</div>
+                        <div class="cell-sub">Lead: @rating.Lead?.FullName · by @rating.Customer?.FullName</div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

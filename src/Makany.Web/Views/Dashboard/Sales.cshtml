@@ -1,0 +1,168 @@
+@model SalesDashboardViewModel
+@{
+    ViewData["Title"] = "Sales dashboard";
+    ViewData["Subtitle"] = "Your leads, follow-ups and visits at a glance.";
+    var isSales = ViewBag.IsSales is true;
+}
+<div class="card">
+    <form method="get" asp-action="Sales" class="row">
+        @if (!isSales)
+        {
+            <div>
+                <label>Agent</label>
+                <select name="agentId" asp-items="ViewBag.Agents" class="form-control" style="width:auto"></select>
+            </div>
+        }
+        <div>
+            <label>From</label>
+            <input type="date" name="from" value="@(Model.Filter.From?.ToString("yyyy-MM-dd"))" class="form-control" />
+        </div>
+        <div>
+            <label>To</label>
+            <input type="date" name="to" value="@(Model.Filter.To?.ToString("yyyy-MM-dd"))" class="form-control" />
+        </div>
+        <div>
+            <label>Project</label>
+            <select name="projectId" asp-items="Model.Filter.Projects" class="form-control" style="width:auto">
+                <option value="">All projects</option>
+            </select>
+        </div>
+        <div class="actions" style="align-self:flex-end">
+            <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+            <a class="btn btn-ghost btn-sm" asp-action="Sales">Reset</a>
+        </div>
+        <span class="muted small" style="align-self:flex-end">@Model.Filter.RangeLabel</span>
+    </form>
+</div>
+
+<div class="grid grid-5 mt-2">
+    @foreach (var kpi in Model.Kpis)
+    {
+        <partial name="_KpiCard" model="kpi" />
+    }
+</div>
+
+<div class="grid grid-sidebar mt-2">
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h2 class="card-title">My leads</h2>
+                <p class="card-sub">Most recently touched first.</p>
+            </div>
+            <a class="btn btn-outline btn-sm" asp-controller="Leads" asp-action="Index">All leads</a>
+        </div>
+        @if (Model.MyLeads.Count == 0)
+        {
+            <p class="muted mb-0">No leads assigned to you in this range.</p>
+        }
+        else
+        {
+            <div class="table-wrap">
+                <table class="table">
+                    <thead><tr><th>Lead</th><th>Interest</th><th>Status</th></tr></thead>
+                    <tbody>
+                    @foreach (var lead in Model.MyLeads)
+                    {
+                        <tr>
+                            <td>
+                                <a class="cell-title" asp-controller="Leads" asp-action="Details" asp-route-id="@lead.Id">@lead.FullName</a>
+                                <div class="cell-sub">@lead.Phone</div>
+                            </td>
+                            <td class="cell-sub">@(lead.Interests.FirstOrDefault()?.Unit is null ? "-" : lead.Interests.First().Unit!.UnitType.Label() + " " + lead.Interests.First().Unit!.UnitNumber)</td>
+                            <td><span class="@Ui.StatusClass(lead.Status)">@lead.Status.Label()</span></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
+    <div class="stack">
+        <div class="card">
+            <h2 class="card-title">Follow-ups</h2>
+            <p class="card-sub">Overdue first, then today.</p>
+            @if (!Model.OverdueFollowUps.Any() && !Model.TodayFollowUps.Any())
+            {
+                <p class="muted mb-0">Nothing due. Good work.</p>
+            }
+            else
+            {
+                <div class="stack mt-1">
+                    @foreach (var followUp in Model.OverdueFollowUps.Concat(Model.TodayFollowUps).Take(6))
+                    {
+                        <a class="row-between" asp-controller="Leads" asp-action="Details" asp-route-id="@followUp.LeadId">
+                            <span>
+                                <span class="cell-title">@followUp.Lead?.FullName</span><br />
+                                <span class="cell-sub">@followUp.Type.Label()</span>
+                            </span>
+                            <span class="badge @(followUp.NextFollowUpDate < DateOnly.FromDateTime(DateTime.Now) ? "badge-danger" : "badge-warning")">
+                                @Ui.DayLabel(followUp.NextFollowUpDate!.Value)
+                            </span>
+                        </a>
+                    }
+                </div>
+            }
+            <a class="btn btn-outline btn-sm mt-2" asp-controller="Leads" asp-action="MyFollowUps">Open follow-up list</a>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title">Upcoming visits</h2>
+            @if (Model.UpcomingVisits.Count == 0)
+            {
+                <p class="muted mb-0">No visits booked.</p>
+            }
+            else
+            {
+                <div class="stack mt-1">
+                    @foreach (var visit in Model.UpcomingVisits)
+                    {
+                        <div class="row-between">
+                            <span>
+                                <span class="cell-title">@(visit.Customer?.FullName ?? "Customer")</span><br />
+                                <span class="cell-sub">@visit.Project?.Name · @visit.VisitTime.ToString("HH:mm")</span>
+                            </span>
+                            <span class="badge @Ui.StatusClass(visit.Status)">@Ui.DayLabel(visit.VisitDate)</span>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-2 mt-2">
+    <div class="card">
+        <h2 class="card-title">Pipeline</h2>
+        <div class="mt-1">
+            @foreach (var bar in Model.StatusBreakdown)
+            {
+                <div class="bar-row">
+                    <span>@bar.Status.Label()</span>
+                    <div class="bar"><span style="width:@(bar.Percent.ToString("0.#"))%"></span></div>
+                    <span class="mono">@bar.Count</span>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="card">
+        <h2 class="card-title">Recent activity</h2>
+        @if (Model.RecentActivity.Count == 0)
+        {
+            <p class="muted mb-0">No activity yet.</p>
+        }
+        else
+        {
+            <ul class="timeline mt-1">
+                @foreach (var activity in Model.RecentActivity)
+                {
+                    <li>
+                        <span class="dot"></span>
+                        <div class="t-title">@activity.Title</div>
+                        <div class="t-meta">@activity.CreatedAt.ToString("dd MMM HH:mm") · @(activity.CreatedByName ?? "System")</div>
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+</div>

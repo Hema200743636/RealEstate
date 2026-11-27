@@ -1,0 +1,89 @@
+@model VisitListViewModel
+@{
+    ViewData["Title"] = "Site visits";
+    ViewData["Subtitle"] = "Confirm, complete or flag visits. Sales see their own leads' visits.";
+}
+<div class="card">
+    <form method="get" asp-action="Manage" class="row mb-2">
+        <div>
+            <label>Status</label>
+            <select name="status" class="form-control" style="width:auto">
+                <option value="">All statuses</option>
+                @foreach (var status in Enum.GetValues<VisitStatus>())
+                {
+                    <option value="@status" selected="@(Model.Status == status)">@status.Label()</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label>From</label>
+            <input type="date" name="from" value="@(Model.From?.ToString("yyyy-MM-dd"))" class="form-control" />
+        </div>
+        <div>
+            <label>To</label>
+            <input type="date" name="to" value="@(Model.To?.ToString("yyyy-MM-dd"))" class="form-control" />
+        </div>
+        <div class="actions" style="align-self:flex-end">
+            <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+            <a class="btn btn-ghost btn-sm" asp-action="Manage">Reset</a>
+        </div>
+    </form>
+
+    <div class="row mb-2">
+        <span class="pill active">@Model.Visits.Count visits</span>
+        <span class="pill">@Model.TodayCount today</span>
+        <span class="pill">@Model.UpcomingCount upcoming</span>
+    </div>
+
+    @if (Model.Visits.Count == 0)
+    {
+        <div class="empty">
+            <svg class="icon icon-lg"><use href="#i-calendar" /></svg>
+            <h3>No visits in this range</h3>
+        </div>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr><th>When</th><th>Customer</th><th>Project / unit</th><th>Agent</th><th>Status</th><th class="actions">Update</th></tr>
+                </thead>
+                <tbody>
+                @foreach (var visit in Model.Visits)
+                {
+                    <tr>
+                        <td>
+                            <div class="cell-title">@Ui.DayLabel(visit.VisitDate)</div>
+                            <div class="cell-sub">@visit.VisitTime.ToString("HH:mm")</div>
+                        </td>
+                        <td>
+                            <div class="cell-title">@(visit.Customer?.FullName ?? visit.Lead?.FullName)</div>
+                            <div class="cell-sub">@(visit.Customer?.PhoneNumber ?? visit.Lead?.Phone)</div>
+                        </td>
+                        <td>
+                            <div>@visit.Project?.Name</div>
+                            <div class="cell-sub">@(visit.Unit is null ? "General visit" : $"{visit.Unit.UnitType.Label()} {visit.Unit.UnitNumber}")</div>
+                        </td>
+                        <td>@(visit.AssignedAgent?.FullName ?? "Unassigned")</td>
+                        <td><span class="@Ui.StatusClass(visit.Status)">@visit.Status.Label()</span></td>
+                        <td class="actions">
+                            <form asp-action="UpdateStatus" method="post" class="row" style="justify-content:flex-end">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="VisitId" value="@visit.Id" />
+                                <select name="Status" class="form-control" style="width:auto">
+                                    @foreach (var status in Enum.GetValues<VisitStatus>())
+                                    {
+                                        <option value="@status" selected="@(visit.Status == status)">@status.Label()</option>
+                                    }
+                                </select>
+                                <button type="submit" class="btn btn-outline btn-sm">Save</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

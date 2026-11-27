@@ -1,0 +1,13 @@
+@model PaymentPlanFormViewModel
+@{
+    ViewData["Title"] = "New payment plan";
+}
+<div class="card" style="max-width:820px">
+    <form method="post" asp-action="Create" class="stack">
+        <partial name="_Form" model="Model" />
+        <div class="row">
+            <button type="submit" class="btn btn-primary">Create plan</button>
+            <a class="btn btn-ghost" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</div>

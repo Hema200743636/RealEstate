@@ -1,0 +1,27 @@
+@model ProjectFormViewModel
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input type="hidden" asp-for="Id" />
+<div class="form-grid">
+    <div>
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="Location"></label>
+        <input asp-for="Location" class="form-control" placeholder="New Cairo, Sheikh Zayed..." />
+        <span asp-validation-for="Location" class="field-error"></span>
+    </div>
+    <div class="full">
+        <label asp-for="Address"></label>
+        <input asp-for="Address" class="form-control" />
+    </div>
+    <div class="full">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+    <div>
+        <label asp-for="DeliveryDate"></label>
+        <input asp-for="DeliveryDate" type="date" class="form-control" />
+    </div>
+</div>
