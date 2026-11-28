@@ -85,7 +85,6 @@ public class UnitDetailsViewModel
     public int ProjectId { get; set; }
 
     public List<UnitMedia> Images { get; set; } = new();
-    public List<UnitMedia> TourScenes { get; set; } = new();
     public UnitMedia? FloorPlan { get; set; }
     public List<UnitMedia> Videos { get; set; } = new();
     public string? CoverImageUrl { get; set; }

@@ -275,12 +275,8 @@ table.table { width: 100%; border-collapse: separate; border-spacing: 0; font-si
 .spec .k { color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
 .spec .v { font-weight: 650; font-size: .95rem; }
 
-.tour-frame { width: 100%; aspect-ratio: 16 / 9; border: none; border-radius: var(--radius); background: #0F0F24; }
 .plan { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: #fff; }
 .plan img { width: 100%; display: block; }
-.plan-rooms { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-.plan-rooms button { border: 1px solid var(--border); background: #fff; border-radius: 10px; padding: 7px 12px; font-size: .82rem; font-weight: 600; cursor: pointer; }
-.plan-rooms button.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
 /* ---------- timeline ---------- */
 .timeline { list-style: none; margin: 0; padding: 0 0 0 6px; }
@@ -310,7 +306,16 @@ table.table { width: 100%; border-collapse: separate; border-spacing: 0; font-si
 .rating-input label { font-size: 1.8rem; color: #D8D8E6; cursor: pointer; margin: 0; }
 .rating-input input:checked ~ label, .rating-input label:hover, .rating-input label:hover ~ label { color: #F5A623; }
 .compare-table th, .compare-table td { border-bottom: 1px solid var(--border); padding: 14px; }
-.compare-table td:first-child { color: var(--muted); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
+.compare-table thead th { vertical-align: top; }
+.compare-table .cell-title { color: var(--navy-800); font-weight: 700; font-size: .95rem; }
+.compare-table td:first-child {
+  color: var(--primary-dark); font-weight: 700; font-size: .78rem;
+  text-transform: uppercase; letter-spacing: .06em;
+  background: var(--primary-soft); border-right: 1px solid var(--primary-100);
+  white-space: nowrap;
+}
+.btn-outline-danger { background: var(--danger-soft); border-color: #F5B7B1; color: #B42318; font-weight: 700; }
+.btn-outline-danger:hover { background: var(--danger); border-color: var(--danger); color: #fff; }
 .pagination { display: flex; gap: 6px; justify-content: center; margin-top: 22px; }
 .pagination a, .pagination span { min-width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: #fff; border: 1px solid var(--border); color: var(--text); font-weight: 600; font-size: .85rem; }
 .pagination .current { background: var(--primary); border-color: var(--primary); color: #fff; }

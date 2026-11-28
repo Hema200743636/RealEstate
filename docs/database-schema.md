@@ -430,7 +430,7 @@ Enum columns: Status: 0 Pending, 1 Confirmed, 2 Completed, 3 Cancelled, 4 NoShow
 
 ## UnitMedia *(audit)*
 
-Images, videos, floor plans and 360 tour scenes attached to a unit or a project. IsCover marks the cover image; SortOrder controls gallery order. Cascade-deleted with the parent.
+Images, videos and floor plans attached to a unit or a project. IsCover marks the cover image; SortOrder controls gallery order. Cascade-deleted with the parent.
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -450,4 +450,4 @@ Images, videos, floor plans and 360 tour scenes attached to a unit or a project.
 
 Indexes: `IX_UnitMedia_ProjectId` (ProjectId); `IX_UnitMedia_UnitId` (UnitId)
 
-Enum columns: MediaType: 0 Image, 1 Video, 2 FloorPlan, 3 Tour360.
+Enum columns: MediaType: 0 Image, 1 Video, 2 FloorPlan.

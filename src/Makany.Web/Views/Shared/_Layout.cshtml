@@ -1,4 +1,5 @@
 @inject INotificationService Notifications
+@inject CompareList Compare
 @{
     var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
     var unread = string.IsNullOrEmpty(userId) ? 0 : await Notifications.UnreadCountAsync(userId);
@@ -10,6 +11,7 @@
     var isSales = User.IsInRole(Roles.Sales);
     var isManager = User.IsInRole(Roles.Manager);
     var isAdmin = User.IsInRole(Roles.Admin);
+    var compareCount = isCustomer ? Compare.Get().Count : 0;
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -23,7 +25,7 @@
     <partial name="_Icons" />
     <div class="app">
         <aside class="sidebar">
-            <a class="brand" asp-controller="Home" asp-action="Index">
+            <a class="brand" asp-area="" asp-controller="Home" asp-action="Index">
                 <span class="brand-mark">E</span>
                 <span>Makany<small>Sales platform</small></span>
             </a>
@@ -32,55 +34,66 @@
                 @if (isCustomer)
                 {
                     <div class="nav-section">Find a home</div>
-                    <a class="nav-link @Active("/Units")" asp-controller="Units" asp-action="Index">
+                    <a class="nav-link @Active("/Units")" asp-area="" asp-controller="Units" asp-action="Index">
                         <svg class="icon"><use href="#i-search" /></svg> Search units
                     </a>
-                    <a class="nav-link @Active("/Favorites")" asp-controller="Favorites" asp-action="Index">
+                    <a class="nav-link @Active("/Favorites")" asp-area="" asp-controller="Favorites" asp-action="Index">
                         <svg class="icon"><use href="#i-heart" /></svg> Favorites
                     </a>
-                    <a class="nav-link @Active("/Units/Compare")" asp-controller="Units" asp-action="Compare">
+                    <a class="nav-link @Active("/Units/Compare")" asp-area="" asp-controller="Units" asp-action="Compare">
                         <svg class="icon"><use href="#i-compare" /></svg> Compare
+                        @if (compareCount > 0)
+                        {
+                            <span class="count">@compareCount</span>
+                        }
                     </a>
                     <div class="nav-section">My activity</div>
-                    <a class="nav-link @Active("/Visits")" asp-controller="Visits" asp-action="Index">
+                    <a class="nav-link @Active("/Visits")" asp-area="" asp-controller="Visits" asp-action="Index">
                         <svg class="icon"><use href="#i-calendar" /></svg> My visits
                     </a>
-                    <a class="nav-link @Active("/Ratings")" asp-controller="Ratings" asp-action="Index">
+                    <a class="nav-link @Active("/Ratings")" asp-area="" asp-controller="Ratings" asp-action="Index">
                         <svg class="icon"><use href="#i-star" /></svg> Rate your agent
                     </a>
                 }
-                @if (isSales || isManager || isAdmin)
+                @if (isSales)
                 {
                     <div class="nav-section">Workspace</div>
-                    <a class="nav-link @Active("/Dashboard/Sales")" asp-controller="Dashboard" asp-action="Sales">
+                    <a class="nav-link @Active("/Dashboard/Sales")" asp-area="" asp-controller="Dashboard" asp-action="Sales">
                         <svg class="icon"><use href="#i-grid" /></svg> Sales dashboard
                     </a>
-                    <a class="nav-link @Active("/Leads")" asp-controller="Leads" asp-action="Index">
+                    <a class="nav-link @Active("/Leads")" asp-area="" asp-controller="Leads" asp-action="Index">
                         <svg class="icon"><use href="#i-users" /></svg> Leads
                     </a>
-                    <a class="nav-link @Active("/Leads/MyFollowUps")" asp-controller="Leads" asp-action="MyFollowUps">
+                    <a class="nav-link @Active("/Leads/MyFollowUps")" asp-area="" asp-controller="Leads" asp-action="MyFollowUps">
                         <svg class="icon"><use href="#i-clock" /></svg> My follow-ups
                     </a>
-                    <a class="nav-link @Active("/Visits/Manage")" asp-controller="Visits" asp-action="Manage">
+                    <a class="nav-link @Active("/Visits/Manage")" asp-area="" asp-controller="Visits" asp-action="Manage">
                         <svg class="icon"><use href="#i-calendar" /></svg> Site visits
                     </a>
-                    <a class="nav-link @Active("/Units")" asp-controller="Units" asp-action="Index">
+                    <a class="nav-link @Active("/Units")" asp-area="" asp-controller="Units" asp-action="Index">
                         <svg class="icon"><use href="#i-building" /></svg> Units
                     </a>
                 }
-                @if (isManager || isAdmin)
+                @if (isManager)
                 {
+                    <div class="nav-section">Workspace</div>
+                    <a class="nav-link @Active("/Leads")" asp-area="" asp-controller="Leads" asp-action="Index">
+                        <svg class="icon"><use href="#i-users" /></svg> Leads
+                    </a>
+                    <a class="nav-link @Active("/Units")" asp-area="" asp-controller="Units" asp-action="Index">
+                        <svg class="icon"><use href="#i-building" /></svg> Units
+                    </a>
                     <div class="nav-section">Management</div>
-                    <a class="nav-link @Active("/Dashboard/Manager")" asp-controller="Dashboard" asp-action="Manager">
+                    <a class="nav-link @Active("/Dashboard/Manager")" asp-area="" asp-controller="Dashboard" asp-action="Manager">
                         <svg class="icon"><use href="#i-chart" /></svg> Manager dashboard
                     </a>
-                    <a class="nav-link @Active("/Dashboard/Analytics")" asp-controller="Dashboard" asp-action="Analytics">
+                    <a class="nav-link @Active("/Dashboard/Analytics")" asp-area="" asp-controller="Dashboard" asp-action="Analytics">
                         <svg class="icon"><use href="#i-layers" /></svg> Sales analytics
                     </a>
-                    <a class="nav-link @Active("/Dashboard/LostAnalysis")" asp-controller="Dashboard" asp-action="LostAnalysis">
+                    <a class="nav-link @Active("/Dashboard/LostAnalysis")" asp-area="" asp-controller="Dashboard" asp-action="LostAnalysis">
                         <svg class="icon"><use href="#i-alert" /></svg> Lost lead analysis
                     </a>
-                    <a class="nav-link @Active("/Ratings/Overview")" asp-controller="Ratings" asp-action="Overview">
+                    <a class="nav-link @Active("/Ratings/Overview")" asp-area="" asp-controller="Ratings" asp-action="Overview">
                         <svg class="icon"><use href="#i-star" /></svg> Agent ratings
                     </a>
                 }
@@ -125,7 +138,7 @@
                         <span class="role">@role</span>
                     </span>
                 </div>
-                <form asp-controller="Account" asp-action="Logout" method="post" class="mt-1">
+                <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="mt-1">
                     @Html.AntiForgeryToken()
                     <button type="submit" class="nav-link" style="width:100%;border:none;background:transparent;cursor:pointer">
                         <svg class="icon"><use href="#i-logout" /></svg> Sign out
@@ -144,14 +157,14 @@
                     }
                 </div>
                 <div class="topbar-actions">
-                    <a class="icon-btn" asp-controller="Notifications" asp-action="Index" title="Notifications">
+                    <a class="icon-btn" asp-area="" asp-controller="Notifications" asp-action="Index" title="Notifications">
                         <svg class="icon icon-lg"><use href="#i-bell" /></svg>
                         @if (unread > 0)
                         {
                             <span class="dot">@(unread > 9 ? "9+" : unread.ToString())</span>
                         }
                     </a>
-                    <a class="icon-btn" asp-controller="Account" asp-action="Profile" title="Profile">
+                    <a class="icon-btn" asp-area="" asp-controller="Account" asp-action="Profile" title="Profile">
                         <span class="avatar sm" style="background:transparent">@Ui.Initials(fullName)</span>
                     </a>
                 </div>

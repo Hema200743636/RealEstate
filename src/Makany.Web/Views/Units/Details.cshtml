@@ -8,7 +8,6 @@
         images.Remove(Model.CoverImageUrl);
         images.Insert(0, Model.CoverImageUrl!);
     }
-    var scenes = Model.TourScenes.ToList();
 }
 
 <div class="grid grid-sidebar">
@@ -151,30 +150,16 @@
             </div>
         }
 
-        @if (scenes.Any())
+        @if (Model.FloorPlan != null)
         {
             <div class="card">
                 <div class="card-header">
                     <div>
-                        <h2 class="card-title">360° tour and floor plan</h2>
-                        <p class="card-sub">Pick a room on the plan, then drag inside the tour to look around.</p>
+                        <h2 class="card-title">Floor plan</h2>
                     </div>
                 </div>
-                <div class="grid grid-2">
-                    <div>
-                        <iframe class="tour-frame" id="tourFrame" src="@scenes[0].Url" title="360 tour"></iframe>
-                    </div>
-                    <div>
-                        <div class="plan">
-                            <img src="@(Model.FloorPlan?.Url ?? "/img/floorplan-placeholder.svg")" alt="Floor plan" />
-                        </div>
-                        <div class="plan-rooms">
-                            @foreach (var scene in scenes)
-                            {
-                                <button type="button" data-scene-url="@scene.Url">@(scene.Title ?? "Room")</button>
-                            }
-                        </div>
-                    </div>
+                <div class="plan">
+                    <img src="@Model.FloorPlan.Url" alt="Floor plan" />
                 </div>
             </div>
         }
@@ -256,16 +241,3 @@
         }
     </div>
 </div>
-
-@section Scripts {
-    <script>
-        document.querySelectorAll('.plan-rooms button').forEach(function (button) {
-            button.addEventListener('click', function () {
-                document.querySelectorAll('.plan-rooms button').forEach(b => b.classList.remove('active'));
-                button.classList.add('active');
-                var frame = document.getElementById('tourFrame');
-                if (frame) frame.src = button.dataset.sceneUrl;
-            });
-        });
-    </script>
-}

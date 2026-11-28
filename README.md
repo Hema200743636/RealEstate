@@ -56,8 +56,7 @@ This uses `ConnectionStrings:Sqlite` (`Data Source=makany.db`), creates the sche
 | Customer | customer@makany.local        | Customer@123  |
 | Customer | mona.customer@makany.local   | Customer@123  |
 
-Seed content: 5 projects, 160 units, 2 payment plans per unit, media (images, floor plans and 360°
-scenes), 12 leads with visits, follow-ups and activities, favorites, notifications and one agent
+Seed content: 5 projects, 160 units, 2 payment plans per unit, media (images and floor plans), 12 leads with visits, follow-ups and activities, favorites, notifications and one agent
 rating.
 
 ### Migrations
@@ -76,7 +75,7 @@ dotnet ef database update -p src/Makany.Data -s src/Makany.Web
 |------|----------|-------|---------|-------|
 | Register / log in / reset password / own profile | yes | yes | yes | yes |
 | Unit search (price, location, area, rooms, type, finishing, delivery date, sort, paging) | yes | yes | yes | yes |
-| Unit details, media, floor plan, 360° tour | yes | yes | yes | yes |
+| Unit details, media, floor plan | yes | yes | yes | yes |
 | Payment calculator | yes | yes | yes | yes |
 | Favorites, compare 2-4 units | yes | - | - | - |
 | Book a site visit, view/cancel own visits | yes | - | - | - |
@@ -110,7 +109,7 @@ src/
                                  notifications, dashboard aggregation, UI helpers
     ViewModels/                  view models per feature (no entities passed straight to views)
     Views/                       Razor views, shared layout, partials
-    wwwroot/                     css design system, site.js, icon sprite, placeholder art, 360 viewer
+    wwwroot/                     css design system, site.js, icon sprite, placeholder art
 ```
 
 Design decisions worth knowing:
@@ -121,9 +120,6 @@ Design decisions worth knowing:
   (`LeadService.CanAccessAsync`), a customer only their own visits, favorites and ratings.
 - **Money is `decimal`** everywhere; the calculator is informational only and creates no commitment.
 - **Media** is stored under `wwwroot/uploads` with a type whitelist and a 25 MB limit, or referenced
-  by URL (used for the seeded 360° scenes).
-- **360° tour** is a small pano viewer in `wwwroot/tour/viewer.html` that swaps scenes per room and
-  is wired to the floor-plan room buttons.
 - **Notifications** are in-app only; no email or WhatsApp integration is wired.
 
 ---
@@ -137,7 +133,7 @@ Implemented:
 - FR-09..FR-15 catalogue: projects, buildings, floors, units, payment plans, unit statuses,
   soft delete.
 - FR-16..FR-24 customer journey: combined search + sort + paging, available-only by default, unit
-  details with media/floor plan/360° tour, payment calculator, favorites, comparison.
+  details with media/floor plan, payment calculator, favorites, comparison.
 - FR-25..FR-31 leads: automatic lead creation from customer interest and visit booking, manual
   leads, lead fields, six statuses, linking a manual lead to a customer account on registration,
   activity timeline, mandatory lost reason.
@@ -147,7 +143,7 @@ Implemented:
   follow-up list.
 - FR-39..FR-43 dashboards: sales dashboard, manager dashboard, sales analytics, lost-lead analysis,
   date-range and project filters.
-- FR-44..FR-46 media: upload/manage images, videos, floor plans and 360° tours, file type and size
+- FR-44..FR-46 media: upload/manage images, videos and floor plans, file type and size
   validation, cover image and ordering - **admin only** (see below).
 - FR-47..FR-48 notifications: in-app notifications for visit, lead assignment and unit status
   events; list and mark as read.
@@ -184,6 +180,6 @@ Not implemented / out of scope:
 - The GitHub repository this was meant to extend (`Hema200743636/RealEstate`) is empty - it has no
   commits, so nothing from it was reused. Everything here is new code.
 - No email, SMS or WhatsApp provider is configured.
-- Demo images are placeholder SVGs; the 360° scenes are SVG panoramas. Replace them through
-  Admin -> Media with real photos and equirectangular JPEGs.
+- Demo images are placeholder SVGs. Replace them through
+  Admin -> Media with real photos.
 - `bin/`, `obj/` and the local SQLite file are excluded from version control.

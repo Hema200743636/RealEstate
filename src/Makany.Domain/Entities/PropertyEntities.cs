@@ -139,7 +139,7 @@ public class PaymentPlan : AuditableEntity
     };
 }
 
-/// <summary>Images, videos, floor plans and 360° tours for a unit or a project (FR-44..FR-46, Admin only in this build).</summary>
+/// <summary>Images, videos and floor plans for a unit or a project (FR-44..FR-46, Admin only in this build).</summary>
 public class UnitMedia : AuditableEntity
 {
     public int Id { get; set; }
@@ -155,7 +155,7 @@ public class UnitMedia : AuditableEntity
     [Required, StringLength(500)]
     public string Url { get; set; } = string.Empty;
 
-    /// <summary>Caption; for 360° scenes it is the room name shown on the floor plan.</summary>
+    /// <summary>Caption.</summary>
     [StringLength(120)]
     public string? Title { get; set; }
 

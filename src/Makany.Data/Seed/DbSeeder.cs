@@ -180,7 +180,7 @@ public static class DbSeeder
             });
         }
 
-        // Media: every unit gets an image; the first 15 also get a floor plan and 360° scenes.
+        // Media: every unit gets an image; the first 15 also get a floor plan.
         var imageVariant = 1;
         foreach (var unit in allUnits)
         {
@@ -205,26 +205,6 @@ public static class DbSeeder
                 Title = "Floor plan",
                 SortOrder = 1
             });
-
-            var scenes = new (string Room, string Url)[]
-            {
-                ("Living Room", "/tour/viewer.html?scene=living"),
-                ("Master Bedroom", "/tour/viewer.html?scene=bedroom"),
-                ("Kitchen", "/tour/viewer.html?scene=kitchen"),
-                ("Balcony", "/tour/viewer.html?scene=balcony")
-            };
-            var order = 2;
-            foreach (var scene in scenes)
-            {
-                db.UnitMedia.Add(new UnitMedia
-                {
-                    UnitId = unit.Id,
-                    MediaType = MediaType.Tour360,
-                    Url = scene.Url,
-                    Title = scene.Room,
-                    SortOrder = order++
-                });
-            }
         }
 
         await db.SaveChangesAsync();

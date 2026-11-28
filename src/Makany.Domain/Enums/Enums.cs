@@ -38,8 +38,7 @@ public enum MediaType
 {
     [Display(Name = "Image")] Image = 0,
     [Display(Name = "Video")] Video = 1,
-    [Display(Name = "Floor Plan")] FloorPlan = 2,
-    [Display(Name = "360° Tour")] Tour360 = 3
+    [Display(Name = "Floor Plan")] FloorPlan = 2
 }
 
 public enum LeadStatus

@@ -1,7 +1,7 @@
 @model MediaListViewModel
 @{
     ViewData["Title"] = "Media";
-    ViewData["Subtitle"] = "Images, videos, floor plans and 360° tours.";
+    ViewData["Subtitle"] = "Images, videos and floor plans.";
 }
 <div class="card">
     <form method="get" asp-action="Index" class="row mb-2">
@@ -36,7 +36,7 @@
         <div class="empty">
             <svg class="icon icon-lg"><use href="#i-image" /></svg>
             <h3>No media yet</h3>
-            <p>Upload an image or a 360° scene for a unit or a project.</p>
+            <p>Upload an image, video or floor plan for a unit or a project.</p>
         </div>
     }
     else

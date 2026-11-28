@@ -20,7 +20,7 @@ main flows, so you can present the system as your own work.
 - **SQL Server** by default (LocalDB works), with a **SQLite** switch for running anywhere
   (`Database__Provider=Sqlite`).
 - **Bootstrap 5** plus a custom CSS design system, plain JavaScript (no front-end framework,
-  no build step), and a small self-written 360° panorama viewer.
+  no build step).
 
 ## 2. Architecture
 
@@ -69,7 +69,7 @@ Cross-cutting design decisions:
 
 The catalogue is a four-level hierarchy: **Project > Building > Floor > Unit**. A Unit carries
 price, area, rooms, type, finishing and a status (Available / Reserved / Sold), and owns
-**PaymentPlans** and **UnitMedia** (images, videos, floor plans, 360° scenes). The CRM side
+**PaymentPlans** and **UnitMedia** (images, videos, floor plans). The CRM side
 revolves around **Leads**: a lead has a status pipeline, an assigned agent, optional link to a
 customer account, a required lost reason when lost, and four child collections: **Interests**
 (which units), **Activities** (the timeline), **FollowUps** and **SiteVisits**. Customers also
@@ -98,7 +98,7 @@ Who can do what:
 |------|----------|-------|---------|-------|
 | Register / log in / reset password / own profile | yes | yes | yes | yes |
 | Unit search (price, location, area, rooms, type, finishing, delivery date, sort, paging) | yes | yes | yes | yes |
-| Unit details, media, floor plan, 360° tour, payment calculator | yes | yes | yes | yes |
+| Unit details, media, floor plan, payment calculator | yes | yes | yes | yes |
 | Favorites, compare 2-4 units | yes | - | - | - |
 | Book a site visit, view/cancel own visits | yes | - | - | - |
 | Rate the agent after a closed deal | yes | - | - | - |
@@ -121,8 +121,7 @@ on the sales dashboard, manager on the manager dashboard, admin on the admin pan
 1. The customer registers (name, email, unique phone, password) and lands on the unit search.
 2. Search combines filters (price range, location, area, rooms, type, finishing, delivery
    date) with sorting and paging. Available units only by default.
-3. A unit page shows gallery, floor plan and a 360° tour (a small panorama viewer that swaps
-   scenes per room), plus the payment calculator: pick a plan, see down payment and the
+3. A unit page shows gallery, floor plan, plus the payment calculator: pick a plan, see down payment and the
    installment schedule.
 4. The customer saves favorites and can compare 2-4 units side by side.
 5. Booking a site visit (project, date, time; no past dates allowed) does two things at once:

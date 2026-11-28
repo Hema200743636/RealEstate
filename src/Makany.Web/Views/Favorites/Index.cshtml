@@ -2,6 +2,7 @@
 @{
     ViewData["Title"] = "Favorites";
     ViewData["Subtitle"] = "Units you saved. Compare them or book a visit.";
+    var compared = Model.Cards.Count(c => c.IsCompared);
 }
 @if (Model.Cards.Count == 0)
 {
@@ -23,6 +24,12 @@ else
         }
     </div>
     <div class="row mt-2">
-        <a class="btn btn-outline" asp-controller="Units" asp-action="Compare">Compare saved units</a>
+        <a class="btn btn-primary" asp-controller="Units" asp-action="Compare">
+            Compare units@(compared > 0 ? $" ({compared})" : "")
+        </a>
+        @if (compared < 2)
+        {
+            <span class="muted small">Use the Compare button on each card to pick 2 to 4 units.</span>
+        }
     </div>
 }

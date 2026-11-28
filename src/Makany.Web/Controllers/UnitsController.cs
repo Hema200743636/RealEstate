@@ -88,7 +88,6 @@ public class UnitsController : Controller
             FloorName = unit.Floor?.Name ?? $"Floor {unit.Floor?.Number}",
             ProjectId = unit.Floor?.Building?.ProjectId ?? 0,
             Images = media.Where(m => m.MediaType == MediaType.Image).ToList(),
-            TourScenes = media.Where(m => m.MediaType == MediaType.Tour360).ToList(),
             FloorPlan = media.FirstOrDefault(m => m.MediaType == MediaType.FloorPlan),
             Videos = media.Where(m => m.MediaType == MediaType.Video).ToList(),
             CoverImageUrl = media.FirstOrDefault(m => m.IsCover)?.Url
@@ -114,7 +113,8 @@ public class UnitsController : Controller
         return Json(_calculator.Calculate(input));
     }
 
-    /// <summary>FR-22: side-by-side comparison of 2 to 4 units.</summary>
+    /// <summary>FR-22: side-by-side comparison of 2 to 4 units. Customer-only (role matrix).</summary>
+    [Authorize(Roles = Roles.Customer)]
     public async Task<IActionResult> Compare(CancellationToken ct)
     {
         var ids = _compare.Get();
@@ -136,18 +136,27 @@ public class UnitsController : Controller
     }
 
     [HttpPost]
+    [Authorize(Roles = Roles.Customer)]
     [ValidateAntiForgeryToken]
     public IActionResult AddToCompare(int id, string? returnUrl = null)
     {
         if (_compare.Add(id))
-            TempData["Success"] = "Unit added to the comparison.";
+        {
+            var count = _compare.Get().Count;
+            TempData["Success"] = count < 2
+                ? $"Unit added to your compare list ({count} of 4). Add at least one more unit to compare."
+                : $"Unit added to your compare list ({count} of 4). Open Compare from the menu to see them side by side.";
+        }
         else
+        {
             TempData["Error"] = "You can compare up to 4 units. Remove one first.";
+        }
 
         return RedirectBack(returnUrl);
     }
 
     [HttpPost]
+    [Authorize(Roles = Roles.Customer)]
     [ValidateAntiForgeryToken]
     public IActionResult RemoveFromCompare(int id, string? returnUrl = null)
     {

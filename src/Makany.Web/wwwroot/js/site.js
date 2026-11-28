@@ -80,20 +80,7 @@
         });
     }
 
-    // 3. 360 tour room switcher (FR-19).
-    var tourFrame = document.getElementById('tourFrame');
-    var sceneButtons = document.querySelectorAll('[data-scene-url]');
-    if (tourFrame && sceneButtons.length) {
-        sceneButtons.forEach(function (button) {
-            button.addEventListener('click', function () {
-                sceneButtons.forEach(function (other) { other.classList.remove('active'); });
-                button.classList.add('active');
-                tourFrame.src = button.getAttribute('data-scene-url');
-            });
-        });
-    }
-
-    // 4. Confirm before destructive posts.
+    // 3. Confirm before destructive posts.
     document.querySelectorAll('form[data-confirm]').forEach(function (form) {
         form.addEventListener('submit', function (event) {
             var message = form.getAttribute('data-confirm') || 'Are you sure?';
