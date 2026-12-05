@@ -35,6 +35,22 @@ To point it at another server, edit that connection string or set an environment
 ConnectionStrings__DefaultConnection="Server=.;Database=Makany;Trusted_Connection=True;TrustServerCertificate=True" dotnet run
 ```
 
+### Create the database from the SQL script
+
+`docs/Makany_SQLServer_Schema.sql` is the full schema as plain SQL Server DDL: the 22 application
+tables plus the Identity tables, every primary key, 30 foreign keys, 42 indexes, and the
+`__EFMigrationsHistory` row, so EF treats the database as already migrated. Use it when the
+database should be created by a DBA instead of by the app.
+
+1. Open the script in SSMS against the target instance and run it top to bottom. It creates the
+   `Makany` database when it is missing and prints a message and does nothing when the tables
+   already exist. To start over, `DROP DATABASE [Makany]` and run it again.
+2. Set `Database:InitializeOnStartup` to `false` in `appsettings.json`, or set
+   `Database__InitializeOnStartup=false` in the environment, so the app does not create or migrate
+   anything on start.
+3. The script is schema only. To load the demo data, set `Database:InitializeOnStartup` back to
+   `true` for one start, then to `false` again.
+
 ### Option B - SQLite (no server needed)
 
 ```bash
