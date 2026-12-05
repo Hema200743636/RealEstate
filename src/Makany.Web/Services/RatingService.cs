@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Makany.Data;
 using Makany.Domain.Entities;
 using Makany.Domain.Enums;
+using Makany.Web.Resources;
 using Makany.Web.ViewModels.Common;
 using Makany.Web.ViewModels.Ratings;
 
@@ -48,7 +49,7 @@ public class RatingService : IRatingService
         return leads.Select(l => new RateableLeadViewModel
         {
             Lead = l,
-            AgentName = l.AssignedAgent?.FullName ?? "Unassigned",
+            AgentName = l.AssignedAgent?.FullName ?? Strings.Get("Unassigned"),
             ExistingRating = ratings.FirstOrDefault(r => r.LeadId == l.Id)
         }).ToList();
     }

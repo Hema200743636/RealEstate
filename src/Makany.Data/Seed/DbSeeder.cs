@@ -145,8 +145,7 @@ public static class DbSeeder
                             Bedrooms = type == UnitType.Studio ? 0 : type is UnitType.Villa or UnitType.Duplex ? 4 : rnd.Next(1, 4),
                             Bathrooms = rnd.Next(1, 4),
                             DeliveryDate = spec.Delivery,
-                            Description = $"{type} of {area:0} m² in {project.Name}, {buildingNames[b]}, {(f == 0 ? "ground floor" : $"floor {f}")}.",
-                            CreatedById = admin.Id
+                                                        CreatedById = admin.Id
                         };
                         db.Units.Add(unit);
                         allUnits.Add(unit);

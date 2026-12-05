@@ -1,4 +1,4 @@
-﻿@model List<PaymentPlan>
+@model List<PaymentPlan>
 @{
     ViewData["Title"] = L["Payment plans"];
     ViewData["Subtitle"] = L["Down payment, duration and frequency per unit."];
@@ -25,7 +25,7 @@
                         <div class="cell-title">@plan.Unit?.UnitType.Label() @plan.Unit?.UnitNumber</div>
                         <div class="cell-sub">@plan.Unit?.Floor?.Building?.Project?.Name</div>
                     </td>
-                    <td>@plan.Name</td>
+                    <td>@Ui.PlanLabel(plan.Name, plan.DownPaymentPercent, plan.Years)</td>
                     <td class="num">@plan.DownPaymentPercent.ToString("0.#")%</td>
                     <td class="num">@plan.Years</td>
                     <td>@plan.Frequency.Label()</td>

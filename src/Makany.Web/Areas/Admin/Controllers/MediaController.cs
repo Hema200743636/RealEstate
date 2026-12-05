@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -68,10 +68,10 @@ public class MediaController : Controller
     public async Task<IActionResult> Upload(MediaFormViewModel model, CancellationToken ct)
     {
         if (model.UnitId is null && model.ProjectId is null)
-            ModelState.AddModelError(string.Empty, "Choose a unit or a project for this media.");
+            ModelState.AddModelError(string.Empty, Strings.Get("Choose a unit or a project for this media."));
 
         if (string.IsNullOrWhiteSpace(model.Url) && model.File is null)
-            ModelState.AddModelError(string.Empty, "Upload a file or enter a URL.");
+            ModelState.AddModelError(string.Empty, Strings.Get("Upload a file or enter a URL."));
 
         if (!ModelState.IsValid)
             return View(await BuildFormAsync(model, ct));

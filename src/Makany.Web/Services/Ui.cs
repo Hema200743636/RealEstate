@@ -18,6 +18,17 @@ public static class Ui
         Strings.Get(value.GetType().GetField(value.ToString())?.GetCustomAttribute<DisplayAttribute>()?.Name
                     ?? value.ToString());
 
+    private static readonly System.Text.RegularExpressions.Regex SeedPlanName =
+        new(@"^(\d+)% down / (\d+) years$", System.Text.RegularExpressions.RegexOptions.Compiled);
+
+    /// <summary>Payment-plan name; seed-style names are rebuilt so they follow the language.</summary>
+    public static string PlanLabel(string? name, decimal downPercent, int years)
+    {
+        if (!string.IsNullOrWhiteSpace(name) && SeedPlanName.IsMatch(name))
+            return Strings.Format("{0}% down / {1} years", downPercent.ToString("0.#"), years);
+        return string.IsNullOrWhiteSpace(name) ? "-" : name;
+    }
+
     public static string Money(this decimal value) => value.ToString("N0") + " " + Strings.Get("EGP");
 
     public static string MoneyShort(this decimal value) =>

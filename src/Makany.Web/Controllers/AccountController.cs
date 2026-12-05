@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Makany.Domain.Common;
@@ -42,13 +42,13 @@ public class AccountController : Controller
         var user = await _users.FindByEmailAsync(model.Email.Trim());
         if (user is null)
         {
-            ModelState.AddModelError(string.Empty, "Email or password is incorrect.");
+            ModelState.AddModelError(string.Empty, Strings.Get("Email or password is incorrect."));
             return View(model);
         }
 
         if (!user.IsActive)
         {
-            ModelState.AddModelError(string.Empty, "This account has been deactivated. Contact the administrator.");
+            ModelState.AddModelError(string.Empty, Strings.Get("This account has been deactivated. Contact the administrator."));
             return View(model);
         }
 
@@ -62,9 +62,9 @@ public class AccountController : Controller
         }
 
         if (result.IsLockedOut)
-            ModelState.AddModelError(string.Empty, "Too many failed attempts. Try again in a few minutes.");
+            ModelState.AddModelError(string.Empty, Strings.Get("Too many failed attempts. Try again in a few minutes."));
         else
-            ModelState.AddModelError(string.Empty, "Email or password is incorrect.");
+            ModelState.AddModelError(string.Empty, Strings.Get("Email or password is incorrect."));
 
         return View(model);
     }

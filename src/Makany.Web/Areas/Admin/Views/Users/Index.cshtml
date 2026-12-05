@@ -1,4 +1,4 @@
-﻿@model UserListViewModel
+@model UserListViewModel
 @{
     ViewData["Title"] = L["Users"];
     ViewData["Subtitle"] = L["Admin, Manager, Sales and Customer accounts."];
@@ -45,7 +45,7 @@
                             </div>
                         </div>
                     </td>
-                    <td><span class="chip">@user.Role</span></td>
+                    <td><span class="chip">@L[user.Role]</span></td>
                     <td class="cell-sub">@user.PhoneNumber</td>
                     <td class="num">@(user.Role == Roles.Sales ? user.LeadCount.ToString() : "—")</td>
                     <td class="num">@(user.AverageRating.HasValue ? user.AverageRating.Value.ToString("0.0") + " ★" : "—")</td>

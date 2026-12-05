@@ -1,4 +1,4 @@
-﻿@model RatingInputViewModel
+@model RatingInputViewModel
 @{
     ViewData["Title"] = L["Rate your agent"];
     ViewData["Subtitle"] = L["Your feedback helps the sales team improve."];
@@ -9,7 +9,7 @@
         <input type="hidden" asp-for="LeadId" />
         <div>
             <h2 class="mb-0">@L["How was {0}?", Model.AgentName ?? L["your agent"].Value]</h2>
-            <p class="muted">Lead: @Model.LeadName</p>
+            <p class="muted">@L["Lead:"] @Model.LeadName</p>
         </div>
         <div>
             <label>@L["Your rating"]</label>

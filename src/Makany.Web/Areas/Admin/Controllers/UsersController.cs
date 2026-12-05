@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -77,7 +77,7 @@ public class UsersController : Controller
     public async Task<IActionResult> Create(UserFormViewModel model)
     {
         if (string.IsNullOrWhiteSpace(model.Password))
-            ModelState.AddModelError(nameof(model.Password), "Set a temporary password for the new account.");
+            ModelState.AddModelError(nameof(model.Password), Strings.Get("Set a temporary password for the new account."));
 
         if (!ModelState.IsValid)
         {

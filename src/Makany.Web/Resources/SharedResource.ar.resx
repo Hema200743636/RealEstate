@@ -109,6 +109,9 @@
   <data name="Agent ratings" xml:space="preserve">
     <value>تقييمات المندوبين</value>
   </data>
+  <data name="Agent:" xml:space="preserve">
+    <value>المندوب:</value>
+  </data>
   <data name="Agents rated" xml:space="preserve">
     <value>مندوبون تم تقييمهم</value>
   </data>
@@ -298,6 +301,9 @@
   <data name="Buildings inside each project." xml:space="preserve">
     <value>المباني داخل كل مشروع.</value>
   </data>
+  <data name="By" xml:space="preserve">
+    <value>بواسطة</value>
+  </data>
   <data name="By agent" xml:space="preserve">
     <value>حسب المندوب</value>
   </data>
@@ -348,6 +354,9 @@
   </data>
   <data name="Choose a reason" xml:space="preserve">
     <value>اختر سببًا</value>
+  </data>
+  <data name="Choose a unit or a project for this media." xml:space="preserve">
+    <value>اختر وحدة أو مشروعًا لهذه الوسائط.</value>
   </data>
   <data name="Choose the project, date and time. A sales agent will confirm it." xml:space="preserve">
     <value>اختر المشروع والتاريخ والوقت. سيؤكدها مندوب المبيعات.</value>
@@ -511,6 +520,9 @@
   <data name="Demo accounts" xml:space="preserve">
     <value>حسابات تجريبية</value>
   </data>
+  <data name="Description" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
   <data name="Development" xml:space="preserve">
     <value>التطوير</value>
   </data>
@@ -582,6 +594,9 @@
   </data>
   <data name="Email" xml:space="preserve">
     <value>بريد إلكتروني</value>
+  </data>
+  <data name="Email or password is incorrect." xml:space="preserve">
+    <value>البريد الإلكتروني أو كلمة المرور غير صحيحة.</value>
   </data>
   <data name="Enter a valid phone number, for example +201001234567." xml:space="preserve">
     <value>أدخل رقم هاتف صحيحًا، مثل +201001234567.</value>
@@ -730,6 +745,9 @@
   <data name="How was {0}?" xml:space="preserve">
     <value>كيف كانت تجربتك مع {0}؟</value>
   </data>
+  <data name="I'm interested" xml:space="preserve">
+    <value>مهتم بالوحدة</value>
+  </data>
   <data name="If an account exists for that email, a reset link has been created." xml:space="preserve">
     <value>إذا وُجد حساب بهذا البريد فقد تم إنشاء رابط إعادة تعيين.</value>
   </data>
@@ -819,6 +837,9 @@
   </data>
   <data name="Lead {0} created." xml:space="preserve">
     <value>تم إنشاء العميل {0}.</value>
+  </data>
+  <data name="Lead:" xml:space="preserve">
+    <value>العميل المحتمل:</value>
   </data>
   <data name="Leads" xml:space="preserve">
     <value>العملاء المحتملون</value>
@@ -936,6 +957,9 @@
   </data>
   <data name="Meeting" xml:space="preserve">
     <value>اجتماع</value>
+  </data>
+  <data name="Member since" xml:space="preserve">
+    <value>عضو منذ</value>
   </data>
   <data name="Min" xml:space="preserve">
     <value>أدنى</value>
@@ -1173,6 +1197,9 @@
   </data>
   <data name="Open" xml:space="preserve">
     <value>فتح</value>
+  </data>
+  <data name="Open a unit and choose &quot;Book a site visit&quot;." xml:space="preserve">
+    <value>افتح وحدة واختر "احجز زيارة للموقع".</value>
   </data>
   <data name="Open follow-up" xml:space="preserve">
     <value>فتح المتابعة</value>
@@ -1456,6 +1483,9 @@
   <data name="Set a project or a unit, not both." xml:space="preserve">
     <value>اختر مشروعًا أو وحدة، وليس الاثنين.</value>
   </data>
+  <data name="Set a temporary password for the new account." xml:space="preserve">
+    <value>حدد كلمة مرور مؤقتة للحساب الجديد.</value>
+  </data>
   <data name="Set cover" xml:space="preserve">
     <value>تعيين كغلاف</value>
   </data>
@@ -1630,6 +1660,9 @@
   <data name="The {0} field is required." xml:space="preserve">
     <value>حقل {0} مطلوب.</value>
   </data>
+  <data name="This account has been deactivated. Contact the administrator." xml:space="preserve">
+    <value>تم تعطيل هذا الحساب. تواصل مع المسؤول.</value>
+  </data>
   <data name="Time" xml:space="preserve">
     <value>الوقت</value>
   </data>
@@ -1656,6 +1689,9 @@
   </data>
   <data name="Tomorrow" xml:space="preserve">
     <value>غدًا</value>
+  </data>
+  <data name="Too many failed attempts. Try again in a few minutes." xml:space="preserve">
+    <value>محاولات فاشلة كثيرة. حاول مرة أخرى بعد بضع دقائق.</value>
   </data>
   <data name="Top reason" xml:space="preserve">
     <value>السبب الأكثر تكرارًا</value>
@@ -1749,6 +1785,9 @@
   </data>
   <data name="Upload" xml:space="preserve">
     <value>رفع</value>
+  </data>
+  <data name="Upload a file or enter a URL." xml:space="preserve">
+    <value>ارفع ملفًا أو أدخل رابطًا.</value>
   </data>
   <data name="Upload an image, video or floor plan for a unit or a project." xml:space="preserve">
     <value>ارفع صورة أو فيديو أو مخطط دور لوحدة أو مشروع.</value>
@@ -1951,6 +1990,9 @@
   <data name="units found" xml:space="preserve">
     <value>وحدة</value>
   </data>
+  <data name="updated" xml:space="preserve">
+    <value>آخر تحديث</value>
+  </data>
   <data name="your agent" xml:space="preserve">
     <value>مندوبك</value>
   </data>
@@ -1987,6 +2029,9 @@
   <data name="{0} new" xml:space="preserve">
     <value>{0} جديد</value>
   </data>
+  <data name="{0} of {1} m² in {2}, {3}." xml:space="preserve">
+    <value>{0} بمساحة {1} م² في {2}، {3}.</value>
+  </data>
   <data name="{0} overdue" xml:space="preserve">
     <value>{0} متأخر</value>
   </data>
@@ -2022,6 +2067,15 @@
   </data>
   <data name="{0} visits" xml:space="preserve">
     <value>{0} زيارة</value>
+  </data>
+  <data name="{0} waiting for your rating." xml:space="preserve">
+    <value>{0} بانتظار تقييمك.</value>
+  </data>
+  <data name="{0}% / {1} years" xml:space="preserve">
+    <value>{0}% / {1} سنوات</value>
+  </data>
+  <data name="{0}% down / {1} years" xml:space="preserve">
+    <value>{0}% مقدم / {1} سنوات</value>
   </data>
   <data name="{0}d ago" xml:space="preserve">
     <value>قبل {0} يوم</value>

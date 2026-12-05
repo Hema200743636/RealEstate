@@ -1,4 +1,4 @@
-﻿@model CompareViewModel
+@model CompareViewModel
 @{
     ViewData["Title"] = L["Compare units"];
     ViewData["Subtitle"] = L["Side by side on price, area, rooms, finishing and payment plan."];
@@ -14,7 +14,7 @@
         (L["Finishing"].Value, u => u.FinishingType.Label()),
         (L["Status"].Value, u => u.Status.Label()),
         (L["Delivery"].Value, u => Ui.DateLabel(u.DeliveryDate)),
-        (L["Payment plans"].Value, u => u.PaymentPlans.Any() ? string.Join(", ", u.PaymentPlans.Select(p => $"{p.DownPaymentPercent:0.#}% / {p.Years}y")) : "-")
+        (L["Payment plans"].Value, u => u.PaymentPlans.Any() ? string.Join(", ", u.PaymentPlans.Select(p => L["{0}% / {1} years", p.DownPaymentPercent.ToString("0.#"), p.Years].Value)) : "-")
     };
 }
 

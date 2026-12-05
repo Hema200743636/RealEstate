@@ -1,4 +1,4 @@
-﻿@model LeadDetailsViewModel
+@model LeadDetailsViewModel
 @{
     ViewData["Title"] = Model.Lead.FullName;
     ViewData["Subtitle"] = L["Lead #{0} · created {1}", Model.Lead.Id, Model.Lead.CreatedAt.ToString("dd MMM yyyy")].Value;
@@ -270,7 +270,7 @@
                 <h2 class="card-title">@L["Customer rating"]</h2>
                 <div class="rating">@Ui.Stars(Model.Rating.Stars)</div>
                 <p class="small muted mb-0 mt-1">@(Model.Rating.Comment ?? L["No comment"].Value)</p>
-                <p class="small muted mb-0">By @(Model.Rating.Customer?.FullName) · @Model.Rating.CreatedAt.ToString("dd MMM yyyy")</p>
+                <p class="small muted mb-0">@L["By"] @(Model.Rating.Customer?.FullName) · @Model.Rating.CreatedAt.ToString("dd MMM yyyy")</p>
             </div>
         }
 

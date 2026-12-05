@@ -1,4 +1,4 @@
-﻿@model UnitDetailsViewModel
+@model UnitDetailsViewModel
 @{
     ViewData["Title"] = $"{Model.Unit.UnitType.Label()} {Model.Unit.UnitNumber}";
     ViewData["Subtitle"] = $"{Model.ProjectName} · {Model.Location} · {Model.BuildingName} · {Model.FloorName}";
@@ -74,10 +74,9 @@
                 <div class="spec"><div class="k">@L["Building / floor"]</div><div class="v">@Model.BuildingName · @Model.FloorName</div></div>
                 <div class="spec"><div class="k">@L["Project"]</div><div class="v">@Model.ProjectName</div></div>
             </div>
-            @if (!string.IsNullOrWhiteSpace(Model.Unit.Description))
-            {
-                <p class="mt-2 mb-0">@Model.Unit.Description</p>
-            }
+            <p class="mt-2 mb-0">@(!string.IsNullOrWhiteSpace(Model.Unit.Description)
+                ? Model.Unit.Description
+                : L["{0} of {1} m² in {2}, {3}.", Model.Unit.UnitType.Label(), Model.Unit.Area.ToString("0"), Model.ProjectName, Model.BuildingName].Value)</p>
 
             @if (User.IsInRole(Roles.Customer))
             {
@@ -92,7 +91,7 @@
                         @Html.AntiForgeryToken()
                         <input type="hidden" name="id" value="@Model.Unit.Id" />
                         <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
-                        <button type="submit" class="btn btn-outline">I'm interested</button>
+                        <button type="submit" class="btn btn-outline">@L["I'm interested"]</button>
                     </form>
                 </div>
             }
@@ -137,7 +136,7 @@
                             var periods = plan.Years * plan.PeriodsPerYear;
                             var installment = periods == 0 ? 0 : financed / periods;
                             <tr>
-                                <td class="cell-title">@plan.Name</td>
+                                <td class="cell-title">@Ui.PlanLabel(plan.Name, plan.DownPaymentPercent, plan.Years)</td>
                                 <td>@plan.DownPaymentPercent.ToString("0.#")% · @down.MoneyShort()</td>
                                 <td>@plan.Years</td>
                                 <td>@plan.Frequency.Label()</td>

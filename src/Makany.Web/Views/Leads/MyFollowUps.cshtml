@@ -1,4 +1,4 @@
-﻿@model List<FollowUp>
+@model List<FollowUp>
 @{
     ViewData["Title"] = L["My follow-ups"];
     ViewData["Subtitle"] = L["Today's calls plus everything overdue."];
@@ -13,7 +13,7 @@
     <div class="kpi tone-primary"><div class="label">@L["Upcoming"]</div><div class="value">@upcoming.Count</div><div class="hint">@L["Scheduled ahead"]</div></div>
 </div>
 
-@foreach (var group in new[] { ("Overdue", overdue), ("Due today", dueToday), ("Upcoming", upcoming) })
+@foreach (var group in new[] { (L["Overdue"].Value, overdue), (L["Due today"].Value, dueToday), (L["Upcoming"].Value, upcoming) })
 {
     <div class="card mt-2">
         <div class="card-header">

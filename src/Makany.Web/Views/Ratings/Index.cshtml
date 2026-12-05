@@ -1,4 +1,4 @@
-﻿@model RatingListViewModel
+@model RatingListViewModel
 @{
     ViewData["Title"] = L["Rate your sales agent"];
     ViewData["Subtitle"] = L["After your deal is closed you can rate the agent who handled it."];
@@ -20,7 +20,7 @@ else
         <div class="card-header">
             <div>
                 <h2 class="card-title">@L["Your requests"]</h2>
-                <p class="card-sub">@Model.PendingCount waiting for your rating.</p>
+                <p class="card-sub">@L["{0} waiting for your rating.", Model.PendingCount]</p>
             </div>
         </div>
         <div class="stack">
@@ -32,7 +32,7 @@ else
                             <strong>@item.Lead.FullName</strong>
                             <span class="@Ui.StatusClass(item.Lead.Status)">@item.Lead.Status.Label()</span>
                         </div>
-                        <div class="muted small">Agent: @item.AgentName · updated @((item.Lead.StatusChangedAt ?? item.Lead.CreatedAt).ToString("dd MMM yyyy"))</div>
+                        <div class="muted small">@L["Agent:"] @item.AgentName · @L["updated"] @((item.Lead.StatusChangedAt ?? item.Lead.CreatedAt).ToString("dd MMM yyyy"))</div>
                         @if (item.ExistingRating is not null)
                         {
                             <div class="mt-1">

@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
@@ -74,6 +74,10 @@ var supportedCultures = new[]
     new CultureInfo("en"),
     new CultureInfo("ar-EG")
 };
+builder.Services.AddSingleton<LocalizedDisplayNameProvider>();
+builder.Services.AddOptions<Microsoft.AspNetCore.Mvc.MvcOptions>()
+    .Configure<LocalizedDisplayNameProvider>((o, provider) => o.ModelMetadataDetailsProviders.Add(provider));
+
 builder.Services.Configure<RequestLocalizationOptions>(options =>
 {
     options.DefaultRequestCulture = new RequestCulture("en", "en");

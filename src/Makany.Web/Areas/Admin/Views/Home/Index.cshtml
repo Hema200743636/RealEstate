@@ -1,10 +1,10 @@
-﻿@{
+@{
     ViewData["Title"] = L["Admin overview"];
     ViewData["Subtitle"] = L["Everything in the system at a glance."];
 }
 <div class="grid grid-4">
     <div class="kpi tone-primary"><div class="label">@L["Projects"]</div><div class="value">@ViewBag.Projects</div><div class="hint">@L["Active projects"]</div></div>
-    <div class="kpi tone-info"><div class="label">@L["Buildings"]</div><div class="value">@ViewBag.Buildings</div><div class="hint">@ViewBag.Floors floors</div></div>
+    <div class="kpi tone-info"><div class="label">@L["Buildings"]</div><div class="value">@ViewBag.Buildings</div><div class="hint">@L["{0} floors", ViewBag.Floors]</div></div>
     <div class="kpi tone-success"><div class="label">@L["Units"]</div><div class="value">@ViewBag.Units</div><div class="hint">@L["Across all floors"]</div></div>
     <div class="kpi tone-warning"><div class="label">@L["Users"]</div><div class="value">@ViewBag.Users</div><div class="hint">@L["All roles"]</div></div>
 </div>

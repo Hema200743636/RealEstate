@@ -1,4 +1,4 @@
-﻿@model VisitListViewModel
+@model VisitListViewModel
 @{
     ViewData["Title"] = L["My site visits"];
     ViewData["Subtitle"] = L["Book a visit from any unit page, then track it here."];
@@ -25,7 +25,7 @@
         <div class="empty">
             <svg class="icon icon-lg"><use href="#i-calendar" /></svg>
             <h3>@L["No visits yet"]</h3>
-            <p>Open a unit and choose "Book a site visit".</p>
+            <p>@L["Open a unit and choose \"Book a site visit\"."]</p>
             <a class="btn btn-outline" asp-controller="Units" asp-action="Index">@L["Find a unit"]</a>
         </div>
     }

@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Makany.Data;
 using Makany.Domain.Common;
@@ -181,7 +181,7 @@ public class DashboardService : IDashboardService
         var unassigned = leads.Count(l => l.AssignedAgentId == null);
         if (unassigned > 0)
         {
-            agentRows.Add(new AgentPerformanceRow { AgentName = "Unassigned", Leads = unassigned });
+            agentRows.Add(new AgentPerformanceRow { AgentName = Strings.Get("Unassigned"), Leads = unassigned });
         }
 
         var projectRows = new List<ProjectPerformanceRow>();
