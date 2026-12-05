@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Makany.Domain.Common;
 using Makany.Domain.Entities;
 using Makany.Web.Services;
@@ -87,6 +88,14 @@ public class AccountController : Controller
     {
         if (!ModelState.IsValid) return View(model);
 
+        // The phone number is unique in the database; check it here so the user gets a message, not an error page.
+        if (!string.IsNullOrWhiteSpace(model.PhoneNumber) &&
+            await _users.Users.AnyAsync(u => u.PhoneNumber == model.PhoneNumber.Trim()))
+        {
+            ModelState.AddModelError(nameof(model.PhoneNumber), Strings.Get("This phone number is already used by another account."));
+            return View(model);
+        }
+
         var user = new ApplicationUser
         {
             UserName = model.Email.Trim(),
@@ -98,10 +107,26 @@ public class AccountController : Controller
             CreatedAt = DateTime.UtcNow
         };
 
-        var result = await _users.CreateAsync(user, model.Password);
+        IdentityResult result;
+        try
+        {
+            result = await _users.CreateAsync(user, model.Password);
+        }
+        catch (DbUpdateException)
+        {
+            ModelState.AddModelError(nameof(model.PhoneNumber), Strings.Get("This phone number is already used by another account."));
+            return View(model);
+        }
+
         if (!result.Succeeded)
         {
-            foreach (var error in result.Errors) ModelState.AddModelError(string.Empty, error.Description);
+            foreach (var error in result.Errors)
+            {
+                var text = error.Code is "DuplicateUserName" or "DuplicateEmail"
+                    ? Strings.Get("An account with this email already exists.")
+                    : error.Description;
+                ModelState.AddModelError(string.Empty, text);
+            }
             return View(model);
         }
 
@@ -235,6 +260,10 @@ public class AccountController : Controller
         if (user is null) return RedirectToAction(nameof(Login));
 
         ModelState.Remove(nameof(model.Email));
+        if (!string.IsNullOrWhiteSpace(model.PhoneNumber) &&
+            await _users.Users.AnyAsync(u => u.PhoneNumber == model.PhoneNumber.Trim() && u.Id != user.Id))
+            ModelState.AddModelError(nameof(model.PhoneNumber), Strings.Get("This phone number is already used by another account."));
+
         if (!ModelState.IsValid)
         {
             var roles = await _users.GetRolesAsync(user);
@@ -246,7 +275,21 @@ public class AccountController : Controller
 
         user.FullName = model.FullName.Trim();
         user.PhoneNumber = model.PhoneNumber.Trim();
-        var result = await _users.UpdateAsync(user);
+        IdentityResult result;
+        try
+        {
+            result = await _users.UpdateAsync(user);
+        }
+        catch (DbUpdateException)
+        {
+            ModelState.AddModelError(nameof(model.PhoneNumber), Strings.Get("This phone number is already used by another account."));
+            var roles2 = await _users.GetRolesAsync(user);
+            model.Email = user.Email ?? string.Empty;
+            model.Role = roles2.FirstOrDefault() ?? string.Empty;
+            model.CreatedAt = user.CreatedAt;
+            return View(model);
+        }
+
         if (!result.Succeeded)
         {
             foreach (var error in result.Errors) ModelState.AddModelError(string.Empty, error.Description);

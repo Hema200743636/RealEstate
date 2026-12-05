@@ -2152,4 +2152,28 @@
   <data name="Call" xml:space="preserve">
     <value>مكالمة</value>
   </data>
+  <data name="This phone number is already used by another account." xml:space="preserve">
+    <value>رقم الهاتف هذا مستخدم في حساب آخر.</value>
+  </data>
+  <data name="Change not saved" xml:space="preserve">
+    <value>التغيير لم يُحفظ</value>
+  </data>
+  <data name="That change conflicts with existing data, so nothing was saved. Check for a duplicate value, or for other records that still use it, then try again." xml:space="preserve">
+    <value>هذا التغيير يتعارض مع بيانات موجودة، لذلك لم يتم حفظ أي شيء. تحقق من وجود قيمة مكررة أو سجلات أخرى ما زالت تستخدمه، ثم حاول مرة أخرى.</value>
+  </data>
+  <data name="Go back" xml:space="preserve">
+    <value>رجوع</value>
+  </data>
+  <data name="This unit is already in your favorites." xml:space="preserve">
+    <value>هذه الوحدة موجودة بالفعل في مفضلتك.</value>
+  </data>
+  <data name="Choose between 1 and 5 stars." xml:space="preserve">
+    <value>اختر من نجمة واحدة إلى خمس نجوم.</value>
+  </data>
+  <data name="This lead has no agent to rate." xml:space="preserve">
+    <value>لا يوجد موظف مسؤول لتقييمه في هذا العميل المحتمل.</value>
+  </data>
+  <data name="Lead not found." xml:space="preserve">
+    <value>العميل المحتمل غير موجود.</value>
+  </data>
 </root>

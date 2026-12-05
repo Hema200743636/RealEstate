@@ -79,6 +79,9 @@ public class UsersController : Controller
         if (string.IsNullOrWhiteSpace(model.Password))
             ModelState.AddModelError(nameof(model.Password), Strings.Get("Set a temporary password for the new account."));
 
+        if (await PhoneTakenAsync(model.PhoneNumber, null))
+            ModelState.AddModelError(nameof(model.PhoneNumber), Strings.Get("This phone number is already used by another account."));
+
         if (!ModelState.IsValid)
         {
             model.Roles = RoleList();
@@ -96,7 +99,18 @@ public class UsersController : Controller
             CreatedAt = DateTime.UtcNow
         };
 
-        var result = await _users.CreateAsync(user, model.Password!);
+        IdentityResult result;
+        try
+        {
+            result = await _users.CreateAsync(user, model.Password!);
+        }
+        catch (DbUpdateException)
+        {
+            ModelState.AddModelError(nameof(model.PhoneNumber), Strings.Get("This phone number is already used by another account."));
+            model.Roles = RoleList();
+            return View(model);
+        }
+
         if (!result.Succeeded)
         {
             // One clear message when the email is taken instead of "user name taken" plus "email taken".
@@ -139,6 +153,9 @@ public class UsersController : Controller
         if (user is null) return NotFound();
 
         ModelState.Remove(nameof(model.Password));
+        if (await PhoneTakenAsync(model.PhoneNumber, user.Id))
+            ModelState.AddModelError(nameof(model.PhoneNumber), Strings.Get("This phone number is already used by another account."));
+
         if (!ModelState.IsValid)
         {
             model.Roles = RoleList();
@@ -150,7 +167,18 @@ public class UsersController : Controller
         user.IsActive = model.IsActive;
         user.DeactivatedAt = model.IsActive ? null : user.DeactivatedAt ?? DateTime.UtcNow;
 
-        var update = await _users.UpdateAsync(user);
+        IdentityResult update;
+        try
+        {
+            update = await _users.UpdateAsync(user);
+        }
+        catch (DbUpdateException)
+        {
+            ModelState.AddModelError(nameof(model.PhoneNumber), Strings.Get("This phone number is already used by another account."));
+            model.Roles = RoleList();
+            return View(model);
+        }
+
         if (!update.Succeeded)
         {
             foreach (var error in update.Errors) ModelState.AddModelError(string.Empty, error.Description);
@@ -204,6 +232,14 @@ public class UsersController : Controller
 
         TempData["Success"] = user.IsActive ? Strings.Get("Account reactivated.") : Strings.Get("Account deactivated.");
         return RedirectToAction(nameof(Index));
+    }
+
+    /// <summary>True when another account already uses this phone number (unique index in the database).</summary>
+    private Task<bool> PhoneTakenAsync(string? phone, string? exceptUserId)
+    {
+        var value = phone?.Trim();
+        if (string.IsNullOrEmpty(value)) return Task.FromResult(false);
+        return _users.Users.AnyAsync(u => u.PhoneNumber == value && u.Id != exceptUserId);
     }
 
     /// <summary>Role options with the localized role name as the label (the value stays the role name).</summary>

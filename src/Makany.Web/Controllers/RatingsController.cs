@@ -85,7 +85,7 @@ public class RatingsController : Controller
         var result = await _ratings.RateAsync(model.LeadId, userId!, model.Stars, model.Comment, ct);
         if (!result.Succeeded)
         {
-            TempData["Error"] = result.Error;
+            TempData["Error"] = Strings.Get(result.Error ?? string.Empty);
             return RedirectToAction(nameof(Index));
         }
 

@@ -131,7 +131,9 @@ public class LeadService : ILeadService
 
         foreach (var unitId in form.SelectedUnitIds.Distinct())
         {
-            if (await _db.Units.AnyAsync(u => u.Id == unitId, ct))
+            // One row per (lead, unit): the database has a unique index on the pair.
+            if (await _db.Units.AnyAsync(u => u.Id == unitId, ct) &&
+                !await _db.LeadInterests.AnyAsync(i => i.LeadId == lead.Id && i.UnitId == unitId, ct))
                 _db.LeadInterests.Add(new LeadInterest { LeadId = lead.Id, UnitId = unitId });
         }
 
@@ -168,7 +170,10 @@ public class LeadService : ILeadService
         foreach (var interest in lead.Interests.Where(i => !wanted.Contains(i.UnitId)).ToList())
             _db.LeadInterests.Remove(interest);
         foreach (var unitId in wanted.Where(id => lead.Interests.All(i => i.UnitId != id)))
-            _db.LeadInterests.Add(new LeadInterest { LeadId = lead.Id, UnitId = unitId });
+        {
+            if (!await _db.LeadInterests.AnyAsync(i => i.LeadId == lead.Id && i.UnitId == unitId, ct))
+                _db.LeadInterests.Add(new LeadInterest { LeadId = lead.Id, UnitId = unitId });
+        }
 
         AddActivity(lead.Id, LeadActivityType.Note, "Lead details updated", $"Updated by {actorName}", actorId, actorName);
         await _db.SaveChangesAsync(ct);
@@ -315,7 +320,8 @@ public class LeadService : ILeadService
             lead.Email ??= customer.Email;
         }
 
-        if (unitId.HasValue && lead.Interests.All(i => i.UnitId != unitId.Value))
+        if (unitId.HasValue && lead.Interests.All(i => i.UnitId != unitId.Value) &&
+            !await _db.LeadInterests.AnyAsync(i => i.LeadId == lead.Id && i.UnitId == unitId.Value, ct))
         {
             _db.LeadInterests.Add(new LeadInterest { LeadId = lead.Id, UnitId = unitId.Value });
             AddActivity(lead.Id, LeadActivityType.Interest, "Unit interest recorded",

@@ -2152,4 +2152,28 @@
   <data name="Call" xml:space="preserve">
     <value>Call</value>
   </data>
+  <data name="This phone number is already used by another account." xml:space="preserve">
+    <value>This phone number is already used by another account.</value>
+  </data>
+  <data name="Change not saved" xml:space="preserve">
+    <value>Change not saved</value>
+  </data>
+  <data name="That change conflicts with existing data, so nothing was saved. Check for a duplicate value, or for other records that still use it, then try again." xml:space="preserve">
+    <value>That change conflicts with existing data, so nothing was saved. Check for a duplicate value, or for other records that still use it, then try again.</value>
+  </data>
+  <data name="Go back" xml:space="preserve">
+    <value>Go back</value>
+  </data>
+  <data name="This unit is already in your favorites." xml:space="preserve">
+    <value>This unit is already in your favorites.</value>
+  </data>
+  <data name="Choose between 1 and 5 stars." xml:space="preserve">
+    <value>Choose between 1 and 5 stars.</value>
+  </data>
+  <data name="This lead has no agent to rate." xml:space="preserve">
+    <value>This lead has no agent to rate.</value>
+  </data>
+  <data name="Lead not found." xml:space="preserve">
+    <value>Lead not found.</value>
+  </data>
 </root>

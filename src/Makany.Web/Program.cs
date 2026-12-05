@@ -9,6 +9,7 @@ using Makany.Data.Seed;
 using Makany.Domain.Common;
 using Makany.Domain.Entities;
 using Makany.Web.Controllers;
+using Makany.Web.Infrastructure;
 using Makany.Web.Resources;
 using Makany.Web.Services;
 
@@ -63,7 +64,8 @@ builder.Services.ConfigureApplicationCookie(options =>
 // A deactivated account is signed out within five minutes (FR-07).
 builder.Services.Configure<SecurityStampValidatorOptions>(o => o.ValidationInterval = TimeSpan.FromMinutes(5));
 
-builder.Services.AddControllersWithViews()
+builder.Services.AddScoped<FriendlyDbErrorFilter>();
+builder.Services.AddControllersWithViews(o => o.Filters.Add<FriendlyDbErrorFilter>())
     .AddViewLocalization()
     .AddDataAnnotationsLocalization(o =>
         o.DataAnnotationLocalizerProvider = (type, factory) => factory.Create(typeof(SharedResource)));
