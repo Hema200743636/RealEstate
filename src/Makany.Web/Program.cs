@@ -1,6 +1,7 @@
 using System.Globalization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using Makany.Data;
@@ -74,6 +75,18 @@ var supportedCultures = new[]
     new CultureInfo("en"),
     new CultureInfo("ar-EG")
 };
+builder.Services.AddScoped<Makany.Web.Services.Email.IEmailSender, Makany.Web.Services.Email.SmtpEmailSender>();
+
+// Keep the DataProtection keys on disk so password reset links and auth cookies survive an
+// app pool recycle on a shared host. The folder is outside source control.
+var keysPath = builder.Configuration["DataProtection:KeysPath"];
+if (string.IsNullOrWhiteSpace(keysPath))
+    keysPath = Path.Combine(builder.Environment.ContentRootPath, "App_Data", "keys");
+Directory.CreateDirectory(keysPath);
+builder.Services.AddDataProtection()
+    .PersistKeysToFileSystem(new DirectoryInfo(keysPath))
+    .SetApplicationName("Makany");
+
 builder.Services.AddSingleton<LocalizedDisplayNameProvider>();
 builder.Services.AddOptions<Microsoft.AspNetCore.Mvc.MvcOptions>()
     .Configure<LocalizedDisplayNameProvider>((o, provider) => o.ModelMetadataDetailsProviders.Add(provider));

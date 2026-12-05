@@ -21,12 +21,15 @@ public static class DbSeeder
     public const string CustomerEmail = "customer@makany.local";
     public const string Customer2Email = "mona.customer@makany.local";
 
-    public const string AdminPassword = "Admin@123";
+    /// <summary>Local demo password. A deployment overrides it with Seed:AdminPassword.</summary>
+    public const string DefaultAdminPassword = "Admin@123";
     public const string StaffPassword = "Staff@123";
     public const string CustomerPassword = "Customer@123";
 
     public static async Task SeedAsync(IServiceProvider services, ILogger? logger = null)
     {
+        var configuration = services.GetService(typeof(Microsoft.Extensions.Configuration.IConfiguration))
+            as Microsoft.Extensions.Configuration.IConfiguration;
         using var scope = services.CreateScope();
         var sp = scope.ServiceProvider;
         var db = sp.GetRequiredService<MakanyDbContext>();
@@ -39,7 +42,15 @@ public static class DbSeeder
                 await roleManager.CreateAsync(new IdentityRole(role));
         }
 
-        var admin = await EnsureUserAsync(userManager, "Ibrahim Admin", AdminEmail, "+201000000001", AdminPassword, Roles.Admin);
+        var adminPassword = configuration?["Seed:AdminPassword"];
+        if (string.IsNullOrWhiteSpace(adminPassword)) adminPassword = DefaultAdminPassword;
+        else if (adminPassword.Length < 6 || !adminPassword.Any(char.IsDigit))
+        {
+            logger?.LogWarning("Seed:AdminPassword does not meet the password rules (6+ characters, at least one digit). " +
+                               "The seeded admin account may fail to be created.");
+        }
+
+        var admin = await EnsureUserAsync(userManager, "Ibrahim Admin", AdminEmail, "+201000000001", adminPassword, Roles.Admin);
         var manager = await EnsureUserAsync(userManager, "Mariam Manager", ManagerEmail, "+201000000002", StaffPassword, Roles.Manager);
         var sales1 = await EnsureUserAsync(userManager, "Sara Hassan", Sales1Email, "+201000000003", StaffPassword, Roles.Sales);
         var sales2 = await EnsureUserAsync(userManager, "Omar Fathy", Sales2Email, "+201000000004", StaffPassword, Roles.Sales);

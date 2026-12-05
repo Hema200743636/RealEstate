@@ -20,7 +20,7 @@
         <p class="card-sub">@L["Projects, buildings, floors, units and payment plans."]</p>
         <div class="row mt-1">
             <a class="btn btn-primary btn-sm" asp-controller="Projects" asp-action="Create">@L["New project"]</a>
-            <a class="btn btn-outline btn-sm" asp-controller="Units" asp-action="Create">@L["New unit"]</a>
+            <a class="btn btn-outline btn-sm" asp-area="Admin" asp-controller="Units" asp-action="Create">@L["New unit"]</a>
             <a class="btn btn-outline btn-sm" asp-controller="Media" asp-action="Upload">@L["Upload media"]</a>
         </div>
     </div>

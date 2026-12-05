@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -18,7 +18,7 @@ namespace Makany.Web.Controllers;
 /// CRM screens. Sales see only their own leads (BR-06); Managers and Admins see everything
 /// and can assign or reassign (FR-36).
 /// </summary>
-[Authorize(Policy = Policies.Staff)]
+[Authorize(Roles = Roles.SalesOrManager)]
 public class LeadsController : Controller
 {
     private readonly ILeadService _leads;

@@ -8,3 +8,6 @@ obj/
 .vscode/
 wwwroot/uploads/*
 !wwwroot/uploads/.gitkeep
+
+# DataProtection keys and other runtime state
+App_Data/

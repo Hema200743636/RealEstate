@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -94,7 +94,7 @@ public class RatingsController : Controller
     }
 
     /// <summary>Rating overview for managers and admins (adds to the agent performance report).</summary>
-    [Authorize(Policy = Policies.Management)]
+    [Authorize(Roles = Roles.Manager)]
     public async Task<IActionResult> Overview(CancellationToken ct)
     {
         var rows = await _db.AgentRatings.AsNoTracking()

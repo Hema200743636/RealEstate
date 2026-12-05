@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Makany.Domain.Common;
 using Makany.Domain.Entities;
 using Makany.Web.Services;
+using Makany.Web.Services.Email;
 using Makany.Web.ViewModels.Account;
 using Makany.Web.Resources;
 
@@ -14,14 +15,16 @@ public class AccountController : Controller
     private readonly UserManager<ApplicationUser> _users;
     private readonly SignInManager<ApplicationUser> _signIn;
     private readonly ILeadService _leads;
+    private readonly IEmailSender _email;
     private readonly ILogger<AccountController> _logger;
 
     public AccountController(UserManager<ApplicationUser> users, SignInManager<ApplicationUser> signIn,
-        ILeadService leads, ILogger<AccountController> logger)
+        ILeadService leads, IEmailSender email, ILogger<AccountController> logger)
     {
         _users = users;
         _signIn = signIn;
         _leads = leads;
+        _email = email;
         _logger = logger;
     }
 
@@ -124,8 +127,8 @@ public class AccountController : Controller
     public IActionResult ForgotPassword() => View(new ForgotPasswordViewModel());
 
     /// <summary>
-    /// FR-03. No SMTP server is configured in this practice build, so the reset link is shown on the
-    /// confirmation page instead of being emailed.
+    /// FR-03. The reset link is emailed when SMTP is configured (Smtp:Host and Smtp:From). Without
+    /// SMTP, the local development build shows the link on the confirmation page instead.
     /// </summary>
     [AllowAnonymous]
     [HttpPost]
@@ -143,8 +146,32 @@ public class AccountController : Controller
         }
 
         var token = await _users.GeneratePasswordResetTokenAsync(user);
-        var link = Url.Action(nameof(ResetPassword), "Account", new { email = user.Email, token }, Request.Scheme);
-        TempData["ResetLink"] = link;
+        // The emailed link is always https; the local fallback keeps the current scheme so it opens.
+        var link = Url.Action(nameof(ResetPassword), "Account", new { email = user.Email, token }, "https", Request.Host.Value);
+        var localLink = Url.Action(nameof(ResetPassword), "Account", new { email = user.Email, token }, Request.Scheme);
+
+        TempData["ResetLink"] = null;
+        if (_email.IsConfigured && link is not null)
+        {
+            try
+            {
+                await _email.SendAsync(user.Email!, Strings.Get("Reset your Makany password"),
+                    Strings.Format("<p>{0}</p><p><a href=\"{1}\">{1}</a></p>",
+                        Strings.Get("Use this link to choose a new password. The link works once and expires within a day."), link));
+            }
+            catch (Exception ex)
+            {
+                // Never leak the link or the failure reason to the page; the message stays generic.
+                _logger.LogError(ex, "Sending the password reset email failed for {Email}.", user.Email);
+            }
+        }
+        else
+        {
+            // Local fallback: no SMTP configured, so the confirmation page shows the link.
+            TempData["ResetLink"] = localLink ?? link;
+        }
+
+        TempData["Info"] = Strings.Get("If an account exists for that email, a reset link has been created.");
         return RedirectToAction(nameof(ForgotPasswordConfirmation));
     }
 

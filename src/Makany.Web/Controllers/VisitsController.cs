@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -89,7 +89,7 @@ public class VisitsController : Controller
     }
 
     /// <summary>FR-35: Sales see the visits of their leads and update the status.</summary>
-    [Authorize(Policy = Policies.Staff)]
+    [Authorize(Roles = Roles.SalesOrManager)]
     public async Task<IActionResult> Manage(VisitStatus? status, DateOnly? from, DateOnly? to, CancellationToken ct)
     {
         var isSales = User.IsInRole(Roles.Sales) && !User.IsInRole(Roles.Manager) && !User.IsInRole(Roles.Admin);
@@ -109,7 +109,7 @@ public class VisitsController : Controller
         });
     }
 
-    [Authorize(Policy = Policies.Staff)]
+    [Authorize(Roles = Roles.SalesOrManager)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> UpdateStatus(VisitStatusInputViewModel input, CancellationToken ct)

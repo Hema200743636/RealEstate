@@ -1414,6 +1414,9 @@
   <data name="Reset link created" xml:space="preserve">
     <value>تم إنشاء رابط إعادة التعيين</value>
   </data>
+  <data name="Reset your Makany password" xml:space="preserve">
+    <value>إعادة تعيين كلمة مرور Makany</value>
+  </data>
   <data name="Reset your password" xml:space="preserve">
     <value>أعد تعيين كلمة المرور</value>
   </data>
@@ -1803,6 +1806,9 @@
   </data>
   <data name="Use the Compare button on each card to pick 2 to 4 units." xml:space="preserve">
     <value>استخدم زر المقارنة في كل بطاقة لاختيار من وحدتين إلى 4 وحدات.</value>
+  </data>
+  <data name="Use this link to choose a new password. The link works once and expires within a day." xml:space="preserve">
+    <value>استخدم هذا الرابط لاختيار كلمة مرور جديدة. يعمل الرابط مرة واحدة وتنتهي صلاحيته خلال يوم.</value>
   </data>
   <data name="Use this page to detail your site's privacy policy." xml:space="preserve">
     <value>استخدم هذه الصفحة لتفصيل سياسة الخصوصية.</value>

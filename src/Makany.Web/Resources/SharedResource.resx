@@ -1414,6 +1414,9 @@
   <data name="Reset link created" xml:space="preserve">
     <value>Reset link created</value>
   </data>
+  <data name="Reset your Makany password" xml:space="preserve">
+    <value>Reset your Makany password</value>
+  </data>
   <data name="Reset your password" xml:space="preserve">
     <value>Reset your password</value>
   </data>
@@ -1803,6 +1806,9 @@
   </data>
   <data name="Use the Compare button on each card to pick 2 to 4 units." xml:space="preserve">
     <value>Use the Compare button on each card to pick 2 to 4 units.</value>
+  </data>
+  <data name="Use this link to choose a new password. The link works once and expires within a day." xml:space="preserve">
+    <value>Use this link to choose a new password. The link works once and expires within a day.</value>
   </data>
   <data name="Use this page to detail your site's privacy policy." xml:space="preserve">
     <value>Use this page to detail your site's privacy policy.</value>

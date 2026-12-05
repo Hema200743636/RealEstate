@@ -61,6 +61,35 @@ Database__Provider=Sqlite dotnet run
 This uses `ConnectionStrings:Sqlite` (`Data Source=makany.db`), creates the schema with
 `EnsureCreated` and seeds the same demo data. Handy for a quick look or for CI.
 
+### Email, seeded admin password and key storage
+
+None of this is committed. Every value comes from configuration or the environment.
+
+| Setting | Environment variable | Meaning |
+| --- | --- | --- |
+| `Smtp:Host` | `Smtp__Host` | SMTP server. Unset means no mail is sent. |
+| `Smtp:Port` | `Smtp__Port` | Defaults to 587. |
+| `Smtp:User` | `Smtp__User` | SMTP user name. Leave empty for a relay that needs no login. |
+| `Smtp:Password` | `Smtp__Password` | SMTP password or app password. |
+| `Smtp:From` | `Smtp__From` | Sender address, for example `no-reply@example.com`. |
+| `Smtp:EnableSsl` | `Smtp__EnableSsl` | Defaults to `true`. |
+| `Seed:AdminPassword` | `Seed__AdminPassword` | Password for the seeded admin account. |
+| `DataProtection:KeysPath` | `DataProtection__KeysPath` | Where the DataProtection keys are stored. |
+
+**Password reset.** When `Smtp:Host` and `Smtp:From` are set, Forgot password emails the reset
+link (always an `https` URL) and the confirmation page shows only the generic message. Without
+SMTP the local build keeps showing the link on the confirmation page, which is what the practice
+setup does.
+
+**Seeded admin password.** `Seed__AdminPassword` overrides the demo `Admin@123` (6 or more
+characters, at least one digit). Seeding only runs when `Database:InitializeOnStartup` is `true`,
+so a deployment that creates the schema with the SQL script and sets it to `false` never creates
+demo accounts at all.
+
+**Key storage.** DataProtection keys are written to `App_Data/keys` with the application name
+`Makany` (`DataProtection__KeysPath` moves them). Keep that folder between deployments so
+password reset links and sign-in cookies stay valid after a restart.
+
 ### Demo accounts
 
 | Role     | Email                        | Password      |
