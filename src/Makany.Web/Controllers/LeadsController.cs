@@ -74,7 +74,7 @@ public class LeadsController : Controller
                 page.TotalCount, page.Page, page.PageSize)
         };
 
-        vm.Agents.Insert(0, new SelectListItem("Unassigned", "unassigned"));
+        vm.Agents.Insert(0, new SelectListItem(Strings.Get("Unassigned"), "unassigned"));
         return View(vm);
     }
 

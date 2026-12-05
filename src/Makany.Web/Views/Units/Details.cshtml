@@ -69,7 +69,7 @@
             <div class="spec-grid">
                 <div class="spec"><div class="k">@L["Unit type"]</div><div class="v">@Model.Unit.UnitType.Label()</div></div>
                 <div class="spec"><div class="k">@L["Finishing"]</div><div class="v">@Model.Unit.FinishingType.Label()</div></div>
-                <div class="spec"><div class="k">@L["Area"]</div><div class="v">@Model.Unit.Area.ToString("0") m²</div></div>
+                <div class="spec"><div class="k">@L["Area"]</div><div class="v">@Ui.Area(Model.Unit.Area)</div></div>
                 <div class="spec"><div class="k">@L["Delivery date"]</div><div class="v">@Ui.DateLabel(Model.Unit.DeliveryDate)</div></div>
                 <div class="spec"><div class="k">@L["Building / floor"]</div><div class="v">@Model.BuildingName · @Model.FloorName</div></div>
                 <div class="spec"><div class="k">@L["Project"]</div><div class="v">@Model.ProjectName</div></div>
@@ -231,7 +231,7 @@
                             <img src="@(similar.CoverImageUrl ?? "/img/unit-placeholder-1.svg")" alt="" style="width:74px;height:56px;border-radius:10px;object-fit:cover" />
                             <span>
                                 <span class="cell-title">@similar.UnitType.Label() @similar.UnitNumber</span><br />
-                                <span class="cell-sub">@similar.Price.MoneyShort() · @similar.Area.ToString("0") m²</span>
+                                <span class="cell-sub">@similar.Price.MoneyShort() · @Ui.Area(similar.Area)</span>
                             </span>
                         </a>
                     }

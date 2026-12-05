@@ -64,7 +64,7 @@ public class UsersController : Controller
             Users = rows,
             Search = search,
             Role = role,
-            Roles = Roles.All.Select(r => new SelectListItem(r, r)).ToList(),
+            Roles = RoleList(),
             ActiveCount = rows.Count(r => r.IsActive),
             InactiveCount = rows.Count(r => !r.IsActive)
         });
@@ -99,7 +99,11 @@ public class UsersController : Controller
         var result = await _users.CreateAsync(user, model.Password!);
         if (!result.Succeeded)
         {
-            foreach (var error in result.Errors) ModelState.AddModelError(string.Empty, error.Description);
+            // One clear message when the email is taken instead of "user name taken" plus "email taken".
+            if (result.Errors.Any(e => e.Code is "DuplicateUserName" or "DuplicateEmail"))
+                ModelState.AddModelError(string.Empty, Strings.Get("An account with this email already exists."));
+            else
+                foreach (var error in result.Errors) ModelState.AddModelError(string.Empty, error.Description);
             model.Roles = RoleList();
             return View(model);
         }
@@ -202,6 +206,7 @@ public class UsersController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    /// <summary>Role options with the localized role name as the label (the value stays the role name).</summary>
     private static List<SelectListItem> RoleList() =>
-        Roles.All.Select(r => new SelectListItem(r, r)).ToList();
+        Roles.All.Select(r => new SelectListItem(Strings.Get(r), r)).ToList();
 }

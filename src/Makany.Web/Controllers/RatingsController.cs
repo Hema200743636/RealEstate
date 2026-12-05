@@ -122,11 +122,3 @@ public class RatingsController : Controller
     }
 }
 
-public class AgentRatingSummary
-{
-    public string AgentName { get; set; } = string.Empty;
-    public int Count { get; set; }
-    public double Average { get; set; }
-    public int FiveStar { get; set; }
-    public int OneStar { get; set; }
-}

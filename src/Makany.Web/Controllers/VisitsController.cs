@@ -135,9 +135,13 @@ public class VisitsController : Controller
         var units = await _db.Units.AsNoTracking()
             .Where(u => u.Floor!.Building!.ProjectId == projectId && u.Status == UnitStatus.Available)
             .OrderBy(u => (double)u.Price)
-            .Select(u => new { id = u.Id, text = $"{u.UnitType} {u.UnitNumber} - {u.Area:0} m² - {u.Price:N0} EGP" })
+            .Select(u => new { u.Id, u.UnitType, u.UnitNumber, u.Area, u.Price })
             .ToListAsync(ct);
-        return Json(units);
+        return Json(units.Select(u => new
+        {
+            id = u.Id,
+            text = $"{u.UnitType.Label()} {u.UnitNumber} - {Ui.Area(u.Area)} - {u.Price.Money()}"
+        }).ToList());
     }
 
     private async Task FillBookingListsAsync(VisitBookingViewModel vm, int? unitId, int? projectId, CancellationToken ct)
@@ -155,7 +159,7 @@ public class VisitsController : Controller
             {
                 vm.UnitId = unit.Id;
                 vm.ProjectId = unit.Floor!.Building!.ProjectId;
-                vm.UnitName = $"{unit.UnitType} {unit.UnitNumber}";
+                vm.UnitName = $"{unit.UnitType.Label()} {unit.UnitNumber}";
                 vm.ProjectName = unit.Floor.Building.Project?.Name;
             }
         }
@@ -167,10 +171,14 @@ public class VisitsController : Controller
         if (vm.ProjectId == 0 && vm.Projects.Count > 0)
             vm.ProjectId = int.Parse(vm.Projects[0].Value!);
 
-        vm.Units = await _db.Units.AsNoTracking()
+        var units = await _db.Units.AsNoTracking()
             .Where(u => u.Floor!.Building!.ProjectId == vm.ProjectId && u.Status == UnitStatus.Available)
             .OrderBy(u => (double)u.Price)
-            .Select(u => new SelectListItem($"{u.UnitType} {u.UnitNumber} - {u.Area:0} m²", u.Id.ToString()))
+            .Select(u => new { u.Id, u.UnitType, u.UnitNumber, u.Area })
             .ToListAsync(ct);
+
+        vm.Units = units
+            .Select(u => new SelectListItem($"{u.UnitType.Label()} {u.UnitNumber} - {Ui.Area(u.Area)}", u.Id.ToString()))
+            .ToList();
     }
 }

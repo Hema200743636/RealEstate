@@ -36,6 +36,55 @@ public static class Ui
         : value >= 1_000 ? (value / 1_000m).ToString("0.#") + " " + Strings.Get("K") + " " + Strings.Get("EGP")
         : value.ToString("N0") + " " + Strings.Get("EGP");
 
+    /// <summary>Area with the unit of measure of the current language (m² in English, م² in Arabic).</summary>
+    public static string Area(decimal area) =>
+        area.ToString("0") + " " + (CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" ? "م²" : "m²");
+
+    private static readonly System.Text.RegularExpressions.Regex StatusChangedFrom =
+        new(@"^Status changed from (.+) to (.+)$", System.Text.RegularExpressions.RegexOptions.Compiled);
+    private static readonly System.Text.RegularExpressions.Regex StatusChangedTo =
+        new(@"^Status changed to (.+)$", System.Text.RegularExpressions.RegexOptions.Compiled);
+    private static readonly System.Text.RegularExpressions.Regex FollowUpLogged =
+        new(@"^(.+) follow-up logged$", System.Text.RegularExpressions.RegexOptions.Compiled);
+
+    /// <summary>
+    /// Lead timeline entries are stored in English. The known titles are shown in the interface
+    /// language; anything unrecognised is shown exactly as stored.
+    /// </summary>
+    public static string ActivityTitle(string? title)
+    {
+        if (string.IsNullOrWhiteSpace(title)) return string.Empty;
+
+        var known = title switch
+        {
+            "Lead assigned" => "Lead assigned to a new agent",
+            "Lead assigned to a new agent" => "Lead assigned to a new agent",
+            "Lead unassigned" => "Lead unassigned",
+            "Note added" => "Note added",
+            "Unit interest recorded" => "Unit interest recorded",
+            "Lead details updated" => "Lead details updated",
+            "Lead created automatically" => "Lead created automatically",
+            "Linked to a customer account" => "Linked to a customer account",
+            "Lead deleted" => "Lead deleted",
+            "Visit cancelled by the customer" => "Visit cancelled by the customer",
+            _ => null
+        };
+        if (known is not null) return Strings.Get(known);
+
+        var from = StatusChangedFrom.Match(title);
+        if (from.Success)
+            return Strings.Format("Status changed from {0} to {1}",
+                Strings.Get(from.Groups[1].Value.Trim()), Strings.Get(from.Groups[2].Value.Trim()));
+
+        var to = StatusChangedTo.Match(title);
+        if (to.Success) return Strings.Format("Status changed to {0}", Strings.Get(to.Groups[1].Value.Trim()));
+
+        var follow = FollowUpLogged.Match(title);
+        if (follow.Success) return Strings.Format("{0} follow-up logged", Strings.Get(follow.Groups[1].Value.Trim()));
+
+        return title;
+    }
+
     public static string StatusClass(UnitStatus status) => status switch
     {
         UnitStatus.Available => "badge badge-success",

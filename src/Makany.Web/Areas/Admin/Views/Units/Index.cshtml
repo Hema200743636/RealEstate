@@ -1,4 +1,4 @@
-﻿@model AdminUnitListViewModel
+@model AdminUnitListViewModel
 @{
     ViewData["Title"] = L["Units"];
     ViewData["Subtitle"] = L["Every unit in the catalogue."];
@@ -64,7 +64,7 @@
                     </td>
                     <td class="cell-sub">@unit.Floor?.Building?.Project?.Name / @unit.Floor?.Building?.Name / @unit.Floor?.Name</td>
                     <td class="num">@unit.Price.MoneyShort()</td>
-                    <td class="num">@unit.Area.ToString("0") m²</td>
+                    <td class="num">@Ui.Area(unit.Area)</td>
                     <td><span class="@Ui.StatusClass(unit.Status)">@unit.Status.Label()</span></td>
                     <td class="actions">
                         <a class="btn btn-outline btn-sm" asp-controller="PaymentPlans" asp-action="Index" asp-route-search="@unit.UnitNumber">@L["Plans"]</a>

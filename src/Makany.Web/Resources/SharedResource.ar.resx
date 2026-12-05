@@ -2101,4 +2101,55 @@
   <data name="· only available units are shown by default" xml:space="preserve">
     <value>· تُعرض الوحدات المتاحة فقط افتراضيًا</value>
   </data>
+  <data name="At least 6 characters, including one number." xml:space="preserve">
+    <value>6 أحرف على الأقل، بما في ذلك رقم واحد.</value>
+  </data>
+  <data name="An account with this email already exists." xml:space="preserve">
+    <value>يوجد حساب بهذا البريد الإلكتروني بالفعل.</value>
+  </data>
+  <data name="Project deleted. Its buildings, floors, units, payment plans and media are hidden with it." xml:space="preserve">
+    <value>تم حذف المشروع. تُخفى معه المباني والأدوار والوحدات وخطط السداد والوسائط.</value>
+  </data>
+  <data name="Building deleted. Its floors, units and plans are hidden with it." xml:space="preserve">
+    <value>تم حذف المبنى. تُخفى معه الأدوار والوحدات وخطط السداد.</value>
+  </data>
+  <data name="Lead assigned to a new agent" xml:space="preserve">
+    <value>تم إسناد العميل المحتمل إلى مندوب جديد</value>
+  </data>
+  <data name="Lead unassigned" xml:space="preserve">
+    <value>تم إلغاء إسناد العميل المحتمل</value>
+  </data>
+  <data name="Note added" xml:space="preserve">
+    <value>تمت إضافة ملاحظة</value>
+  </data>
+  <data name="Unit interest recorded" xml:space="preserve">
+    <value>تم تسجيل اهتمام بوحدة</value>
+  </data>
+  <data name="Lead details updated" xml:space="preserve">
+    <value>تم تحديث بيانات العميل المحتمل</value>
+  </data>
+  <data name="Lead created automatically" xml:space="preserve">
+    <value>تم إنشاء العميل المحتمل تلقائيًا</value>
+  </data>
+  <data name="Linked to a customer account" xml:space="preserve">
+    <value>تم الربط بحساب عميل</value>
+  </data>
+  <data name="Lead deleted" xml:space="preserve">
+    <value>تم حذف العميل المحتمل</value>
+  </data>
+  <data name="Visit cancelled by the customer" xml:space="preserve">
+    <value>تم إلغاء الزيارة بواسطة العميل</value>
+  </data>
+  <data name="Status changed from {0} to {1}" xml:space="preserve">
+    <value>تم تغيير الحالة من {0} إلى {1}</value>
+  </data>
+  <data name="Status changed to {0}" xml:space="preserve">
+    <value>تم تغيير الحالة إلى {0}</value>
+  </data>
+  <data name="{0} follow-up logged" xml:space="preserve">
+    <value>تم تسجيل متابعة {0}</value>
+  </data>
+  <data name="Call" xml:space="preserve">
+    <value>مكالمة</value>
+  </data>
 </root>

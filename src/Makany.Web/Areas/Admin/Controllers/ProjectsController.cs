@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Makany.Data;
@@ -97,9 +97,20 @@ public class ProjectsController : Controller
         var project = await _db.Projects.FirstOrDefaultAsync(p => p.Id == id, ct);
         if (project is null) return NotFound();
 
+        // Soft delete cascades down the catalogue: nothing is left pointing at a hidden parent.
+        var buildings = await _db.Buildings.Where(b => b.ProjectId == id).ToListAsync(ct);
+        var buildingIds = buildings.Select(b => b.Id).ToList();
+        var floors = await _db.Floors.Where(f => buildingIds.Contains(f.BuildingId)).ToListAsync(ct);
+        var floorIds = floors.Select(f => f.Id).ToList();
+        var units = await _db.Units.Where(u => floorIds.Contains(u.FloorId)).ToListAsync(ct);
+
+        foreach (var building in buildings) building.SoftDelete();
+        foreach (var floor in floors) floor.SoftDelete();
+        foreach (var unit in units) unit.SoftDelete();
         project.SoftDelete();
+
         await _db.SaveChangesAsync(ct);
-        TempData["Success"] = Strings.Get("Project deleted. Its history is kept.");
+        TempData["Success"] = Strings.Get("Project deleted. Its buildings, floors, units, payment plans and media are hidden with it.");
         return RedirectToAction(nameof(Index));
     }
 }

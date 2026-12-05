@@ -7,7 +7,7 @@
         (L["Project"].Value, u => u.Floor?.Building?.Project?.Name ?? "-"),
         (L["Location"].Value, u => u.Floor?.Building?.Project?.Location ?? "-"),
         (L["Price"].Value, u => u.Price.Money()),
-        (L["Area"].Value, u => u.Area.ToString("0") + " m²"),
+        (L["Area"].Value, u => Ui.Area(u.Area)),
         (L["Bedrooms"].Value, u => u.Bedrooms.ToString()),
         (L["Bathrooms"].Value, u => u.Bathrooms.ToString()),
         (L["Type"].Value, u => u.UnitType.Label()),

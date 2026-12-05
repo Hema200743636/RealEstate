@@ -1,4 +1,4 @@
-﻿@model UnitCardViewModel
+@model UnitCardViewModel
 <div class="unit-card">
     <div class="unit-media">
         <a asp-controller="Units" asp-action="Details" asp-route-id="@Model.Id">
@@ -20,7 +20,7 @@
     <div class="unit-body">
         <div class="row-between">
             <span class="unit-price">@Model.Price.MoneyShort()</span>
-            <span class="chip">@Model.Area.ToString("0") m²</span>
+            <span class="chip">@Ui.Area(Model.Area)</span>
         </div>
         <a class="unit-title" asp-controller="Units" asp-action="Details" asp-route-id="@Model.Id">@Model.UnitType.Label() @Model.UnitNumber</a>
         <div class="unit-loc">@Model.ProjectName · @Model.Location</div>

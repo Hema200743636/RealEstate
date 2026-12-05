@@ -1,4 +1,4 @@
-﻿@model VisitListViewModel
+@model VisitListViewModel
 @{
     ViewData["Title"] = L["Site visits"];
     ViewData["Subtitle"] = L["Confirm, complete or flag visits. Sales see their own leads' visits."];
@@ -65,7 +65,7 @@
                             <div>@visit.Project?.Name</div>
                             <div class="cell-sub">@(visit.Unit is null ? L["General visit"].Value : $"{visit.Unit.UnitType.Label()} {visit.Unit.UnitNumber}")</div>
                         </td>
-                        <td>@(visit.AssignedAgent?.FullName ?? L["Unassigned"].Value)</td>
+                        <td>@(visit.Lead?.AssignedAgent?.FullName ?? visit.AssignedAgent?.FullName ?? L["Unassigned"].Value)</td>
                         <td><span class="@Ui.StatusClass(visit.Status)">@visit.Status.Label()</span></td>
                         <td class="actions">
                             <form asp-action="UpdateStatus" method="post" class="row" style="justify-content:flex-end">

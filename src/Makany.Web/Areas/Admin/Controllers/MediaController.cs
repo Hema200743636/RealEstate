@@ -35,6 +35,10 @@ public class MediaController : Controller
             .Include(m => m.Unit!).ThenInclude(u => u.Floor!).ThenInclude(f => f.Building!).ThenInclude(b => b.Project)
             .AsQueryable();
 
+        // Media follows its parent: deleting a project or unit hides the media with it.
+        query = query.Where(m => (m.UnitId == null || _db.Units.Any(u => u.Id == m.UnitId))
+                              && (m.ProjectId == null || _db.Projects.Any(p => p.Id == m.ProjectId)));
+
         if (unitId.HasValue) query = query.Where(m => m.UnitId == unitId.Value);
         else if (projectId.HasValue) query = query.Where(m => m.ProjectId == projectId.Value);
 

@@ -200,6 +200,7 @@ public class VisitService : IVisitService
             .Include(v => v.Project)
             .Include(v => v.Unit)
             .Include(v => v.AssignedAgent)
+            .Include(v => v.Lead!).ThenInclude(l => l.AssignedAgent)
             .Where(v => v.CustomerId == customerId)
             .OrderByDescending(v => v.VisitDate).ThenByDescending(v => v.VisitTime)
             .ToListAsync(ct);
@@ -211,10 +212,13 @@ public class VisitService : IVisitService
             .Include(v => v.Unit)
             .Include(v => v.Customer)
             .Include(v => v.AssignedAgent)
-            .Include(v => v.Lead)
+            .Include(v => v.Lead!).ThenInclude(l => l.AssignedAgent)
             .AsQueryable();
 
-        if (!string.IsNullOrEmpty(agentScopeId)) query = query.Where(v => v.AssignedAgentId == agentScopeId);
+        // The agent who owns the visit is the agent on its lead: assignment and reassignment
+        // happen on the lead, so the visit list follows the lead rather than a copy.
+        if (!string.IsNullOrEmpty(agentScopeId))
+            query = query.Where(v => v.Lead != null && v.Lead.AssignedAgentId == agentScopeId);
         if (status.HasValue) query = query.Where(v => v.Status == status.Value);
         if (from.HasValue) query = query.Where(v => v.VisitDate >= from.Value);
         if (to.HasValue) query = query.Where(v => v.VisitDate <= to.Value);
@@ -224,12 +228,14 @@ public class VisitService : IVisitService
 
     public Task<SiteVisit?> GetAsync(int id, CancellationToken ct = default) =>
         _db.SiteVisits.Include(v => v.Project).Include(v => v.Unit).Include(v => v.Customer)
-            .Include(v => v.AssignedAgent).FirstOrDefaultAsync(v => v.Id == id, ct);
+            .Include(v => v.AssignedAgent).Include(v => v.Lead!).ThenInclude(l => l.AssignedAgent)
+            .FirstOrDefaultAsync(v => v.Id == id, ct);
 
     public async Task<bool> CanManageAsync(int visitId, string userId, bool privileged, CancellationToken ct = default)
     {
         if (privileged) return true;
-        return await _db.SiteVisits.AnyAsync(v => v.Id == visitId && v.AssignedAgentId == userId, ct);
+        return await _db.SiteVisits.AnyAsync(v => v.Id == visitId
+            && ((v.Lead != null && v.Lead.AssignedAgentId == userId) || v.AssignedAgentId == userId), ct);
     }
 
     public async Task<Dictionary<VisitStatus, int>> StatusCountsAsync(CancellationToken ct = default)

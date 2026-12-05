@@ -77,7 +77,7 @@
                     {
                         <li>
                             <span class="dot"></span>
-                            <div class="t-title">@activity.Title</div>
+                            <div class="t-title">@Ui.ActivityTitle(activity.Title)</div>
                             <div class="t-meta">@activity.CreatedAt.ToString("dd MMM yyyy HH:mm") · @(activity.CreatedByName ?? L["System"].Value)</div>
                             @if (!string.IsNullOrWhiteSpace(activity.Description))
                             {

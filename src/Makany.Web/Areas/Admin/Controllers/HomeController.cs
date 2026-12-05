@@ -22,7 +22,9 @@ public class HomeController : Controller
         ViewBag.Units = await _db.Units.CountAsync(ct);
         ViewBag.Users = await _db.Users.CountAsync(ct);
         ViewBag.Leads = await _db.Leads.CountAsync(ct);
-        ViewBag.Media = await _db.UnitMedia.CountAsync(ct);
+        ViewBag.Media = await _db.UnitMedia.CountAsync(m =>
+            (m.UnitId == null || _db.Units.Any(u => u.Id == m.UnitId))
+            && (m.ProjectId == null || _db.Projects.Any(p => p.Id == m.ProjectId)), ct);
         return View();
     }
 }

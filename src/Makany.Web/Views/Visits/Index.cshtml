@@ -46,7 +46,7 @@
                         </td>
                         <td>@visit.Project?.Name</td>
                         <td>@(visit.Unit is null ? L["General visit"].Value : $"{visit.Unit.UnitType.Label()} {visit.Unit.UnitNumber}")</td>
-                        <td>@(visit.AssignedAgent?.FullName ?? L["To be assigned"].Value)</td>
+                        <td>@(visit.Lead?.AssignedAgent?.FullName ?? visit.AssignedAgent?.FullName ?? L["To be assigned"].Value)</td>
                         <td><span class="@Ui.StatusClass(visit.Status)">@visit.Status.Label()</span></td>
                         <td class="actions">
                             @if (visit.Status is VisitStatus.Pending or VisitStatus.Confirmed && visit.VisitDate >= DateOnly.FromDateTime(DateTime.Now))

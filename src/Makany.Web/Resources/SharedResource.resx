@@ -2101,4 +2101,55 @@
   <data name="· only available units are shown by default" xml:space="preserve">
     <value>· only available units are shown by default</value>
   </data>
+  <data name="At least 6 characters, including one number." xml:space="preserve">
+    <value>At least 6 characters, including one number.</value>
+  </data>
+  <data name="An account with this email already exists." xml:space="preserve">
+    <value>An account with this email already exists.</value>
+  </data>
+  <data name="Project deleted. Its buildings, floors, units, payment plans and media are hidden with it." xml:space="preserve">
+    <value>Project deleted. Its buildings, floors, units, payment plans and media are hidden with it.</value>
+  </data>
+  <data name="Building deleted. Its floors, units and plans are hidden with it." xml:space="preserve">
+    <value>Building deleted. Its floors, units and plans are hidden with it.</value>
+  </data>
+  <data name="Lead assigned to a new agent" xml:space="preserve">
+    <value>Lead assigned to a new agent</value>
+  </data>
+  <data name="Lead unassigned" xml:space="preserve">
+    <value>Lead unassigned</value>
+  </data>
+  <data name="Note added" xml:space="preserve">
+    <value>Note added</value>
+  </data>
+  <data name="Unit interest recorded" xml:space="preserve">
+    <value>Unit interest recorded</value>
+  </data>
+  <data name="Lead details updated" xml:space="preserve">
+    <value>Lead details updated</value>
+  </data>
+  <data name="Lead created automatically" xml:space="preserve">
+    <value>Lead created automatically</value>
+  </data>
+  <data name="Linked to a customer account" xml:space="preserve">
+    <value>Linked to a customer account</value>
+  </data>
+  <data name="Lead deleted" xml:space="preserve">
+    <value>Lead deleted</value>
+  </data>
+  <data name="Visit cancelled by the customer" xml:space="preserve">
+    <value>Visit cancelled by the customer</value>
+  </data>
+  <data name="Status changed from {0} to {1}" xml:space="preserve">
+    <value>Status changed from {0} to {1}</value>
+  </data>
+  <data name="Status changed to {0}" xml:space="preserve">
+    <value>Status changed to {0}</value>
+  </data>
+  <data name="{0} follow-up logged" xml:space="preserve">
+    <value>{0} follow-up logged</value>
+  </data>
+  <data name="Call" xml:space="preserve">
+    <value>Call</value>
+  </data>
 </root>

@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -90,9 +90,17 @@ public class BuildingsController : Controller
         var building = await _db.Buildings.FirstOrDefaultAsync(b => b.Id == id, ct);
         if (building is null) return NotFound();
 
+        // Same soft cascade as projects: the floors and units go with the building.
+        var floors = await _db.Floors.Where(f => f.BuildingId == id).ToListAsync(ct);
+        var floorIds = floors.Select(f => f.Id).ToList();
+        var units = await _db.Units.Where(u => floorIds.Contains(u.FloorId)).ToListAsync(ct);
+
+        foreach (var floor in floors) floor.SoftDelete();
+        foreach (var unit in units) unit.SoftDelete();
         building.SoftDelete();
+
         await _db.SaveChangesAsync(ct);
-        TempData["Success"] = Strings.Get("Building deleted.");
+        TempData["Success"] = Strings.Get("Building deleted. Its floors, units and plans are hidden with it.");
         return RedirectToAction(nameof(Index), new { projectId = building.ProjectId });
     }
 
