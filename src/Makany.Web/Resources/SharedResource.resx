@@ -2194,4 +2194,10 @@
   <data name="The customer showed interest in a unit." xml:space="preserve">
     <value>The customer showed interest in a unit.</value>
   </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Address</value>
+  </data>
 </root>
