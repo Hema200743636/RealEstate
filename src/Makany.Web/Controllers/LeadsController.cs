@@ -18,7 +18,7 @@ namespace Makany.Web.Controllers;
 /// CRM screens. Sales see only their own leads (BR-06); Managers and Admins see everything
 /// and can assign or reassign (FR-36).
 /// </summary>
-[Authorize(Roles = Roles.SalesOrManager)]
+[Authorize(Policy = Policies.Staff)]
 public class LeadsController : Controller
 {
     private readonly ILeadService _leads;

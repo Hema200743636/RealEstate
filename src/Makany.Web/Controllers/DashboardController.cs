@@ -20,7 +20,7 @@ public class DashboardController : Controller
     }
 
     /// <summary>FR-39: the agent's own leads, visits, follow-ups, interested units and tasks.</summary>
-    [Authorize(Roles = Roles.SalesOrManager)]
+    [Authorize(Policy = Policies.Staff)]
     public async Task<IActionResult> Sales(string? agentId, DateOnly? from, DateOnly? to, int? projectId, CancellationToken ct)
     {
         var userId = _users.GetUserId(User)!;
@@ -37,7 +37,7 @@ public class DashboardController : Controller
     }
 
     /// <summary>FR-40: totals, agent performance and project performance.</summary>
-    [Authorize(Roles = Roles.Manager)]
+    [Authorize(Policy = Policies.Management)]
     public async Task<IActionResult> Manager(DateOnly? from, DateOnly? to, int? projectId, CancellationToken ct)
     {
         var filter = await _dashboard.BuildFilterAsync(from, to, projectId, ct);
@@ -45,7 +45,7 @@ public class DashboardController : Controller
     }
 
     /// <summary>FR-41: sales analytics (Could).</summary>
-    [Authorize(Roles = Roles.Manager)]
+    [Authorize(Policy = Policies.Management)]
     public async Task<IActionResult> Analytics(DateOnly? from, DateOnly? to, int? projectId, CancellationToken ct)
     {
         var filter = await _dashboard.BuildFilterAsync(from, to, projectId, ct);
@@ -53,7 +53,7 @@ public class DashboardController : Controller
     }
 
     /// <summary>FR-42: lost lead analysis grouped by reason (Could).</summary>
-    [Authorize(Roles = Roles.Manager)]
+    [Authorize(Policy = Policies.Management)]
     public async Task<IActionResult> LostAnalysis(DateOnly? from, DateOnly? to, int? projectId, CancellationToken ct)
     {
         var filter = await _dashboard.BuildFilterAsync(from, to, projectId, ct);

@@ -89,7 +89,7 @@ public class VisitsController : Controller
     }
 
     /// <summary>FR-35: Sales see the visits of their leads and update the status.</summary>
-    [Authorize(Roles = Roles.SalesOrManager)]
+    [Authorize(Policy = Policies.Staff)]
     public async Task<IActionResult> Manage(VisitStatus? status, DateOnly? from, DateOnly? to, CancellationToken ct)
     {
         var isSales = User.IsInRole(Roles.Sales) && !User.IsInRole(Roles.Manager) && !User.IsInRole(Roles.Admin);
@@ -109,7 +109,7 @@ public class VisitsController : Controller
         });
     }
 
-    [Authorize(Roles = Roles.SalesOrManager)]
+    [Authorize(Policy = Policies.Staff)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> UpdateStatus(VisitStatusInputViewModel input, CancellationToken ct)

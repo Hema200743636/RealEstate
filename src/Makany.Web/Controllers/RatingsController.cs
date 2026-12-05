@@ -94,7 +94,7 @@ public class RatingsController : Controller
     }
 
     /// <summary>Rating overview for managers and admins (adds to the agent performance report).</summary>
-    [Authorize(Roles = Roles.Manager)]
+    [Authorize(Policy = Policies.Management)]
     public async Task<IActionResult> Overview(CancellationToken ct)
     {
         var rows = await _db.AgentRatings.AsNoTracking()

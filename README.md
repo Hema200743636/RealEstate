@@ -193,17 +193,17 @@ Implemented:
   validation, cover image and ordering - **admin only** (see below).
 - FR-47..FR-48 notifications: in-app notifications for visit, lead assignment and unit status
   events; list and mark as read.
+- NFR-12 (Arabic / RTL): the whole interface ships in English and Arabic with a language
+  switch in the header, Arabic resource files, and RTL layout and typography.
 - NFR-01..NFR-11: layered structure, server-side validation, Identity password hashing, CSRF tokens
   on every POST, ownership-based authorization, responsive layout, audit columns.
 
 Not implemented / out of scope:
 
 - **FR-49 (WhatsApp messaging)** is marked "Won't (now)" in the BRD and is not built.
-- **FR-03 password reset email**: the flow is implemented (request, token, reset) but no SMTP server
-  is configured, so the reset link is shown on the confirmation page instead of being emailed. Plug
-  an email sender into `IEmailSender` to finish it.
-- **NFR-12 (Arabic / RTL)**: the UI is English only; layout is structured so an RTL stylesheet can be
-  added later.
+- **FR-03 password reset email**: the flow is implemented and sends real mail through
+  `IEmailSender` once `Smtp:Host` and `Smtp:From` are configured. Without SMTP the local build
+  shows the reset link on the confirmation page.
 
 ---
 
