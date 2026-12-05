@@ -1,4 +1,4 @@
-﻿@inject INotificationService Notifications
+@inject INotificationService Notifications
 @inject CompareList Compare
 @{
     var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -7,6 +7,14 @@
     var role = User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Role)?.Value ?? "";
     var current = Context.Request.Path.Value ?? "/";
     string Active(params string[] prefixes) => prefixes.Any(p => current.StartsWith(p, StringComparison.OrdinalIgnoreCase)) ? "active" : "";
+    // Same as Active, but skips a sibling route that shares the prefix (Leads vs My follow-ups).
+    string ActiveNot(string exclude, params string[] prefixes) =>
+        !current.StartsWith(exclude, StringComparison.OrdinalIgnoreCase) &&
+        prefixes.Any(p => current.StartsWith(p, StringComparison.OrdinalIgnoreCase)) ? "active" : "";
+    // Projects lives at the area root, so its link is generated as /Admin: match that exactly too.
+    string ActiveAt(string exact, params string[] prefixes) =>
+        current.Equals(exact, StringComparison.OrdinalIgnoreCase) ||
+        prefixes.Any(p => current.StartsWith(p, StringComparison.OrdinalIgnoreCase)) ? "active" : "";
     var isCustomer = User.IsInRole(Roles.Customer);
     var isSales = User.IsInRole(Roles.Sales);
     var isManager = User.IsInRole(Roles.Manager);
@@ -65,7 +73,7 @@
                     <a class="nav-link @Active("/Dashboard/Sales")" asp-area="" asp-controller="Dashboard" asp-action="Sales">
                         <svg class="icon"><use href="#i-grid" /></svg> @L["Sales dashboard"]
                     </a>
-                    <a class="nav-link @Active("/Leads")" asp-area="" asp-controller="Leads" asp-action="Index">
+                    <a class="nav-link @ActiveNot("/Leads/MyFollowUps", "/Leads")" asp-area="" asp-controller="Leads" asp-action="Index">
                         <svg class="icon"><use href="#i-users" /></svg> @L["Leads"]
                     </a>
                     <a class="nav-link @Active("/Leads/MyFollowUps")" asp-area="" asp-controller="Leads" asp-action="MyFollowUps">
@@ -103,11 +111,37 @@
                 }
                 @if (isAdmin)
                 {
+                    <div class="nav-section">@L["Workspace"]</div>
+                    <a class="nav-link @Active("/Dashboard/Sales")" asp-area="" asp-controller="Dashboard" asp-action="Sales">
+                        <svg class="icon"><use href="#i-grid" /></svg> @L["Sales dashboard"]
+                    </a>
+                    <a class="nav-link @ActiveNot("/Leads/MyFollowUps", "/Leads")" asp-area="" asp-controller="Leads" asp-action="Index">
+                        <svg class="icon"><use href="#i-users" /></svg> @L["Leads"]
+                    </a>
+                    <a class="nav-link @Active("/Leads/MyFollowUps")" asp-area="" asp-controller="Leads" asp-action="MyFollowUps">
+                        <svg class="icon"><use href="#i-clock" /></svg> @L["My follow-ups"]
+                    </a>
+                    <a class="nav-link @Active("/Visits/Manage")" asp-area="" asp-controller="Visits" asp-action="Manage">
+                        <svg class="icon"><use href="#i-calendar" /></svg> @L["Site visits"]
+                    </a>
+                    <div class="nav-section">@L["Management"]</div>
+                    <a class="nav-link @Active("/Dashboard/Manager")" asp-area="" asp-controller="Dashboard" asp-action="Manager">
+                        <svg class="icon"><use href="#i-chart" /></svg> @L["Manager dashboard"]
+                    </a>
+                    <a class="nav-link @Active("/Dashboard/Analytics")" asp-area="" asp-controller="Dashboard" asp-action="Analytics">
+                        <svg class="icon"><use href="#i-layers" /></svg> @L["Sales analytics"]
+                    </a>
+                    <a class="nav-link @Active("/Dashboard/LostAnalysis")" asp-area="" asp-controller="Dashboard" asp-action="LostAnalysis">
+                        <svg class="icon"><use href="#i-alert" /></svg> @L["Lost lead analysis"]
+                    </a>
+                    <a class="nav-link @Active("/Ratings/Overview")" asp-area="" asp-controller="Ratings" asp-action="Overview">
+                        <svg class="icon"><use href="#i-star" /></svg> @L["Agent ratings"]
+                    </a>
                     <div class="nav-section">@L["Administration"]</div>
                     <a class="nav-link @Active("/Admin/Home")" asp-area="Admin" asp-controller="Home" asp-action="Index">
                         <svg class="icon"><use href="#i-settings" /></svg> @L["Admin overview"]
                     </a>
-                    <a class="nav-link @Active("/Admin/Projects")" asp-area="Admin" asp-controller="Projects" asp-action="Index">
+                    <a class="nav-link @ActiveAt("/Admin", "/Admin/Projects")" asp-area="Admin" asp-controller="Projects" asp-action="Index">
                         <svg class="icon"><use href="#i-building" /></svg> @L["Projects"]
                     </a>
                     <a class="nav-link @Active("/Admin/Buildings")" asp-area="Admin" asp-controller="Buildings" asp-action="Index">
