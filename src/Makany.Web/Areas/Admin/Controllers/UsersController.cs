@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -8,6 +8,7 @@ using Makany.Domain.Common;
 using Makany.Domain.Entities;
 using Makany.Web.Services;
 using Makany.Web.ViewModels.Admin;
+using Makany.Web.Resources;
 
 namespace Makany.Web.Areas.Admin.Controllers;
 
@@ -104,7 +105,7 @@ public class UsersController : Controller
         }
 
         await _users.AddToRoleAsync(user, model.Role);
-        TempData["Success"] = $"Account created for {user.FullName} ({model.Role}).";
+        TempData["Success"] = Strings.Format("Account created for {0} ({1}).", user.FullName, model.Role);
         return RedirectToAction(nameof(Index));
     }
 
@@ -175,7 +176,7 @@ public class UsersController : Controller
         // Sign the user out everywhere when the account is deactivated or its role changed.
         await _users.UpdateSecurityStampAsync(user);
 
-        TempData["Success"] = "Account updated.";
+        TempData["Success"] = Strings.Get("Account updated.");
         return RedirectToAction(nameof(Index));
     }
 
@@ -188,7 +189,7 @@ public class UsersController : Controller
 
         if (user.Id == _users.GetUserId(User))
         {
-            TempData["Error"] = "You cannot deactivate your own account.";
+            TempData["Error"] = Strings.Get("You cannot deactivate your own account.");
             return RedirectToAction(nameof(Index));
         }
 
@@ -197,7 +198,7 @@ public class UsersController : Controller
         await _users.UpdateAsync(user);
         await _users.UpdateSecurityStampAsync(user);
 
-        TempData["Success"] = user.IsActive ? "Account reactivated." : "Account deactivated.";
+        TempData["Success"] = user.IsActive ? Strings.Get("Account reactivated.") : Strings.Get("Account deactivated.");
         return RedirectToAction(nameof(Index));
     }
 

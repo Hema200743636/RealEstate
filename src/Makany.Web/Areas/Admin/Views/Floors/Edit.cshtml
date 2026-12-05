@@ -1,13 +1,13 @@
-@model FloorFormViewModel
+﻿@model FloorFormViewModel
 @{
-    ViewData["Title"] = "Edit floor";
+    ViewData["Title"] = L["Edit floor"];
 }
 <div class="card" style="max-width:700px">
     <form method="post" asp-action="Edit" class="stack">
         <partial name="_Form" model="Model" />
         <div class="row">
-            <button type="submit" class="btn btn-primary">Save changes</button>
-            <a class="btn btn-ghost" asp-action="Index">Cancel</a>
+            <button type="submit" class="btn btn-primary">@L["Save changes"]</button>
+            <a class="btn btn-ghost" asp-action="Index">@L["Cancel"]</a>
         </div>
     </form>
 </div>

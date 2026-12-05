@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -9,6 +9,7 @@ using Makany.Domain.Enums;
 using Makany.Web.Services;
 using Makany.Web.ViewModels.Admin;
 using Makany.Web.ViewModels.Common;
+using Makany.Web.Resources;
 
 namespace Makany.Web.Areas.Admin.Controllers;
 
@@ -77,7 +78,7 @@ public class UnitsController : Controller
             Description = model.Description
         });
         await _db.SaveChangesAsync(ct);
-        TempData["Success"] = "Unit created.";
+        TempData["Success"] = Strings.Get("Unit created.");
         return RedirectToAction(nameof(Index));
     }
 
@@ -130,7 +131,7 @@ public class UnitsController : Controller
         unit.Description = model.Description;
 
         await _db.SaveChangesAsync(ct);
-        TempData["Success"] = "Unit updated.";
+        TempData["Success"] = Strings.Get("Unit updated.");
         return RedirectToAction(nameof(Index));
     }
 
@@ -143,7 +144,7 @@ public class UnitsController : Controller
 
         unit.SoftDelete();
         await _db.SaveChangesAsync(ct);
-        TempData["Success"] = "Unit deleted.";
+        TempData["Success"] = Strings.Get("Unit deleted.");
         return RedirectToAction(nameof(Index));
     }
 

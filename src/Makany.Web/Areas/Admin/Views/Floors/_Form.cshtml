@@ -1,4 +1,4 @@
-@model FloorFormViewModel
+﻿@model FloorFormViewModel
 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 <input type="hidden" asp-for="Id" />
 <div class="form-grid">
@@ -14,6 +14,6 @@
     </div>
     <div>
         <label asp-for="Name"></label>
-        <input asp-for="Name" class="form-control" placeholder="Ground, First..." />
+        <input asp-for="Name" class="form-control" placeholder="@L["Ground, First..."]" />
     </div>
 </div>

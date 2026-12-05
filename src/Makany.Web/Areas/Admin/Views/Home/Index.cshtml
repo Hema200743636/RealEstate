@@ -1,35 +1,35 @@
-@{
-    ViewData["Title"] = "Admin overview";
-    ViewData["Subtitle"] = "Everything in the system at a glance.";
+﻿@{
+    ViewData["Title"] = L["Admin overview"];
+    ViewData["Subtitle"] = L["Everything in the system at a glance."];
 }
 <div class="grid grid-4">
-    <div class="kpi tone-primary"><div class="label">Projects</div><div class="value">@ViewBag.Projects</div><div class="hint">Active projects</div></div>
-    <div class="kpi tone-info"><div class="label">Buildings</div><div class="value">@ViewBag.Buildings</div><div class="hint">@ViewBag.Floors floors</div></div>
-    <div class="kpi tone-success"><div class="label">Units</div><div class="value">@ViewBag.Units</div><div class="hint">Across all floors</div></div>
-    <div class="kpi tone-warning"><div class="label">Users</div><div class="value">@ViewBag.Users</div><div class="hint">All roles</div></div>
+    <div class="kpi tone-primary"><div class="label">@L["Projects"]</div><div class="value">@ViewBag.Projects</div><div class="hint">@L["Active projects"]</div></div>
+    <div class="kpi tone-info"><div class="label">@L["Buildings"]</div><div class="value">@ViewBag.Buildings</div><div class="hint">@ViewBag.Floors floors</div></div>
+    <div class="kpi tone-success"><div class="label">@L["Units"]</div><div class="value">@ViewBag.Units</div><div class="hint">@L["Across all floors"]</div></div>
+    <div class="kpi tone-warning"><div class="label">@L["Users"]</div><div class="value">@ViewBag.Users</div><div class="hint">@L["All roles"]</div></div>
 </div>
 <div class="grid grid-3 mt-2">
-    <div class="kpi"><div class="label">Leads</div><div class="value">@ViewBag.Leads</div><div class="hint">In the CRM</div></div>
-    <div class="kpi"><div class="label">Media items</div><div class="value">@ViewBag.Media</div><div class="hint">Images, videos and floor plans</div></div>
-    <div class="kpi"><div class="label">Roles</div><div class="value">4</div><div class="hint">Customer, Sales, Manager, Admin</div></div>
+    <div class="kpi"><div class="label">@L["Leads"]</div><div class="value">@ViewBag.Leads</div><div class="hint">@L["In the CRM"]</div></div>
+    <div class="kpi"><div class="label">@L["Media items"]</div><div class="value">@ViewBag.Media</div><div class="hint">@L["Images, videos and floor plans"]</div></div>
+    <div class="kpi"><div class="label">@L["Roles"]</div><div class="value">4</div><div class="hint">@L["Customer, Sales, Manager, Admin"]</div></div>
 </div>
 
 <div class="grid grid-2 mt-2">
     <div class="card">
-        <h2 class="card-title">Manage the property catalogue</h2>
-        <p class="card-sub">Projects, buildings, floors, units and payment plans.</p>
+        <h2 class="card-title">@L["Manage the property catalogue"]</h2>
+        <p class="card-sub">@L["Projects, buildings, floors, units and payment plans."]</p>
         <div class="row mt-1">
-            <a class="btn btn-primary btn-sm" asp-controller="Projects" asp-action="Create">New project</a>
-            <a class="btn btn-outline btn-sm" asp-controller="Units" asp-action="Create">New unit</a>
-            <a class="btn btn-outline btn-sm" asp-controller="Media" asp-action="Upload">Upload media</a>
+            <a class="btn btn-primary btn-sm" asp-controller="Projects" asp-action="Create">@L["New project"]</a>
+            <a class="btn btn-outline btn-sm" asp-controller="Units" asp-action="Create">@L["New unit"]</a>
+            <a class="btn btn-outline btn-sm" asp-controller="Media" asp-action="Upload">@L["Upload media"]</a>
         </div>
     </div>
     <div class="card">
-        <h2 class="card-title">Manage people and lookups</h2>
-        <p class="card-sub">Staff accounts, roles and the lost reason list.</p>
+        <h2 class="card-title">@L["Manage people and lookups"]</h2>
+        <p class="card-sub">@L["Staff accounts, roles and the lost reason list."]</p>
         <div class="row mt-1">
-            <a class="btn btn-primary btn-sm" asp-controller="Users" asp-action="Create">New staff account</a>
-            <a class="btn btn-outline btn-sm" asp-controller="LostReasons" asp-action="Index">Lost reasons</a>
+            <a class="btn btn-primary btn-sm" asp-controller="Users" asp-action="Create">@L["New staff account"]</a>
+            <a class="btn btn-outline btn-sm" asp-controller="LostReasons" asp-action="Index">@L["Lost reasons"]</a>
         </div>
     </div>
 </div>

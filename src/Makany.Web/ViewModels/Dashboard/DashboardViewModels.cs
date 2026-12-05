@@ -1,3 +1,4 @@
+﻿using Makany.Web.Resources;
 using Makany.Domain.Entities;
 using Makany.Domain.Enums;
 
@@ -11,7 +12,7 @@ public class DashboardFilter
     public List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem> Projects { get; set; } = new();
     public string RangeLabel => From.HasValue || To.HasValue
         ? $"{From:dd MMM yyyy} - {To:dd MMM yyyy}"
-        : "All time";
+        : Strings.Get("All time");
 }
 
 public class KpiCard

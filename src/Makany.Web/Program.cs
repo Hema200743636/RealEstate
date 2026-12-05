@@ -1,10 +1,14 @@
+﻿using System.Globalization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using Makany.Data;
 using Makany.Data.Seed;
 using Makany.Domain.Common;
 using Makany.Domain.Entities;
+using Makany.Web.Controllers;
+using Makany.Web.Resources;
 using Makany.Web.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -42,6 +46,7 @@ builder.Services
     })
     .AddEntityFrameworkStores<MakanyDbContext>()
     .AddClaimsPrincipalFactory<AppClaimsPrincipalFactory>()
+    .AddErrorDescriber<MakanyIdentityErrorDescriber>()
     .AddDefaultTokenProviders();
 
 builder.Services.ConfigureApplicationCookie(options =>
@@ -57,7 +62,28 @@ builder.Services.ConfigureApplicationCookie(options =>
 // A deactivated account is signed out within five minutes (FR-07).
 builder.Services.Configure<SecurityStampValidatorOptions>(o => o.ValidationInterval = TimeSpan.FromMinutes(5));
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews()
+    .AddViewLocalization()
+    .AddDataAnnotationsLocalization(o =>
+        o.DataAnnotationLocalizerProvider = (type, factory) => factory.Create(typeof(SharedResource)));
+
+// Bilingual interface: English (default) and Arabic. The choice is kept in a cookie set by
+// LanguageController, and the views read the strings from Resources/SharedResource*.resx.
+var supportedCultures = new[]
+{
+    new CultureInfo("en"),
+    new CultureInfo("ar-EG")
+};
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    options.DefaultRequestCulture = new RequestCulture("en", "en");
+    options.SupportedCultures = supportedCultures;
+    options.SupportedUICultures = supportedCultures;
+    options.RequestCultureProviders.Insert(0, new CookieRequestCultureProvider
+    {
+        CookieName = LanguageController.CultureCookieName
+    });
+});
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
@@ -100,6 +126,8 @@ else
 {
     app.UseDeveloperExceptionPage();
 }
+
+app.UseRequestLocalization();
 
 app.UseStaticFiles();
 app.UseRouting();

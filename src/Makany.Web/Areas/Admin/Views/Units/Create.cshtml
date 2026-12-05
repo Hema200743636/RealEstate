@@ -1,13 +1,13 @@
-@model UnitFormViewModel
+﻿@model UnitFormViewModel
 @{
-    ViewData["Title"] = "New unit";
+    ViewData["Title"] = L["New unit"];
 }
 <div class="card" style="max-width:900px">
     <form method="post" asp-action="Create" class="stack">
         <partial name="_Form" model="Model" />
         <div class="row">
-            <button type="submit" class="btn btn-primary">Create unit</button>
-            <a class="btn btn-ghost" asp-action="Index">Cancel</a>
+            <button type="submit" class="btn btn-primary">@L["Create unit"]</button>
+            <a class="btn btn-ghost" asp-action="Index">@L["Cancel"]</a>
         </div>
     </form>
 </div>

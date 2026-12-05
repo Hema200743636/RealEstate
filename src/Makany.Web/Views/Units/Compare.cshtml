@@ -1,20 +1,20 @@
-@model CompareViewModel
+﻿@model CompareViewModel
 @{
-    ViewData["Title"] = "Compare units";
-    ViewData["Subtitle"] = "Side by side on price, area, rooms, finishing and payment plan.";
+    ViewData["Title"] = L["Compare units"];
+    ViewData["Subtitle"] = L["Side by side on price, area, rooms, finishing and payment plan."];
     var rows = new (string Label, Func<Unit, string> Value)[]
     {
-        ("Project", u => u.Floor?.Building?.Project?.Name ?? "-"),
-        ("Location", u => u.Floor?.Building?.Project?.Location ?? "-"),
-        ("Price", u => u.Price.Money()),
-        ("Area", u => u.Area.ToString("0") + " m²"),
-        ("Bedrooms", u => u.Bedrooms.ToString()),
-        ("Bathrooms", u => u.Bathrooms.ToString()),
-        ("Type", u => u.UnitType.Label()),
-        ("Finishing", u => u.FinishingType.Label()),
-        ("Status", u => u.Status.Label()),
-        ("Delivery", u => Ui.DateLabel(u.DeliveryDate)),
-        ("Payment plans", u => u.PaymentPlans.Any() ? string.Join(", ", u.PaymentPlans.Select(p => $"{p.DownPaymentPercent:0.#}% / {p.Years}y")) : "-")
+        (L["Project"].Value, u => u.Floor?.Building?.Project?.Name ?? "-"),
+        (L["Location"].Value, u => u.Floor?.Building?.Project?.Location ?? "-"),
+        (L["Price"].Value, u => u.Price.Money()),
+        (L["Area"].Value, u => u.Area.ToString("0") + " m²"),
+        (L["Bedrooms"].Value, u => u.Bedrooms.ToString()),
+        (L["Bathrooms"].Value, u => u.Bathrooms.ToString()),
+        (L["Type"].Value, u => u.UnitType.Label()),
+        (L["Finishing"].Value, u => u.FinishingType.Label()),
+        (L["Status"].Value, u => u.Status.Label()),
+        (L["Delivery"].Value, u => Ui.DateLabel(u.DeliveryDate)),
+        (L["Payment plans"].Value, u => u.PaymentPlans.Any() ? string.Join(", ", u.PaymentPlans.Select(p => $"{p.DownPaymentPercent:0.#}% / {p.Years}y")) : "-")
     };
 }
 
@@ -23,9 +23,9 @@
     <div class="card">
         <div class="empty">
             <svg class="icon icon-lg"><use href="#i-compare" /></svg>
-            <h3>Nothing to compare yet</h3>
-            <p>Add 2 to 4 units from the search page.</p>
-            <a class="btn btn-primary" asp-controller="Units" asp-action="Index">Browse units</a>
+            <h3>@L["Nothing to compare yet"]</h3>
+            <p>@L["Add 2 to 4 units from the search page."]</p>
+            <a class="btn btn-primary" asp-controller="Units" asp-action="Index">@L["Browse units"]</a>
         </div>
     </div>
 }
@@ -46,7 +46,7 @@ else
                                     @Html.AntiForgeryToken()
                                     <input type="hidden" name="id" value="@unit.Id" />
                                     <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
-                                    <button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">@L["Remove"]</button>
                                 </form>
                             </th>
                         }
@@ -67,7 +67,7 @@ else
                         <td></td>
                         @foreach (var unit in Model.Units)
                         {
-                            <td><a class="btn btn-primary btn-sm" asp-action="Details" asp-route-id="@unit.Id">Open unit</a></td>
+                            <td><a class="btn btn-primary btn-sm" asp-action="Details" asp-route-id="@unit.Id">@L["Open unit"]</a></td>
                         }
                     </tr>
                 </tbody>
@@ -75,10 +75,10 @@ else
         </div>
     </div>
     <div class="row mt-2">
-        <a class="btn btn-outline" asp-action="Index">Keep searching</a>
+        <a class="btn btn-outline" asp-action="Index">@L["Keep searching"]</a>
         @if (Model.CanAddMore)
         {
-            <span class="muted small">You can add @(4 - Model.Units.Count) more unit(s).</span>
+            <span class="muted small">@L["You can add {0} more unit(s).", 4 - Model.Units.Count]</span>
         }
     </div>
 }

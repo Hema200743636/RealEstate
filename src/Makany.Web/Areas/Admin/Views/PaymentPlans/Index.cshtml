@@ -1,22 +1,22 @@
-@model List<PaymentPlan>
+﻿@model List<PaymentPlan>
 @{
-    ViewData["Title"] = "Payment plans";
-    ViewData["Subtitle"] = "Down payment, duration and frequency per unit.";
+    ViewData["Title"] = L["Payment plans"];
+    ViewData["Subtitle"] = L["Down payment, duration and frequency per unit."];
 }
 <div class="card">
     <div class="card-header">
-        <div><h2 class="card-title">@Model.Count plans</h2></div>
+        <div><h2 class="card-title">@L["{0} plans", Model.Count]</h2></div>
         <div class="row">
             <form method="get" asp-action="Index" class="row">
-                <input name="search" value="@ViewBag.Search" class="form-control" placeholder="Unit number" style="width:160px" />
-                <button type="submit" class="btn btn-outline btn-sm">Search</button>
+                <input name="search" value="@ViewBag.Search" class="form-control" placeholder="@L["Unit number"]" style="width:160px" />
+                <button type="submit" class="btn btn-outline btn-sm">@L["Search"]</button>
             </form>
-            <a class="btn btn-primary" asp-action="Create">New plan</a>
+            <a class="btn btn-primary" asp-action="Create">@L["New plan"]</a>
         </div>
     </div>
     <div class="table-wrap">
         <table class="table">
-            <thead><tr><th>Unit</th><th>Plan</th><th class="num">Down %</th><th class="num">Years</th><th>Frequency</th><th class="actions"></th></tr></thead>
+            <thead><tr><th>@L["Unit"]</th><th>@L["Plan"]</th><th class="num">@L["Down %"]</th><th class="num">@L["Years"]</th><th>@L["Frequency"]</th><th class="actions"></th></tr></thead>
             <tbody>
             @foreach (var plan in Model)
             {
@@ -30,11 +30,11 @@
                     <td class="num">@plan.Years</td>
                     <td>@plan.Frequency.Label()</td>
                     <td class="actions">
-                        <a class="btn btn-outline btn-sm" asp-action="Edit" asp-route-id="@plan.Id">Edit</a>
-                        <form asp-action="Delete" method="post" style="display:inline" data-confirm="Remove this payment plan?">
+                        <a class="btn btn-outline btn-sm" asp-action="Edit" asp-route-id="@plan.Id">@L["Edit"]</a>
+                        <form asp-action="Delete" method="post" style="display:inline" data-confirm="@L["Remove this payment plan?"]">
                             @Html.AntiForgeryToken()
                             <input type="hidden" name="id" value="@plan.Id" />
-                            <button type="submit" class="btn btn-ghost btn-sm">Delete</button>
+                            <button type="submit" class="btn btn-ghost btn-sm">@L["Delete"]</button>
                         </form>
                     </td>
                 </tr>

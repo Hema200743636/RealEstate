@@ -1,10 +1,11 @@
-using Microsoft.AspNetCore.Mvc.Rendering;
+﻿using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Makany.Data;
 using Makany.Domain.Common;
 using Makany.Domain.Entities;
 using Makany.Domain.Enums;
 using Makany.Web.ViewModels.Dashboard;
+using Makany.Web.Resources;
 
 namespace Makany.Web.Services;
 
@@ -129,13 +130,13 @@ public class DashboardService : IDashboardService
             RatingCount = ratingCount,
             Kpis = new List<KpiCard>
             {
-                new() { Label = "Open leads", Value = openLeads.ToString(), Hint = "New, contacted, visit, negotiation", Url = "/Leads", Tone = "primary" },
-                new() { Label = "Won", Value = won.ToString(), Hint = "Closed deals in range", Tone = "success" },
-                new() { Label = "Upcoming visits", Value = visits.Count.ToString(), Hint = "Pending or confirmed", Url = "/Visits/Manage", Tone = "info" },
-                new() { Label = "Follow-ups today", Value = followUps.Count(f => f.NextFollowUpDate == today).ToString(),
-                        Hint = $"{followUps.Count(f => f.NextFollowUpDate < today)} overdue", Url = "/Leads/MyFollowUps", Tone = "warning" },
-                new() { Label = "Customer rating", Value = ratingAverage?.ToString("0.0") ?? "-",
-                        Hint = ratingCount == 0 ? "No ratings yet" : $"{ratingCount} rating(s)", Tone = "dark" }
+                new() { Label = Strings.Get("Open leads"), Value = openLeads.ToString(), Hint = Strings.Get("New, contacted, visit, negotiation"), Url = "/Leads", Tone = "primary" },
+                new() { Label = Strings.Get("Won"), Value = won.ToString(), Hint = Strings.Get("Closed deals in range"), Tone = "success" },
+                new() { Label = Strings.Get("Upcoming visits"), Value = visits.Count.ToString(), Hint = Strings.Get("Pending or confirmed"), Url = "/Visits/Manage", Tone = "info" },
+                new() { Label = Strings.Get("Follow-ups today"), Value = followUps.Count(f => f.NextFollowUpDate == today).ToString(),
+                        Hint = Strings.Format("{0} overdue", followUps.Count(f => f.NextFollowUpDate < today)), Url = "/Leads/MyFollowUps", Tone = "warning" },
+                new() { Label = Strings.Get("Customer rating"), Value = ratingAverage?.ToString("0.0") ?? "-",
+                        Hint = ratingCount == 0 ? Strings.Get("No ratings yet") : Strings.Format("{0} rating(s)", ratingCount), Tone = "dark" }
             }
         };
     }
@@ -228,12 +229,12 @@ public class DashboardService : IDashboardService
             RatingCount = ratingCount,
             Kpis = new List<KpiCard>
             {
-                new() { Label = "Total leads", Value = leads.Count.ToString(), Hint = $"{leads.Count(l => l.Status == LeadStatus.New)} new", Url = "/Leads", Tone = "primary" },
-                new() { Label = "Site visits", Value = visits.Count.ToString(), Hint = "In the selected range", Url = "/Visits/Manage", Tone = "info" },
-                new() { Label = "Won / lost", Value = $"{won} / {lost}", Hint = "Conversion " + (leads.Count == 0 ? "0" : Math.Round(won * 100.0 / leads.Count, 1).ToString("0.0")) + "%", Tone = "success" },
-                new() { Label = "Reserved units", Value = reservedUnits.ToString(), Hint = $"{soldUnits} sold", Tone = "warning" },
-                new() { Label = "Avg agent rating", Value = overallRating?.ToString("0.0") ?? "-",
-                        Hint = ratingCount == 0 ? "No ratings yet" : $"{ratingCount} rating(s)", Url = "/Ratings/Overview", Tone = "dark" }
+                new() { Label = Strings.Get("Total leads"), Value = leads.Count.ToString(), Hint = Strings.Format("{0} new", leads.Count(l => l.Status == LeadStatus.New)), Url = "/Leads", Tone = "primary" },
+                new() { Label = Strings.Get("Site visits"), Value = visits.Count.ToString(), Hint = Strings.Get("In the selected range"), Url = "/Visits/Manage", Tone = "info" },
+                new() { Label = Strings.Get("Won / lost"), Value = $"{won} / {lost}", Hint = Strings.Format("Conversion {0}%", leads.Count == 0 ? "0" : Math.Round(won * 100.0 / leads.Count, 1).ToString("0.0")), Tone = "success" },
+                new() { Label = Strings.Get("Reserved units"), Value = reservedUnits.ToString(), Hint = Strings.Format("{0} sold", soldUnits), Tone = "warning" },
+                new() { Label = Strings.Get("Avg agent rating"), Value = overallRating?.ToString("0.0") ?? "-",
+                        Hint = ratingCount == 0 ? Strings.Get("No ratings yet") : Strings.Format("{0} rating(s)", ratingCount), Url = "/Ratings/Overview", Tone = "dark" }
             }
         };
     }
@@ -275,11 +276,11 @@ public class DashboardService : IDashboardService
             ByProject = manager.ProjectPerformance,
             Kpis = new List<KpiCard>
             {
-                new() { Label = "Leads", Value = leads.Count.ToString(), Tone = "primary" },
-                new() { Label = "Visits", Value = visits.Count.ToString(), Tone = "info" },
-                new() { Label = "Won", Value = totalWon.ToString(), Tone = "success" },
-                new() { Label = "Conversion rate", Value = (leads.Count == 0 ? "0" : Math.Round(totalWon * 100.0 / leads.Count, 1).ToString("0.0")) + "%", Tone = "success" },
-                new() { Label = "Lost", Value = totalLost.ToString(), Hint = "See lost lead analysis", Url = "/Dashboard/LostAnalysis", Tone = "danger" }
+                new() { Label = Strings.Get("Leads"), Value = leads.Count.ToString(), Tone = "primary" },
+                new() { Label = Strings.Get("Visits"), Value = visits.Count.ToString(), Tone = "info" },
+                new() { Label = Strings.Get("Won"), Value = totalWon.ToString(), Tone = "success" },
+                new() { Label = Strings.Get("Conversion rate"), Value = (leads.Count == 0 ? "0" : Math.Round(totalWon * 100.0 / leads.Count, 1).ToString("0.0")) + "%", Tone = "success" },
+                new() { Label = Strings.Get("Lost"), Value = totalLost.ToString(), Hint = Strings.Get("See lost lead analysis"), Url = "/Dashboard/LostAnalysis", Tone = "danger" }
             }
         };
     }

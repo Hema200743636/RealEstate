@@ -1,37 +1,37 @@
-@model UserListViewModel
+﻿@model UserListViewModel
 @{
-    ViewData["Title"] = "Users";
-    ViewData["Subtitle"] = "Admin, Manager, Sales and Customer accounts.";
+    ViewData["Title"] = L["Users"];
+    ViewData["Subtitle"] = L["Admin, Manager, Sales and Customer accounts."];
 }
 <div class="card">
     <form method="get" asp-action="Index" class="filters mb-2">
         <div>
-            <label>Search</label>
-            <input name="search" value="@Model.Search" class="form-control" placeholder="Name, email or phone" />
+            <label>@L["Search"]</label>
+            <input name="search" value="@Model.Search" class="form-control" placeholder="@L["Name, email or phone"]" />
         </div>
         <div>
-            <label>Role</label>
+            <label>@L["Role"]</label>
             <select name="role" asp-items="Model.Roles" class="form-control">
-                <option value="">All roles</option>
+                <option value="">@L["All roles"]</option>
             </select>
         </div>
         <div class="actions">
-            <button type="submit" class="btn btn-primary btn-sm">Filter</button>
-            <a class="btn btn-ghost btn-sm" asp-action="Index">Reset</a>
+            <button type="submit" class="btn btn-primary btn-sm">@L["Filter"]</button>
+            <a class="btn btn-ghost btn-sm" asp-action="Index">@L["Reset"]</a>
         </div>
     </form>
 
     <div class="card-header">
         <div>
-            <h2 class="card-title">@Model.Users.Count users</h2>
-            <p class="card-sub">@Model.ActiveCount active · @Model.InactiveCount inactive</p>
+            <h2 class="card-title">@L["{0} users", Model.Users.Count]</h2>
+            <p class="card-sub">@L["{0} active · {1} inactive", Model.ActiveCount, Model.InactiveCount]</p>
         </div>
-        <a class="btn btn-primary" asp-action="Create">New user</a>
+        <a class="btn btn-primary" asp-action="Create">@L["New user"]</a>
     </div>
 
     <div class="table-wrap">
         <table class="table">
-            <thead><tr><th>User</th><th>Role</th><th>Phone</th><th class="num">Leads</th><th class="num">Rating</th><th>Status</th><th class="actions"></th></tr></thead>
+            <thead><tr><th>@L["User"]</th><th>@L["Role"]</th><th>@L["Phone"]</th><th class="num">@L["Leads"]</th><th class="num">@L["Rating"]</th><th>@L["Status"]</th><th class="actions"></th></tr></thead>
             <tbody>
             @foreach (var user in Model.Users)
             {
@@ -49,13 +49,13 @@
                     <td class="cell-sub">@user.PhoneNumber</td>
                     <td class="num">@(user.Role == Roles.Sales ? user.LeadCount.ToString() : "—")</td>
                     <td class="num">@(user.AverageRating.HasValue ? user.AverageRating.Value.ToString("0.0") + " ★" : "—")</td>
-                    <td><span class="@(user.IsActive ? "badge badge-success" : "badge badge-muted")">@(user.IsActive ? "Active" : "Inactive")</span></td>
+                    <td><span class="@(user.IsActive ? "badge badge-success" : "badge badge-muted")">@(user.IsActive ? L["Active"] : L["Inactive"])</span></td>
                     <td class="actions">
-                        <a class="btn btn-outline btn-sm" asp-action="Edit" asp-route-id="@user.Id">Edit</a>
+                        <a class="btn btn-outline btn-sm" asp-action="Edit" asp-route-id="@user.Id">@L["Edit"]</a>
                         <form asp-action="ToggleActive" method="post" style="display:inline">
                             @Html.AntiForgeryToken()
                             <input type="hidden" name="id" value="@user.Id" />
-                            <button type="submit" class="btn btn-ghost btn-sm">@(user.IsActive ? "Deactivate" : "Activate")</button>
+                            <button type="submit" class="btn btn-ghost btn-sm">@(user.IsActive ? L["Deactivate"] : L["Activate"])</button>
                         </form>
                     </td>
                 </tr>

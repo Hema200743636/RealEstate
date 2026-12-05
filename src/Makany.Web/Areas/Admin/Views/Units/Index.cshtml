@@ -1,7 +1,7 @@
-@model AdminUnitListViewModel
+﻿@model AdminUnitListViewModel
 @{
-    ViewData["Title"] = "Units";
-    ViewData["Subtitle"] = "Every unit in the catalogue.";
+    ViewData["Title"] = L["Units"];
+    ViewData["Subtitle"] = L["Every unit in the catalogue."];
     var pager = new PaginationModel
     {
         Page = Model.Units.Page,
@@ -18,19 +18,19 @@
 <div class="card">
     <form method="get" asp-action="Index" class="filters mb-2">
         <div>
-            <label>Unit number</label>
-            <input name="search" value="@Model.Search" class="form-control" placeholder="A101" />
+            <label>@L["Unit number"]</label>
+            <input name="search" value="@Model.Search" class="form-control" placeholder="@L["A101"]" />
         </div>
         <div>
-            <label>Project</label>
+            <label>@L["Project"]</label>
             <select name="projectId" asp-items="Model.Projects" class="form-control">
-                <option value="">All projects</option>
+                <option value="">@L["All projects"]</option>
             </select>
         </div>
         <div>
-            <label>Status</label>
+            <label>@L["Status"]</label>
             <select name="status" class="form-control">
-                <option value="">Any status</option>
+                <option value="">@L["Any status"]</option>
                 @foreach (var status in Enum.GetValues<UnitStatus>())
                 {
                     <option value="@status" selected="@(Model.Status == status)">@status.Label()</option>
@@ -38,41 +38,41 @@
             </select>
         </div>
         <div class="actions">
-            <button type="submit" class="btn btn-primary btn-sm">Filter</button>
-            <a class="btn btn-ghost btn-sm" asp-action="Index">Reset</a>
+            <button type="submit" class="btn btn-primary btn-sm">@L["Filter"]</button>
+            <a class="btn btn-ghost btn-sm" asp-action="Index">@L["Reset"]</a>
         </div>
     </form>
 
     <div class="card-header">
         <div>
-            <h2 class="card-title">@Model.Units.TotalCount units</h2>
-            <p class="card-sub">Showing @Model.Units.FirstItemNumber-@Model.Units.LastItemNumber</p>
+            <h2 class="card-title">@L["{0} units", Model.Units.TotalCount]</h2>
+            <p class="card-sub">@L["Showing"] @Model.Units.FirstItemNumber-@Model.Units.LastItemNumber</p>
         </div>
-        <a class="btn btn-primary" asp-action="Create">New unit</a>
+        <a class="btn btn-primary" asp-action="Create">@L["New unit"]</a>
     </div>
 
     <div class="table-wrap">
         <table class="table">
-            <thead><tr><th>Unit</th><th>Location</th><th class="num">Price</th><th class="num">Area</th><th>Status</th><th class="actions"></th></tr></thead>
+            <thead><tr><th>@L["Unit"]</th><th>@L["Location"]</th><th class="num">@L["Price"]</th><th class="num">@L["Area"]</th><th>@L["Status"]</th><th class="actions"></th></tr></thead>
             <tbody>
             @foreach (var unit in Model.Units)
             {
                 <tr>
                     <td>
                         <div class="cell-title">@unit.UnitType.Label() @unit.UnitNumber</div>
-                        <div class="cell-sub">@unit.Bedrooms beds · @unit.Bathrooms baths</div>
+                        <div class="cell-sub">@L["{0} beds · {1} baths", unit.Bedrooms, unit.Bathrooms]</div>
                     </td>
                     <td class="cell-sub">@unit.Floor?.Building?.Project?.Name / @unit.Floor?.Building?.Name / @unit.Floor?.Name</td>
                     <td class="num">@unit.Price.MoneyShort()</td>
                     <td class="num">@unit.Area.ToString("0") m²</td>
                     <td><span class="@Ui.StatusClass(unit.Status)">@unit.Status.Label()</span></td>
                     <td class="actions">
-                        <a class="btn btn-outline btn-sm" asp-controller="PaymentPlans" asp-action="Index" asp-route-search="@unit.UnitNumber">Plans</a>
-                        <a class="btn btn-outline btn-sm" asp-action="Edit" asp-route-id="@unit.Id">Edit</a>
-                        <form asp-action="Delete" method="post" style="display:inline" data-confirm="Delete this unit? History is kept.">
+                        <a class="btn btn-outline btn-sm" asp-controller="PaymentPlans" asp-action="Index" asp-route-search="@unit.UnitNumber">@L["Plans"]</a>
+                        <a class="btn btn-outline btn-sm" asp-action="Edit" asp-route-id="@unit.Id">@L["Edit"]</a>
+                        <form asp-action="Delete" method="post" style="display:inline" data-confirm="@L["Delete this unit? History is kept."]">
                             @Html.AntiForgeryToken()
                             <input type="hidden" name="id" value="@unit.Id" />
-                            <button type="submit" class="btn btn-ghost btn-sm">Delete</button>
+                            <button type="submit" class="btn btn-ghost btn-sm">@L["Delete"]</button>
                         </form>
                     </td>
                 </tr>

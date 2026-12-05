@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -7,6 +7,7 @@ using Makany.Domain.Common;
 using Makany.Domain.Entities;
 using Makany.Web.Services;
 using Makany.Web.ViewModels.Ratings;
+using Makany.Web.Resources;
 
 namespace Makany.Web.Controllers;
 
@@ -49,13 +50,13 @@ public class RatingsController : Controller
 
         if (await _ratings.ForLeadAsync(leadId, ct) is not null)
         {
-            TempData["Info"] = "You already rated the agent for this lead.";
+            TempData["Info"] = Strings.Get("You already rated the agent for this lead.");
             return RedirectToAction(nameof(Index));
         }
 
         if (lead.Status is not (Domain.Enums.LeadStatus.Won or Domain.Enums.LeadStatus.Lost))
         {
-            TempData["Error"] = "You can rate the agent once the deal is closed (won or lost).";
+            TempData["Error"] = Strings.Get("You can rate the agent once the deal is closed (won or lost).");
             return RedirectToAction(nameof(Index));
         }
 
@@ -88,7 +89,7 @@ public class RatingsController : Controller
             return RedirectToAction(nameof(Index));
         }
 
-        TempData["Success"] = "Thanks for rating your sales agent.";
+        TempData["Success"] = Strings.Get("Thanks for rating your sales agent.");
         return RedirectToAction(nameof(Index));
     }
 

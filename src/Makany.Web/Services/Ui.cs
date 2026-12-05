@@ -1,21 +1,29 @@
 using System.ComponentModel.DataAnnotations;
+using System.Globalization;
 using System.Reflection;
 using Makany.Domain.Enums;
+using Makany.Web.Resources;
 
 namespace Makany.Web.Services;
 
-/// <summary>Small formatting helpers shared by the Razor views.</summary>
+/// <summary>
+/// Small formatting helpers shared by the Razor views. The texts they produce come from
+/// Resources/SharedResource.resx (English) and SharedResource.ar.resx (Arabic), so the labels
+/// follow the language selected in the interface.
+/// </summary>
 public static class Ui
 {
+    /// <summary>Localized label of an enum value (the [Display] name is the resource key).</summary>
     public static string Label(this Enum value) =>
-        value.GetType().GetField(value.ToString())?.GetCustomAttribute<DisplayAttribute>()?.Name ?? value.ToString();
+        Strings.Get(value.GetType().GetField(value.ToString())?.GetCustomAttribute<DisplayAttribute>()?.Name
+                    ?? value.ToString());
 
-    public static string Money(this decimal value) => value.ToString("N0") + " EGP";
+    public static string Money(this decimal value) => value.ToString("N0") + " " + Strings.Get("EGP");
 
     public static string MoneyShort(this decimal value) =>
-        value >= 1_000_000 ? (value / 1_000_000m).ToString("0.##") + "M EGP"
-        : value >= 1_000 ? (value / 1_000m).ToString("0.#") + "K EGP"
-        : value.ToString("N0") + " EGP";
+        value >= 1_000_000 ? (value / 1_000_000m).ToString("0.##") + " " + Strings.Get("M") + " " + Strings.Get("EGP")
+        : value >= 1_000 ? (value / 1_000m).ToString("0.#") + " " + Strings.Get("K") + " " + Strings.Get("EGP")
+        : value.ToString("N0") + " " + Strings.Get("EGP");
 
     public static string StatusClass(UnitStatus status) => status switch
     {
@@ -58,11 +66,11 @@ public static class Ui
     public static string TimeAgo(DateTime utc)
     {
         var span = DateTime.UtcNow - DateTime.SpecifyKind(utc, DateTimeKind.Utc);
-        if (span.TotalMinutes < 1) return "just now";
-        if (span.TotalMinutes < 60) return $"{(int)span.TotalMinutes}m ago";
-        if (span.TotalHours < 24) return $"{(int)span.TotalHours}h ago";
-        if (span.TotalDays < 7) return $"{(int)span.TotalDays}d ago";
-        return utc.ToString("dd MMM yyyy");
+        if (span.TotalMinutes < 1) return Strings.Get("just now");
+        if (span.TotalMinutes < 60) return Strings.Format("{0}m ago", (int)span.TotalMinutes);
+        if (span.TotalHours < 24) return Strings.Format("{0}h ago", (int)span.TotalHours);
+        if (span.TotalDays < 7) return Strings.Format("{0}d ago", (int)span.TotalDays);
+        return utc.ToString("dd MMM yyyy", CultureInfo.CurrentCulture);
     }
 
     public static string DateLabel(DateOnly? date) => date?.ToString("dd MMM yyyy") ?? "-";
@@ -70,9 +78,9 @@ public static class Ui
     public static string DayLabel(DateOnly date)
     {
         var today = DateOnly.FromDateTime(DateTime.Now);
-        if (date == today) return "Today";
-        if (date == today.AddDays(1)) return "Tomorrow";
-        if (date == today.AddDays(-1)) return "Yesterday";
+        if (date == today) return Strings.Get("Today");
+        if (date == today.AddDays(1)) return Strings.Get("Tomorrow");
+        if (date == today.AddDays(-1)) return Strings.Get("Yesterday");
         return date.ToString("ddd, dd MMM");
     }
 

@@ -1,14 +1,14 @@
-@model ProfileViewModel
+﻿@model ProfileViewModel
 @{
-    ViewData["Title"] = "My profile";
-    ViewData["Subtitle"] = "Keep your contact details up to date.";
+    ViewData["Title"] = L["My profile"];
+    ViewData["Subtitle"] = L["Keep your contact details up to date."];
 }
 <div class="grid grid-2">
     <div class="card">
         <div class="card-header">
             <div>
-                <h2 class="card-title">Profile details</h2>
-                <p class="card-sub">Your name and phone number are used when a sales agent contacts you.</p>
+                <h2 class="card-title">@L["Profile details"]</h2>
+                <p class="card-sub">@L["Your name and phone number are used when a sales agent contacts you."]</p>
             </div>
             <span class="avatar lg">@Ui.Initials(Model.FullName)</span>
         </div>
@@ -27,37 +27,37 @@
             <div>
                 <label asp-for="Email"></label>
                 <input asp-for="Email" class="form-control" readonly />
-                <div class="hint">The email is your sign-in name and cannot be changed here.</div>
+                <div class="hint">@L["The email is your sign-in name and cannot be changed here."]</div>
             </div>
             <div class="row-between">
                 <span class="chip">Role: @Model.Role</span>
                 <span class="muted small">Member since @Model.CreatedAt.ToString("dd MMM yyyy")</span>
             </div>
-            <button type="submit" class="btn btn-primary">Save changes</button>
+            <button type="submit" class="btn btn-primary">@L["Save changes"]</button>
         </form>
     </div>
 
     <div class="card">
         <div class="card-header">
             <div>
-                <h2 class="card-title">Change password</h2>
-                <p class="card-sub">Use at least 6 characters including a number.</p>
+                <h2 class="card-title">@L["Change password"]</h2>
+                <p class="card-sub">@L["Use at least 6 characters including a number."]</p>
             </div>
         </div>
         <form method="post" asp-action="ChangePassword" class="stack">
             <div>
-                <label>Current password</label>
+                <label>@L["Current password"]</label>
                 <input type="password" name="CurrentPassword" class="form-control" required />
             </div>
             <div>
-                <label>New password</label>
+                <label>@L["New password"]</label>
                 <input type="password" name="NewPassword" class="form-control" required />
             </div>
             <div>
-                <label>Confirm new password</label>
+                <label>@L["Confirm new password"]</label>
                 <input type="password" name="ConfirmNewPassword" class="form-control" required />
             </div>
-            <button type="submit" class="btn btn-outline">Change password</button>
+            <button type="submit" class="btn btn-outline">@L["Change password"]</button>
         </form>
     </div>
 </div>

@@ -1,10 +1,11 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Makany.Domain.Common;
 using Makany.Domain.Entities;
 using Makany.Web.Services;
 using Makany.Web.ViewModels.Account;
+using Makany.Web.Resources;
 
 namespace Makany.Web.Controllers;
 
@@ -107,7 +108,7 @@ public class AccountController : Controller
         await _leads.LinkUnlinkedLeadsAsync(user);
 
         await _signIn.SignInAsync(user, isPersistent: false);
-        TempData["Success"] = "Welcome! Your customer account is ready.";
+        TempData["Success"] = Strings.Get("Welcome! Your customer account is ready.");
         return RedirectToAction("Index", "Units");
     }
 
@@ -137,7 +138,7 @@ public class AccountController : Controller
         if (user is null || !user.IsActive)
         {
             TempData["ResetLink"] = null;
-            TempData["Info"] = "If an account exists for that email, a reset link has been created.";
+            TempData["Info"] = Strings.Get("If an account exists for that email, a reset link has been created.");
             return RedirectToAction(nameof(ForgotPasswordConfirmation));
         }
 
@@ -168,7 +169,7 @@ public class AccountController : Controller
         var user = await _users.FindByEmailAsync(model.Email);
         if (user is null)
         {
-            TempData["Success"] = "Your password was reset. You can sign in now.";
+            TempData["Success"] = Strings.Get("Your password was reset. You can sign in now.");
             return RedirectToAction(nameof(Login));
         }
 
@@ -179,7 +180,7 @@ public class AccountController : Controller
             return View(model);
         }
 
-        TempData["Success"] = "Your password was reset. You can sign in now.";
+        TempData["Success"] = Strings.Get("Your password was reset. You can sign in now.");
         return RedirectToAction(nameof(Login));
     }
 
@@ -225,7 +226,7 @@ public class AccountController : Controller
             return View(model);
         }
 
-        TempData["Success"] = "Profile updated.";
+        TempData["Success"] = Strings.Get("Profile updated.");
         return RedirectToAction(nameof(Profile));
     }
 
@@ -250,7 +251,7 @@ public class AccountController : Controller
         }
 
         await _signIn.RefreshSignInAsync(user);
-        TempData["Success"] = "Password changed.";
+        TempData["Success"] = Strings.Get("Password changed.");
         return RedirectToAction(nameof(Profile));
     }
 

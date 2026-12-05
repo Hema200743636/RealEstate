@@ -1,18 +1,18 @@
-@model MediaFormViewModel
+﻿@model MediaFormViewModel
 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 <input type="hidden" asp-for="Id" />
 <div class="form-grid">
     <div>
         <label asp-for="ProjectId"></label>
         <select asp-for="ProjectId" asp-items="Model.Projects" class="form-control">
-            <option value="">No project</option>
+            <option value="">@L["No project"]</option>
         </select>
-        <div class="hint">Set a project or a unit, not both.</div>
+        <div class="hint">@L["Set a project or a unit, not both."]</div>
     </div>
     <div>
         <label asp-for="UnitId"></label>
         <select asp-for="UnitId" asp-items="Model.Units" class="form-control">
-            <option value="">No unit</option>
+            <option value="">@L["No unit"]</option>
         </select>
     </div>
     <div>
@@ -26,22 +26,22 @@
     </div>
     <div>
         <label asp-for="Title"></label>
-        <input asp-for="Title" class="form-control" placeholder="Living room, cover, floor plan..." />
+        <input asp-for="Title" class="form-control" placeholder="@L["Living room, cover, floor plan..."]" />
     </div>
     <div class="full">
         <label asp-for="Url"></label>
-        <input asp-for="Url" class="form-control" placeholder="/img/unit-placeholder-1.svg or an external URL" />
+        <input asp-for="Url" class="form-control" placeholder="@L["/img/unit-placeholder-1.svg or an external URL"]" />
     </div>
     <div class="full">
         <label asp-for="File"></label>
         <input asp-for="File" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp,.gif,.svg,.mp4,.webm" />
-        <div class="hint">Up to 25 MB. Images, mp4/webm video, or floor plans.</div>
+        <div class="hint">@L["Up to 25 MB. Images, mp4/webm video, or floor plans."]</div>
     </div>
     <div>
         <label asp-for="SortOrder"></label>
         <input asp-for="SortOrder" class="form-control" type="number" />
     </div>
     <div>
-        <label class="checkbox"><input asp-for="IsCover" /> Use as cover image</label>
+        <label class="checkbox"><input asp-for="IsCover" /> @L["Use as cover image"]</label>
     </div>
 </div>

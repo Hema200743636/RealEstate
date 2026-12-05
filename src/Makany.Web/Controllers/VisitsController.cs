@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -9,6 +9,7 @@ using Makany.Domain.Entities;
 using Makany.Domain.Enums;
 using Makany.Web.Services;
 using Makany.Web.ViewModels.Visits;
+using Makany.Web.Resources;
 
 namespace Makany.Web.Controllers;
 
@@ -71,8 +72,8 @@ public class VisitsController : Controller
             return View(model);
         }
 
-        TempData["Success"] = $"Your visit is booked for {model.VisitDate:dd MMM yyyy} at {model.VisitTime:HH:mm}. " +
-                              "A sales agent will confirm it.";
+        TempData["Success"] = Strings.Format("Your visit is booked for {0} at {1}. A sales agent will confirm it.",
+                                  model.VisitDate.ToString("dd MMM yyyy"), model.VisitTime.ToString("HH:mm"));
         return RedirectToAction(nameof(Index));
     }
 
@@ -83,7 +84,7 @@ public class VisitsController : Controller
     {
         var userId = _users.GetUserId(User)!;
         var result = await _visits.CancelAsync(id, userId, reason, ct);
-        TempData[result.Succeeded ? "Success" : "Error"] = result.Succeeded ? "Visit cancelled." : result.Error;
+        TempData[result.Succeeded ? "Success" : "Error"] = result.Succeeded ? Strings.Get("Visit cancelled.") : result.Error;
         return RedirectToAction(nameof(Index));
     }
 
@@ -123,7 +124,7 @@ public class VisitsController : Controller
         var result = await _visits.UpdateStatusAsync(input.VisitId, input.Status, input.Reason, userId,
             user?.FullName ?? "Staff", ct);
 
-        TempData[result.Succeeded ? "Success" : "Error"] = result.Succeeded ? $"Visit marked {input.Status.Label()}." : result.Error;
+        TempData[result.Succeeded ? "Success" : "Error"] = result.Succeeded ? Strings.Format("Visit marked {0}.", input.Status.Label()) : result.Error;
         return RedirectToAction(nameof(Manage));
     }
 

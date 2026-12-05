@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -7,6 +7,7 @@ using Makany.Domain.Common;
 using Makany.Domain.Entities;
 using Makany.Web.Services;
 using Makany.Web.ViewModels.Units;
+using Makany.Web.Resources;
 
 namespace Makany.Web.Controllers;
 
@@ -55,12 +56,12 @@ public class FavoritesController : Controller
         {
             if (!await _db.Units.AnyAsync(u => u.Id == unitId, ct)) return NotFound();
             _db.Favorites.Add(new Favorite { CustomerId = userId, UnitId = unitId });
-            TempData["Success"] = "Unit saved to your favorites.";
+            TempData["Success"] = Strings.Get("Unit saved to your favorites.");
         }
         else
         {
             _db.Favorites.Remove(existing);
-            TempData["Success"] = "Unit removed from your favorites.";
+            TempData["Success"] = Strings.Get("Unit removed from your favorites.");
         }
 
         await _db.SaveChangesAsync(ct);

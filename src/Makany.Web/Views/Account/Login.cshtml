@@ -1,10 +1,10 @@
-@model LoginViewModel
+﻿@model LoginViewModel
 @{
     Layout = "_AuthLayout";
-    ViewData["Title"] = "Sign in";
+    ViewData["Title"] = L["Sign in"];
 }
-<h1>Welcome back</h1>
-<p class="muted">Sign in to search units, manage leads or open your dashboard.</p>
+<h1>@L["Welcome back"]</h1>
+<p class="muted">@L["Sign in to search units, manage leads or open your dashboard."]</p>
 
 <form method="post" asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl" class="stack mt-2">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
@@ -15,21 +15,21 @@
     </div>
     <div>
         <label asp-for="Password"></label>
-        <input asp-for="Password" class="form-control" autocomplete="current-password" placeholder="Your password" />
+        <input asp-for="Password" class="form-control" autocomplete="current-password" placeholder="@L["Your password"]" />
         <span asp-validation-for="Password" class="field-error"></span>
     </div>
     <div class="row-between">
-        <label class="checkbox"><input asp-for="RememberMe" /> Remember me</label>
-        <a asp-action="ForgotPassword" class="small">Forgot password?</a>
+        <label class="checkbox"><input asp-for="RememberMe" /> @L["Remember me"]</label>
+        <a asp-action="ForgotPassword" class="small">@L["Forgot password?"]</a>
     </div>
-    <button type="submit" class="btn btn-primary btn-lg">Sign in</button>
-    <p class="small muted mb-0">New here? <a asp-action="Register">Create a customer account</a></p>
+    <button type="submit" class="btn btn-primary btn-lg">@L["Sign in"]</button>
+    <p class="small muted mb-0">@L["New here?"] <a asp-action="Register">@L["Create a customer account"]</a></p>
 </form>
 
 <div class="demo mt-3">
-    <strong>Demo accounts</strong><br />
-    Admin <code>admin@makany.local</code> / <code>Admin@123</code><br />
-    Manager <code>manager@makany.local</code> / <code>Staff@123</code><br />
-    Sales <code>sara.sales@makany.local</code> / <code>Staff@123</code><br />
-    Customer <code>customer@makany.local</code> / <code>Customer@123</code>
+    <strong>@L["Demo accounts"]</strong><br />
+    @L["Admin"] <code>admin@makany.local</code> / <code>Admin@123</code><br />
+    @L["Manager"] <code>manager@makany.local</code> / <code>Staff@123</code><br />
+    @L["Sales"] <code>sara.sales@makany.local</code> / <code>Staff@123</code><br />
+    @L["Customer"] <code>customer@makany.local</code> / <code>Customer@123</code>
 </div>

@@ -360,3 +360,56 @@ table.table { width: 100%; border-collapse: separate; border-spacing: 0; font-si
   .gallery { grid-template-columns: 1fr; }
   .gallery-thumbs { grid-template-rows: none; grid-template-columns: repeat(3, 1fr); }
 }
+
+/* ---------- language switch ---------- */
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: #fff; border: 1px solid var(--border); border-radius: 11px; padding: 3px;
+  box-shadow: var(--shadow);
+}
+.lang-opt {
+  min-width: 34px; height: 32px; padding: 0 10px; border-radius: 8px;
+  display: grid; place-items: center; font-size: .8rem; font-weight: 700; color: var(--muted);
+}
+.lang-opt:hover { color: var(--primary-dark); background: #F7F6FE; }
+.lang-opt.on, .lang-opt.on:hover { background: var(--primary); color: #fff; }
+
+.auth-wrap { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 12px; }
+.auth-lang { align-self: flex-end; }
+
+/* ==========================================================================
+   Arabic (right-to-left) adjustments.
+   The document gets dir="rtl" from the layouts; everything below mirrors the
+   few places where site.css uses physical left/right values. The English
+   layout is untouched by any of these rules.
+   ========================================================================== */
+[dir="rtl"] body {
+  font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Noto Naskh Arabic", "Dubai", "Cairo", Arial, sans-serif;
+  line-height: 1.8;
+}
+/* Arabic has no upper/lower case and must not be letter-spaced. */
+[dir="rtl"] .brand small,
+[dir="rtl"] .nav-section,
+[dir="rtl"] .kpi .label,
+[dir="rtl"] .spec .k,
+[dir="rtl"] .table th,
+[dir="rtl"] .compare-table td:first-child { letter-spacing: 0; text-transform: none; }
+[dir="rtl"] .brand small { font-size: .74rem; }
+
+[dir="rtl"] .table th { text-align: right; }
+[dir="rtl"] .table .num,
+[dir="rtl"] .table .actions { text-align: left; }
+[dir="rtl"] .nav-link .count { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .icon-btn .dot { right: auto; left: 8px; }
+[dir="rtl"] .unit-media .badge { left: auto; right: 12px; }
+[dir="rtl"] .unit-media .fav { right: auto; left: 10px; }
+[dir="rtl"] .compare-table td:first-child { border-right: none; border-left: 1px solid var(--primary-100); }
+
+[dir="rtl"] .timeline { padding: 0 6px 0 0; }
+[dir="rtl"] .timeline li { padding: 0 24px 20px 0; border-left: none; border-right: 2px solid var(--border); }
+[dir="rtl"] .timeline li:last-child { border-right-color: transparent; }
+[dir="rtl"] .timeline .dot { left: auto; right: -7px; }
+
+[dir="rtl"] .validation-summary-errors ul { padding-left: 0; padding-right: 18px; }
+/* the star widget keeps its left-to-right order so the fill direction still matches */
+[dir="rtl"] .rating-input { direction: ltr; }

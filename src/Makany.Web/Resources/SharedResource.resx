@@ -1,0 +1,2044 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <!-- English UI strings. The key is the English text; the Arabic translation lives in SharedResource.ar.resx. -->
+  <data name="(cover)" xml:space="preserve">
+    <value>(cover)</value>
+  </data>
+  <data name="/img/unit-placeholder-1.svg or an external URL" xml:space="preserve">
+    <value>/img/unit-placeholder-1.svg or an external URL</value>
+  </data>
+  <data name="10% down / 8 years" xml:space="preserve">
+    <value>10% down / 8 years</value>
+  </data>
+  <data name="A sales agent confirms the visit and calls you." xml:space="preserve">
+    <value>A sales agent confirms the visit and calls you.</value>
+  </data>
+  <data name="A sales agent will call you. Your interest is added to your lead automatically." xml:space="preserve">
+    <value>A sales agent will call you. Your interest is added to your lead automatically.</value>
+  </data>
+  <data name="A101" xml:space="preserve">
+    <value>A101</value>
+  </data>
+  <data name="ASP.NET Core MVC practice project · Customer, Sales, Manager and Admin roles" xml:space="preserve">
+    <value>ASP.NET Core MVC practice project · Customer, Sales, Manager and Admin roles</value>
+  </data>
+  <data name="ASPNETCORE_ENVIRONMENT" xml:space="preserve">
+    <value>ASPNETCORE_ENVIRONMENT</value>
+  </data>
+  <data name="Access denied" xml:space="preserve">
+    <value>Access denied</value>
+  </data>
+  <data name="Account active" xml:space="preserve">
+    <value>Account active</value>
+  </data>
+  <data name="Account created for {0} ({1})." xml:space="preserve">
+    <value>Account created for {0} ({1}).</value>
+  </data>
+  <data name="Account deactivated." xml:space="preserve">
+    <value>Account deactivated.</value>
+  </data>
+  <data name="Account reactivated." xml:space="preserve">
+    <value>Account reactivated.</value>
+  </data>
+  <data name="Account updated." xml:space="preserve">
+    <value>Account updated.</value>
+  </data>
+  <data name="Across all floors" xml:space="preserve">
+    <value>Across all floors</value>
+  </data>
+  <data name="Activate" xml:space="preserve">
+    <value>Activate</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Active projects" xml:space="preserve">
+    <value>Active projects</value>
+  </data>
+  <data name="Add 2 to 4 units from the search page." xml:space="preserve">
+    <value>Add 2 to 4 units from the search page.</value>
+  </data>
+  <data name="Add a note" xml:space="preserve">
+    <value>Add a note</value>
+  </data>
+  <data name="Add an image, a video or a floor plan." xml:space="preserve">
+    <value>Add an image, a video or a floor plan.</value>
+  </data>
+  <data name="Add note" xml:space="preserve">
+    <value>Add note</value>
+  </data>
+  <data name="Add reason" xml:space="preserve">
+    <value>Add reason</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Admin overview" xml:space="preserve">
+    <value>Admin overview</value>
+  </data>
+  <data name="Admin, Manager, Sales and Customer accounts." xml:space="preserve">
+    <value>Admin, Manager, Sales and Customer accounts.</value>
+  </data>
+  <data name="Administration" xml:space="preserve">
+    <value>Administration</value>
+  </data>
+  <data name="Advanced unit search, favorites and comparison" xml:space="preserve">
+    <value>Advanced unit search, favorites and comparison</value>
+  </data>
+  <data name="After your deal is closed you can rate the agent who handled it." xml:space="preserve">
+    <value>After your deal is closed you can rate the agent who handled it.</value>
+  </data>
+  <data name="Agent" xml:space="preserve">
+    <value>Agent</value>
+  </data>
+  <data name="Agent performance" xml:space="preserve">
+    <value>Agent performance</value>
+  </data>
+  <data name="Agent ratings" xml:space="preserve">
+    <value>Agent ratings</value>
+  </data>
+  <data name="Agents rated" xml:space="preserve">
+    <value>Agents rated</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="All agents, all time" xml:space="preserve">
+    <value>All agents, all time</value>
+  </data>
+  <data name="All buildings" xml:space="preserve">
+    <value>All buildings</value>
+  </data>
+  <data name="All leads" xml:space="preserve">
+    <value>All leads</value>
+  </data>
+  <data name="All leads, with assignment and pipeline health." xml:space="preserve">
+    <value>All leads, with assignment and pipeline health.</value>
+  </data>
+  <data name="All locations" xml:space="preserve">
+    <value>All locations</value>
+  </data>
+  <data name="All owners" xml:space="preserve">
+    <value>All owners</value>
+  </data>
+  <data name="All projects" xml:space="preserve">
+    <value>All projects</value>
+  </data>
+  <data name="All roles" xml:space="preserve">
+    <value>All roles</value>
+  </data>
+  <data name="All statuses" xml:space="preserve">
+    <value>All statuses</value>
+  </data>
+  <data name="All time" xml:space="preserve">
+    <value>All time</value>
+  </data>
+  <data name="All units" xml:space="preserve">
+    <value>All units</value>
+  </data>
+  <data name="Already registered?" xml:space="preserve">
+    <value>Already registered?</value>
+  </data>
+  <data name="An account with this sign-in already exists." xml:space="preserve">
+    <value>An account with this sign-in already exists.</value>
+  </data>
+  <data name="An error occurred while processing your request." xml:space="preserve">
+    <value>An error occurred while processing your request.</value>
+  </data>
+  <data name="An unexpected error happened while processing your request. Try again, and if it keeps happening contact an administrator." xml:space="preserve">
+    <value>An unexpected error happened while processing your request. Try again, and if it keeps happening contact an administrator.</value>
+  </data>
+  <data name="An unknown failure has occurred." xml:space="preserve">
+    <value>An unknown failure has occurred.</value>
+  </data>
+  <data name="Annual interest % (0 = interest free)" xml:space="preserve">
+    <value>Annual interest % (0 = interest free)</value>
+  </data>
+  <data name="Annual interest rate %" xml:space="preserve">
+    <value>Annual interest rate %</value>
+  </data>
+  <data name="Annual interest rate % (0 = interest free)" xml:space="preserve">
+    <value>Annual interest rate % (0 = interest free)</value>
+  </data>
+  <data name="Any" xml:space="preserve">
+    <value>Any</value>
+  </data>
+  <data name="Any agent" xml:space="preserve">
+    <value>Any agent</value>
+  </data>
+  <data name="Any project" xml:space="preserve">
+    <value>Any project</value>
+  </data>
+  <data name="Any source" xml:space="preserve">
+    <value>Any source</value>
+  </data>
+  <data name="Any status" xml:space="preserve">
+    <value>Any status</value>
+  </data>
+  <data name="Any type" xml:space="preserve">
+    <value>Any type</value>
+  </data>
+  <data name="Anything the agent should know before the visit?" xml:space="preserve">
+    <value>Anything the agent should know before the visit?</value>
+  </data>
+  <data name="Anything worth remembering about this lead" xml:space="preserve">
+    <value>Anything worth remembering about this lead</value>
+  </data>
+  <data name="Apartment" xml:space="preserve">
+    <value>Apartment</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Area" xml:space="preserve">
+    <value>Area</value>
+  </data>
+  <data name="Area (m²)" xml:space="preserve">
+    <value>Area (m²)</value>
+  </data>
+  <data name="Area: large to small" xml:space="preserve">
+    <value>Area: large to small</value>
+  </data>
+  <data name="Area: small to large" xml:space="preserve">
+    <value>Area: small to large</value>
+  </data>
+  <data name="Assign" xml:space="preserve">
+    <value>Assign</value>
+  </data>
+  <data name="Assigned" xml:space="preserve">
+    <value>Assigned</value>
+  </data>
+  <data name="Assigned agent" xml:space="preserve">
+    <value>Assigned agent</value>
+  </data>
+  <data name="Assignment" xml:space="preserve">
+    <value>Assignment</value>
+  </data>
+  <data name="At least 6 characters, including a number." xml:space="preserve">
+    <value>At least 6 characters, including a number.</value>
+  </data>
+  <data name="At least 6 characters." xml:space="preserve">
+    <value>At least 6 characters.</value>
+  </data>
+  <data name="Available" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="Average" xml:space="preserve">
+    <value>Average</value>
+  </data>
+  <data name="Average rating" xml:space="preserve">
+    <value>Average rating</value>
+  </data>
+  <data name="Avg agent rating" xml:space="preserve">
+    <value>Avg agent rating</value>
+  </data>
+  <data name="Back to home" xml:space="preserve">
+    <value>Back to home</value>
+  </data>
+  <data name="Back to sign in" xml:space="preserve">
+    <value>Back to sign in</value>
+  </data>
+  <data name="Bathrooms" xml:space="preserve">
+    <value>Bathrooms</value>
+  </data>
+  <data name="Bedrooms" xml:space="preserve">
+    <value>Bedrooms</value>
+  </data>
+  <data name="Book a site visit" xml:space="preserve">
+    <value>Book a site visit</value>
+  </data>
+  <data name="Book a visit" xml:space="preserve">
+    <value>Book a visit</value>
+  </data>
+  <data name="Book a visit from any unit page, then track it here." xml:space="preserve">
+    <value>Book a visit from any unit page, then track it here.</value>
+  </data>
+  <data name="Booking a visit creates a lead for you so the sales team can follow up. You can rate your agent after the deal closes." xml:space="preserve">
+    <value>Booking a visit creates a lead for you so the sales team can follow up. You can rate your agent after the deal closes.</value>
+  </data>
+  <data name="Browse units" xml:space="preserve">
+    <value>Browse units</value>
+  </data>
+  <data name="Budget, preferred area, anything useful" xml:space="preserve">
+    <value>Budget, preferred area, anything useful</value>
+  </data>
+  <data name="Building" xml:space="preserve">
+    <value>Building</value>
+  </data>
+  <data name="Building / floor" xml:space="preserve">
+    <value>Building / floor</value>
+  </data>
+  <data name="Building A" xml:space="preserve">
+    <value>Building A</value>
+  </data>
+  <data name="Building created." xml:space="preserve">
+    <value>Building created.</value>
+  </data>
+  <data name="Building deleted." xml:space="preserve">
+    <value>Building deleted.</value>
+  </data>
+  <data name="Building updated." xml:space="preserve">
+    <value>Building updated.</value>
+  </data>
+  <data name="Buildings" xml:space="preserve">
+    <value>Buildings</value>
+  </data>
+  <data name="Buildings inside each project." xml:space="preserve">
+    <value>Buildings inside each project.</value>
+  </data>
+  <data name="By agent" xml:space="preserve">
+    <value>By agent</value>
+  </data>
+  <data name="By project" xml:space="preserve">
+    <value>By project</value>
+  </data>
+  <data name="By reason" xml:space="preserve">
+    <value>By reason</value>
+  </data>
+  <data name="Calculate" xml:space="preserve">
+    <value>Calculate</value>
+  </data>
+  <data name="Calls, meetings and next steps." xml:space="preserve">
+    <value>Calls, meetings and next steps.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Cancel a visit at least a day before if your plans change." xml:space="preserve">
+    <value>Cancel a visit at least a day before if your plans change.</value>
+  </data>
+  <data name="Cancel this visit?" xml:space="preserve">
+    <value>Cancel this visit?</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Change password" xml:space="preserve">
+    <value>Change password</value>
+  </data>
+  <data name="Change status" xml:space="preserve">
+    <value>Change status</value>
+  </data>
+  <data name="Change unit status" xml:space="preserve">
+    <value>Change unit status</value>
+  </data>
+  <data name="Check your email" xml:space="preserve">
+    <value>Check your email</value>
+  </data>
+  <data name="Choose a date and time in the future." xml:space="preserve">
+    <value>Choose a date and time in the future.</value>
+  </data>
+  <data name="Choose a project" xml:space="preserve">
+    <value>Choose a project</value>
+  </data>
+  <data name="Choose a rating from 1 to 5 stars." xml:space="preserve">
+    <value>Choose a rating from 1 to 5 stars.</value>
+  </data>
+  <data name="Choose a reason" xml:space="preserve">
+    <value>Choose a reason</value>
+  </data>
+  <data name="Choose the project, date and time. A sales agent will confirm it." xml:space="preserve">
+    <value>Choose the project, date and time. A sales agent will confirm it.</value>
+  </data>
+  <data name="Clear filters" xml:space="preserve">
+    <value>Clear filters</value>
+  </data>
+  <data name="Closed deals in range" xml:space="preserve">
+    <value>Closed deals in range</value>
+  </data>
+  <data name="Comment (optional)" xml:space="preserve">
+    <value>Comment (optional)</value>
+  </data>
+  <data name="Compare" xml:space="preserve">
+    <value>Compare</value>
+  </data>
+  <data name="Compare units" xml:space="preserve">
+    <value>Compare units</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Confirm booking" xml:space="preserve">
+    <value>Confirm booking</value>
+  </data>
+  <data name="Confirm new password" xml:space="preserve">
+    <value>Confirm new password</value>
+  </data>
+  <data name="Confirm password" xml:space="preserve">
+    <value>Confirm password</value>
+  </data>
+  <data name="Confirm, complete or flag visits. Sales see their own leads' visits." xml:space="preserve">
+    <value>Confirm, complete or flag visits. Sales see their own leads' visits.</value>
+  </data>
+  <data name="Confirmed" xml:space="preserve">
+    <value>Confirmed</value>
+  </data>
+  <data name="Contacted" xml:space="preserve">
+    <value>Contacted</value>
+  </data>
+  <data name="Conversion" xml:space="preserve">
+    <value>Conversion</value>
+  </data>
+  <data name="Conversion rate" xml:space="preserve">
+    <value>Conversion rate</value>
+  </data>
+  <data name="Conversion {0}%" xml:space="preserve">
+    <value>Conversion {0}%</value>
+  </data>
+  <data name="Core &amp; Shell" xml:space="preserve">
+    <value>Core &amp; Shell</value>
+  </data>
+  <data name="Cover image" xml:space="preserve">
+    <value>Cover image</value>
+  </data>
+  <data name="Cover image set." xml:space="preserve">
+    <value>Cover image set.</value>
+  </data>
+  <data name="Create a customer account" xml:space="preserve">
+    <value>Create a customer account</value>
+  </data>
+  <data name="Create a lead" xml:space="preserve">
+    <value>Create a lead</value>
+  </data>
+  <data name="Create account" xml:space="preserve">
+    <value>Create account</value>
+  </data>
+  <data name="Create building" xml:space="preserve">
+    <value>Create building</value>
+  </data>
+  <data name="Create floor" xml:space="preserve">
+    <value>Create floor</value>
+  </data>
+  <data name="Create lead" xml:space="preserve">
+    <value>Create lead</value>
+  </data>
+  <data name="Create plan" xml:space="preserve">
+    <value>Create plan</value>
+  </data>
+  <data name="Create project" xml:space="preserve">
+    <value>Create project</value>
+  </data>
+  <data name="Create reset link" xml:space="preserve">
+    <value>Create reset link</value>
+  </data>
+  <data name="Create unit" xml:space="preserve">
+    <value>Create unit</value>
+  </data>
+  <data name="Create user" xml:space="preserve">
+    <value>Create user</value>
+  </data>
+  <data name="Create your account" xml:space="preserve">
+    <value>Create your account</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="Created from" xml:space="preserve">
+    <value>Created from</value>
+  </data>
+  <data name="Created to" xml:space="preserve">
+    <value>Created to</value>
+  </data>
+  <data name="Current password" xml:space="preserve">
+    <value>Current password</value>
+  </data>
+  <data name="Customer" xml:space="preserve">
+    <value>Customer</value>
+  </data>
+  <data name="Customer accounts can search units, save favorites and book site visits." xml:space="preserve">
+    <value>Customer accounts can search units, save favorites and book site visits.</value>
+  </data>
+  <data name="Customer rating" xml:space="preserve">
+    <value>Customer rating</value>
+  </data>
+  <data name="Customer submissions" xml:space="preserve">
+    <value>Customer submissions</value>
+  </data>
+  <data name="Customer, Sales, Manager, Admin" xml:space="preserve">
+    <value>Customer, Sales, Manager, Admin</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Deactivate" xml:space="preserve">
+    <value>Deactivate</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Delete this building?" xml:space="preserve">
+    <value>Delete this building?</value>
+  </data>
+  <data name="Delete this floor?" xml:space="preserve">
+    <value>Delete this floor?</value>
+  </data>
+  <data name="Delete this lead? The history is kept but the lead is hidden." xml:space="preserve">
+    <value>Delete this lead? The history is kept but the lead is hidden.</value>
+  </data>
+  <data name="Delete this media item?" xml:space="preserve">
+    <value>Delete this media item?</value>
+  </data>
+  <data name="Delete this project? History is kept." xml:space="preserve">
+    <value>Delete this project? History is kept.</value>
+  </data>
+  <data name="Delete this unit? History is kept." xml:space="preserve">
+    <value>Delete this unit? History is kept.</value>
+  </data>
+  <data name="Deleting a project hides it but keeps its history." xml:space="preserve">
+    <value>Deleting a project hides it but keeps its history.</value>
+  </data>
+  <data name="Delivery" xml:space="preserve">
+    <value>Delivery</value>
+  </data>
+  <data name="Delivery before" xml:space="preserve">
+    <value>Delivery before</value>
+  </data>
+  <data name="Delivery date" xml:space="preserve">
+    <value>Delivery date</value>
+  </data>
+  <data name="Demo accounts" xml:space="preserve">
+    <value>Demo accounts</value>
+  </data>
+  <data name="Development" xml:space="preserve">
+    <value>Development</value>
+  </data>
+  <data name="Development Mode" xml:space="preserve">
+    <value>Development Mode</value>
+  </data>
+  <data name="Distinct lost reasons" xml:space="preserve">
+    <value>Distinct lost reasons</value>
+  </data>
+  <data name="Down %" xml:space="preserve">
+    <value>Down %</value>
+  </data>
+  <data name="Down payment" xml:space="preserve">
+    <value>Down payment</value>
+  </data>
+  <data name="Down payment %" xml:space="preserve">
+    <value>Down payment %</value>
+  </data>
+  <data name="Down payment, duration and frequency per unit." xml:space="preserve">
+    <value>Down payment, duration and frequency per unit.</value>
+  </data>
+  <data name="Due" xml:space="preserve">
+    <value>Due</value>
+  </data>
+  <data name="Due today" xml:space="preserve">
+    <value>Due today</value>
+  </data>
+  <data name="Duplex" xml:space="preserve">
+    <value>Duplex</value>
+  </data>
+  <data name="E" xml:space="preserve">
+    <value>E</value>
+  </data>
+  <data name="EGP" xml:space="preserve">
+    <value>EGP</value>
+  </data>
+  <data name="EN" xml:space="preserve">
+    <value>EN</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Edit building" xml:space="preserve">
+    <value>Edit building</value>
+  </data>
+  <data name="Edit floor" xml:space="preserve">
+    <value>Edit floor</value>
+  </data>
+  <data name="Edit lead" xml:space="preserve">
+    <value>Edit lead</value>
+  </data>
+  <data name="Edit lost reason" xml:space="preserve">
+    <value>Edit lost reason</value>
+  </data>
+  <data name="Edit media" xml:space="preserve">
+    <value>Edit media</value>
+  </data>
+  <data name="Edit payment plan" xml:space="preserve">
+    <value>Edit payment plan</value>
+  </data>
+  <data name="Edit project" xml:space="preserve">
+    <value>Edit project</value>
+  </data>
+  <data name="Edit unit" xml:space="preserve">
+    <value>Edit unit</value>
+  </data>
+  <data name="Edit user" xml:space="preserve">
+    <value>Edit user</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Enter a valid phone number, for example +201001234567." xml:space="preserve">
+    <value>Enter a valid phone number, for example +201001234567.</value>
+  </data>
+  <data name="Enter the email you registered with and we will create a reset link." xml:space="preserve">
+    <value>Enter the email you registered with and we will create a reset link.</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Error." xml:space="preserve">
+    <value>Error.</value>
+  </data>
+  <data name="Estimate the installment for this unit." xml:space="preserve">
+    <value>Estimate the installment for this unit.</value>
+  </data>
+  <data name="Estimates only. No financial commitment is created (BR-13)." xml:space="preserve">
+    <value>Estimates only. No financial commitment is created (BR-13).</value>
+  </data>
+  <data name="Every unit in the catalogue." xml:space="preserve">
+    <value>Every unit in the catalogue.</value>
+  </data>
+  <data name="Everything in the system at a glance." xml:space="preserve">
+    <value>Everything in the system at a glance.</value>
+  </data>
+  <data name="Everything your sales team needs, in one place." xml:space="preserve">
+    <value>Everything your sales team needs, in one place.</value>
+  </data>
+  <data name="Exactly one agent owns this lead." xml:space="preserve">
+    <value>Exactly one agent owns this lead.</value>
+  </data>
+  <data name="Favorites" xml:space="preserve">
+    <value>Favorites</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Find a home" xml:space="preserve">
+    <value>Find a home</value>
+  </data>
+  <data name="Find a unit" xml:space="preserve">
+    <value>Find a unit</value>
+  </data>
+  <data name="Find your unit" xml:space="preserve">
+    <value>Find your unit</value>
+  </data>
+  <data name="Finishing" xml:space="preserve">
+    <value>Finishing</value>
+  </data>
+  <data name="Floor" xml:space="preserve">
+    <value>Floor</value>
+  </data>
+  <data name="Floor Plan" xml:space="preserve">
+    <value>Floor Plan</value>
+  </data>
+  <data name="Floor created." xml:space="preserve">
+    <value>Floor created.</value>
+  </data>
+  <data name="Floor deleted." xml:space="preserve">
+    <value>Floor deleted.</value>
+  </data>
+  <data name="Floor number" xml:space="preserve">
+    <value>Floor number</value>
+  </data>
+  <data name="Floor plan" xml:space="preserve">
+    <value>Floor plan</value>
+  </data>
+  <data name="Floor updated." xml:space="preserve">
+    <value>Floor updated.</value>
+  </data>
+  <data name="Floors" xml:space="preserve">
+    <value>Floors</value>
+  </data>
+  <data name="Floors inside each building." xml:space="preserve">
+    <value>Floors inside each building.</value>
+  </data>
+  <data name="Follow-up" xml:space="preserve">
+    <value>Follow-up</value>
+  </data>
+  <data name="Follow-up date passed" xml:space="preserve">
+    <value>Follow-up date passed</value>
+  </data>
+  <data name="Follow-up logged." xml:space="preserve">
+    <value>Follow-up logged.</value>
+  </data>
+  <data name="Follow-ups" xml:space="preserve">
+    <value>Follow-ups</value>
+  </data>
+  <data name="Follow-ups today" xml:space="preserve">
+    <value>Follow-ups today</value>
+  </data>
+  <data name="For a person who has no account yet. The lead can be linked to an account later." xml:space="preserve">
+    <value>For a person who has no account yet. The lead can be linked to an account later.</value>
+  </data>
+  <data name="Forgot password" xml:space="preserve">
+    <value>Forgot password</value>
+  </data>
+  <data name="Forgot password?" xml:space="preserve">
+    <value>Forgot password?</value>
+  </data>
+  <data name="Frequency" xml:space="preserve">
+    <value>Frequency</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="Full name" xml:space="preserve">
+    <value>Full name</value>
+  </data>
+  <data name="Fully Finished" xml:space="preserve">
+    <value>Fully Finished</value>
+  </data>
+  <data name="General visit" xml:space="preserve">
+    <value>General visit</value>
+  </data>
+  <data name="General visit (no specific unit)" xml:space="preserve">
+    <value>General visit (no specific unit)</value>
+  </data>
+  <data name="Go to my home page" xml:space="preserve">
+    <value>Go to my home page</value>
+  </data>
+  <data name="Good to know" xml:space="preserve">
+    <value>Good to know</value>
+  </data>
+  <data name="Ground, First..." xml:space="preserve">
+    <value>Ground, First...</value>
+  </data>
+  <data name="Hidden" xml:space="preserve">
+    <value>Hidden</value>
+  </data>
+  <data name="Hide" xml:space="preserve">
+    <value>Hide</value>
+  </data>
+  <data name="Hold Ctrl (or Cmd) to select more than one unit." xml:space="preserve">
+    <value>Hold Ctrl (or Cmd) to select more than one unit.</value>
+  </data>
+  <data name="Home Page" xml:space="preserve">
+    <value>Home Page</value>
+  </data>
+  <data name="How it works" xml:space="preserve">
+    <value>How it works</value>
+  </data>
+  <data name="How was {0}?" xml:space="preserve">
+    <value>How was {0}?</value>
+  </data>
+  <data name="If an account exists for that email, a reset link has been created." xml:space="preserve">
+    <value>If an account exists for that email, a reset link has been created.</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="Images, videos and floor plans" xml:space="preserve">
+    <value>Images, videos and floor plans</value>
+  </data>
+  <data name="Images, videos and floor plans." xml:space="preserve">
+    <value>Images, videos and floor plans.</value>
+  </data>
+  <data name="In compare" xml:space="preserve">
+    <value>In compare</value>
+  </data>
+  <data name="In the CRM" xml:space="preserve">
+    <value>In the CRM</value>
+  </data>
+  <data name="In the selected range" xml:space="preserve">
+    <value>In the selected range</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="Informational only. The calculator creates no commitment." xml:space="preserve">
+    <value>Informational only. The calculator creates no commitment.</value>
+  </data>
+  <data name="Installment" xml:space="preserve">
+    <value>Installment</value>
+  </data>
+  <data name="Installment frequency" xml:space="preserve">
+    <value>Installment frequency</value>
+  </data>
+  <data name="Interest" xml:space="preserve">
+    <value>Interest</value>
+  </data>
+  <data name="Interested in" xml:space="preserve">
+    <value>Interested in</value>
+  </data>
+  <data name="Interested in this unit?" xml:space="preserve">
+    <value>Interested in this unit?</value>
+  </data>
+  <data name="Interested units" xml:space="preserve">
+    <value>Interested units</value>
+  </data>
+  <data name="It can result in displaying sensitive information from exceptions to end users." xml:space="preserve">
+    <value>It can result in displaying sensitive information from exceptions to end users.</value>
+  </data>
+  <data name="K" xml:space="preserve">
+    <value>K</value>
+  </data>
+  <data name="Keep searching" xml:space="preserve">
+    <value>Keep searching</value>
+  </data>
+  <data name="Keep your contact details up to date." xml:space="preserve">
+    <value>Keep your contact details up to date.</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Last note" xml:space="preserve">
+    <value>Last note</value>
+  </data>
+  <data name="Latest comments" xml:space="preserve">
+    <value>Latest comments</value>
+  </data>
+  <data name="Lead" xml:space="preserve">
+    <value>Lead</value>
+  </data>
+  <data name="Lead assignment updated." xml:space="preserve">
+    <value>Lead assignment updated.</value>
+  </data>
+  <data name="Lead deleted. The history is kept." xml:space="preserve">
+    <value>Lead deleted. The history is kept.</value>
+  </data>
+  <data name="Lead pipeline with follow-ups and lost reasons" xml:space="preserve">
+    <value>Lead pipeline with follow-ups and lost reasons</value>
+  </data>
+  <data name="Lead status changed to {0}." xml:space="preserve">
+    <value>Lead status changed to {0}.</value>
+  </data>
+  <data name="Lead updated." xml:space="preserve">
+    <value>Lead updated.</value>
+  </data>
+  <data name="Lead volume" xml:space="preserve">
+    <value>Lead volume</value>
+  </data>
+  <data name="Lead {0} created." xml:space="preserve">
+    <value>Lead {0} created.</value>
+  </data>
+  <data name="Leads" xml:space="preserve">
+    <value>Leads</value>
+  </data>
+  <data name="Leads created, visits booked and deals won per month." xml:space="preserve">
+    <value>Leads created, visits booked and deals won per month.</value>
+  </data>
+  <data name="Leads, visits, bookings and conversion over time." xml:space="preserve">
+    <value>Leads, visits, bookings and conversion over time.</value>
+  </data>
+  <data name="Leads, visits, closed deals and the customer rating." xml:space="preserve">
+    <value>Leads, visits, closed deals and the customer rating.</value>
+  </data>
+  <data name="Learn about" xml:space="preserve">
+    <value>Learn about</value>
+  </data>
+  <data name="Leave empty to keep the current password." xml:space="preserve">
+    <value>Leave empty to keep the current password.</value>
+  </data>
+  <data name="Living room" xml:space="preserve">
+    <value>Living room</value>
+  </data>
+  <data name="Living room, cover, floor plan..." xml:space="preserve">
+    <value>Living room, cover, floor plan...</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="Lockout is not enabled for this account." xml:space="preserve">
+    <value>Lockout is not enabled for this account.</value>
+  </data>
+  <data name="Log a follow-up" xml:space="preserve">
+    <value>Log a follow-up</value>
+  </data>
+  <data name="Lost" xml:space="preserve">
+    <value>Lost</value>
+  </data>
+  <data name="Lost lead analysis" xml:space="preserve">
+    <value>Lost lead analysis</value>
+  </data>
+  <data name="Lost leads" xml:space="preserve">
+    <value>Lost leads</value>
+  </data>
+  <data name="Lost reason" xml:space="preserve">
+    <value>Lost reason</value>
+  </data>
+  <data name="Lost reason (required)" xml:space="preserve">
+    <value>Lost reason (required)</value>
+  </data>
+  <data name="Lost reason added." xml:space="preserve">
+    <value>Lost reason added.</value>
+  </data>
+  <data name="Lost reason notes" xml:space="preserve">
+    <value>Lost reason notes</value>
+  </data>
+  <data name="Lost reason updated." xml:space="preserve">
+    <value>Lost reason updated.</value>
+  </data>
+  <data name="Lost reasons" xml:space="preserve">
+    <value>Lost reasons</value>
+  </data>
+  <data name="Lost:" xml:space="preserve">
+    <value>Lost:</value>
+  </data>
+  <data name="M" xml:space="preserve">
+    <value>M</value>
+  </data>
+  <data name="Manage people and lookups" xml:space="preserve">
+    <value>Manage people and lookups</value>
+  </data>
+  <data name="Manage the property catalogue" xml:space="preserve">
+    <value>Manage the property catalogue</value>
+  </data>
+  <data name="Management" xml:space="preserve">
+    <value>Management</value>
+  </data>
+  <data name="Manager" xml:space="preserve">
+    <value>Manager</value>
+  </data>
+  <data name="Manager dashboard" xml:space="preserve">
+    <value>Manager dashboard</value>
+  </data>
+  <data name="Mark all as read" xml:space="preserve">
+    <value>Mark all as read</value>
+  </data>
+  <data name="Mark read" xml:space="preserve">
+    <value>Mark read</value>
+  </data>
+  <data name="Max" xml:space="preserve">
+    <value>Max</value>
+  </data>
+  <data name="Max area" xml:space="preserve">
+    <value>Max area</value>
+  </data>
+  <data name="Max price" xml:space="preserve">
+    <value>Max price</value>
+  </data>
+  <data name="Media" xml:space="preserve">
+    <value>Media</value>
+  </data>
+  <data name="Media added." xml:space="preserve">
+    <value>Media added.</value>
+  </data>
+  <data name="Media deleted." xml:space="preserve">
+    <value>Media deleted.</value>
+  </data>
+  <data name="Media items" xml:space="preserve">
+    <value>Media items</value>
+  </data>
+  <data name="Media type" xml:space="preserve">
+    <value>Media type</value>
+  </data>
+  <data name="Media updated." xml:space="preserve">
+    <value>Media updated.</value>
+  </data>
+  <data name="Meeting" xml:space="preserve">
+    <value>Meeting</value>
+  </data>
+  <data name="Min" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="Min area" xml:space="preserve">
+    <value>Min area</value>
+  </data>
+  <data name="Min price" xml:space="preserve">
+    <value>Min price</value>
+  </data>
+  <data name="Month" xml:space="preserve">
+    <value>Month</value>
+  </data>
+  <data name="Monthly" xml:space="preserve">
+    <value>Monthly</value>
+  </data>
+  <data name="Monthly trend" xml:space="preserve">
+    <value>Monthly trend</value>
+  </data>
+  <data name="Most recently touched first." xml:space="preserve">
+    <value>Most recently touched first.</value>
+  </data>
+  <data name="My activity" xml:space="preserve">
+    <value>My activity</value>
+  </data>
+  <data name="My follow-ups" xml:space="preserve">
+    <value>My follow-ups</value>
+  </data>
+  <data name="My leads" xml:space="preserve">
+    <value>My leads</value>
+  </data>
+  <data name="My profile" xml:space="preserve">
+    <value>My profile</value>
+  </data>
+  <data name="My site visits" xml:space="preserve">
+    <value>My site visits</value>
+  </data>
+  <data name="My visits" xml:space="preserve">
+    <value>My visits</value>
+  </data>
+  <data name="Name, email or phone" xml:space="preserve">
+    <value>Name, email or phone</value>
+  </data>
+  <data name="Name, phone or email" xml:space="preserve">
+    <value>Name, phone or email</value>
+  </data>
+  <data name="Negotiation" xml:space="preserve">
+    <value>Negotiation</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="New Cairo, Sheikh Zayed..." xml:space="preserve">
+    <value>New Cairo, Sheikh Zayed...</value>
+  </data>
+  <data name="New building" xml:space="preserve">
+    <value>New building</value>
+  </data>
+  <data name="New floor" xml:space="preserve">
+    <value>New floor</value>
+  </data>
+  <data name="New here?" xml:space="preserve">
+    <value>New here?</value>
+  </data>
+  <data name="New lead" xml:space="preserve">
+    <value>New lead</value>
+  </data>
+  <data name="New lost reason" xml:space="preserve">
+    <value>New lost reason</value>
+  </data>
+  <data name="New password" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="New payment plan" xml:space="preserve">
+    <value>New payment plan</value>
+  </data>
+  <data name="New plan" xml:space="preserve">
+    <value>New plan</value>
+  </data>
+  <data name="New project" xml:space="preserve">
+    <value>New project</value>
+  </data>
+  <data name="New reason" xml:space="preserve">
+    <value>New reason</value>
+  </data>
+  <data name="New staff account" xml:space="preserve">
+    <value>New staff account</value>
+  </data>
+  <data name="New status" xml:space="preserve">
+    <value>New status</value>
+  </data>
+  <data name="New unit" xml:space="preserve">
+    <value>New unit</value>
+  </data>
+  <data name="New user" xml:space="preserve">
+    <value>New user</value>
+  </data>
+  <data name="New, contacted, visit, negotiation" xml:space="preserve">
+    <value>New, contacted, visit, negotiation</value>
+  </data>
+  <data name="Newest" xml:space="preserve">
+    <value>Newest</value>
+  </data>
+  <data name="Newest first." xml:space="preserve">
+    <value>Newest first.</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Next follow-up" xml:space="preserve">
+    <value>Next follow-up</value>
+  </data>
+  <data name="Next follow-up date" xml:space="preserve">
+    <value>Next follow-up date</value>
+  </data>
+  <data name="Next visits" xml:space="preserve">
+    <value>Next visits</value>
+  </data>
+  <data name="No activity recorded yet." xml:space="preserve">
+    <value>No activity recorded yet.</value>
+  </data>
+  <data name="No activity yet." xml:space="preserve">
+    <value>No activity yet.</value>
+  </data>
+  <data name="No comment" xml:space="preserve">
+    <value>No comment</value>
+  </data>
+  <data name="No comments yet." xml:space="preserve">
+    <value>No comments yet.</value>
+  </data>
+  <data name="No favorites yet" xml:space="preserve">
+    <value>No favorites yet</value>
+  </data>
+  <data name="No follow-ups logged yet." xml:space="preserve">
+    <value>No follow-ups logged yet.</value>
+  </data>
+  <data name="No leads assigned to you in this range." xml:space="preserve">
+    <value>No leads assigned to you in this range.</value>
+  </data>
+  <data name="No leads match these filters" xml:space="preserve">
+    <value>No leads match these filters</value>
+  </data>
+  <data name="No lost leads in this range." xml:space="preserve">
+    <value>No lost leads in this range.</value>
+  </data>
+  <data name="No mail server is configured in this practice build, so open the link below to set a new password." xml:space="preserve">
+    <value>No mail server is configured in this practice build, so open the link below to set a new password.</value>
+  </data>
+  <data name="No media yet" xml:space="preserve">
+    <value>No media yet</value>
+  </data>
+  <data name="No notifications yet" xml:space="preserve">
+    <value>No notifications yet</value>
+  </data>
+  <data name="No project" xml:space="preserve">
+    <value>No project</value>
+  </data>
+  <data name="No ratings" xml:space="preserve">
+    <value>No ratings</value>
+  </data>
+  <data name="No ratings yet" xml:space="preserve">
+    <value>No ratings yet</value>
+  </data>
+  <data name="No ratings yet." xml:space="preserve">
+    <value>No ratings yet.</value>
+  </data>
+  <data name="No unit" xml:space="preserve">
+    <value>No unit</value>
+  </data>
+  <data name="No units linked yet." xml:space="preserve">
+    <value>No units linked yet.</value>
+  </data>
+  <data name="No units match these filters" xml:space="preserve">
+    <value>No units match these filters</value>
+  </data>
+  <data name="No visits booked yet." xml:space="preserve">
+    <value>No visits booked yet.</value>
+  </data>
+  <data name="No visits booked." xml:space="preserve">
+    <value>No visits booked.</value>
+  </data>
+  <data name="No visits in this range" xml:space="preserve">
+    <value>No visits in this range</value>
+  </data>
+  <data name="No visits yet" xml:space="preserve">
+    <value>No visits yet</value>
+  </data>
+  <data name="No-show" xml:space="preserve">
+    <value>No-show</value>
+  </data>
+  <data name="Not closed yet" xml:space="preserve">
+    <value>Not closed yet</value>
+  </data>
+  <data name="Not rated" xml:space="preserve">
+    <value>Not rated</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="Note added." xml:space="preserve">
+    <value>Note added.</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="Notes (optional)" xml:space="preserve">
+    <value>Notes (optional)</value>
+  </data>
+  <data name="Nothing due. Good work." xml:space="preserve">
+    <value>Nothing due. Good work.</value>
+  </data>
+  <data name="Nothing here. Good work." xml:space="preserve">
+    <value>Nothing here. Good work.</value>
+  </data>
+  <data name="Nothing to compare yet" xml:space="preserve">
+    <value>Nothing to compare yet</value>
+  </data>
+  <data name="Nothing to rate yet" xml:space="preserve">
+    <value>Nothing to rate yet</value>
+  </data>
+  <data name="Nothing to show." xml:space="preserve">
+    <value>Nothing to show.</value>
+  </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="Office" xml:space="preserve">
+    <value>Office</value>
+  </data>
+  <data name="Once a sales agent closes your request you can rate them here." xml:space="preserve">
+    <value>Once a sales agent closes your request you can rate them here.</value>
+  </data>
+  <data name="Only available units are listed. Reserved and sold units cannot be visited." xml:space="preserve">
+    <value>Only available units are listed. Reserved and sold units cannot be visited.</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Open follow-up" xml:space="preserve">
+    <value>Open follow-up</value>
+  </data>
+  <data name="Open follow-up list" xml:space="preserve">
+    <value>Open follow-up list</value>
+  </data>
+  <data name="Open lead" xml:space="preserve">
+    <value>Open lead</value>
+  </data>
+  <data name="Open leads" xml:space="preserve">
+    <value>Open leads</value>
+  </data>
+  <data name="Open unit" xml:space="preserve">
+    <value>Open unit</value>
+  </data>
+  <data name="Optimistic concurrency failure, the object has been modified." xml:space="preserve">
+    <value>Optimistic concurrency failure, the object has been modified.</value>
+  </data>
+  <data name="Optional" xml:space="preserve">
+    <value>Optional</value>
+  </data>
+  <data name="Order" xml:space="preserve">
+    <value>Order</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="Overdue" xml:space="preserve">
+    <value>Overdue</value>
+  </data>
+  <data name="Overdue first, then today." xml:space="preserve">
+    <value>Overdue first, then today.</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Owner</value>
+  </data>
+  <data name="Pagination" xml:space="preserve">
+    <value>Pagination</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Password changed." xml:space="preserve">
+    <value>Password changed.</value>
+  </data>
+  <data name="Payment calculator" xml:space="preserve">
+    <value>Payment calculator</value>
+  </data>
+  <data name="Payment plan created." xml:space="preserve">
+    <value>Payment plan created.</value>
+  </data>
+  <data name="Payment plan removed." xml:space="preserve">
+    <value>Payment plan removed.</value>
+  </data>
+  <data name="Payment plan updated." xml:space="preserve">
+    <value>Payment plan updated.</value>
+  </data>
+  <data name="Payment plans" xml:space="preserve">
+    <value>Payment plans</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Pending or confirmed" xml:space="preserve">
+    <value>Pending or confirmed</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="Phone call" xml:space="preserve">
+    <value>Phone call</value>
+  </data>
+  <data name="Phone number" xml:space="preserve">
+    <value>Phone number</value>
+  </data>
+  <data name="Pick a project and, if you like, a specific unit." xml:space="preserve">
+    <value>Pick a project and, if you like, a specific unit.</value>
+  </data>
+  <data name="Pipeline" xml:space="preserve">
+    <value>Pipeline</value>
+  </data>
+  <data name="Plan" xml:space="preserve">
+    <value>Plan</value>
+  </data>
+  <data name="Plans" xml:space="preserve">
+    <value>Plans</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>Price</value>
+  </data>
+  <data name="Price range (EGP)" xml:space="preserve">
+    <value>Price range (EGP)</value>
+  </data>
+  <data name="Price too high" xml:space="preserve">
+    <value>Price too high</value>
+  </data>
+  <data name="Price: high to low" xml:space="preserve">
+    <value>Price: high to low</value>
+  </data>
+  <data name="Price: low to high" xml:space="preserve">
+    <value>Price: low to high</value>
+  </data>
+  <data name="Privacy Policy" xml:space="preserve">
+    <value>Privacy Policy</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="Profile details" xml:space="preserve">
+    <value>Profile details</value>
+  </data>
+  <data name="Profile updated." xml:space="preserve">
+    <value>Profile updated.</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="Project / unit" xml:space="preserve">
+    <value>Project / unit</value>
+  </data>
+  <data name="Project created." xml:space="preserve">
+    <value>Project created.</value>
+  </data>
+  <data name="Project deleted. Its history is kept." xml:space="preserve">
+    <value>Project deleted. Its history is kept.</value>
+  </data>
+  <data name="Project interest" xml:space="preserve">
+    <value>Project interest</value>
+  </data>
+  <data name="Project performance" xml:space="preserve">
+    <value>Project performance</value>
+  </data>
+  <data name="Project updated." xml:space="preserve">
+    <value>Project updated.</value>
+  </data>
+  <data name="Projects" xml:space="preserve">
+    <value>Projects</value>
+  </data>
+  <data name="Projects and units, a search customers actually enjoy, leads that never slip, site visits and dashboards that show what is really happening." xml:space="preserve">
+    <value>Projects and units, a search customers actually enjoy, leads that never slip, site visits and dashboards that show what is really happening.</value>
+  </data>
+  <data name="Projects, buildings, floors, units and payment plans." xml:space="preserve">
+    <value>Projects, buildings, floors, units and payment plans.</value>
+  </data>
+  <data name="Quarterly" xml:space="preserve">
+    <value>Quarterly</value>
+  </data>
+  <data name="Rate agent" xml:space="preserve">
+    <value>Rate agent</value>
+  </data>
+  <data name="Rate your agent" xml:space="preserve">
+    <value>Rate your agent</value>
+  </data>
+  <data name="Rate your sales agent" xml:space="preserve">
+    <value>Rate your sales agent</value>
+  </data>
+  <data name="Rated" xml:space="preserve">
+    <value>Rated</value>
+  </data>
+  <data name="Rating" xml:space="preserve">
+    <value>Rating</value>
+  </data>
+  <data name="Ratings" xml:space="preserve">
+    <value>Ratings</value>
+  </data>
+  <data name="Real estate sales platform" xml:space="preserve">
+    <value>Real estate sales platform</value>
+  </data>
+  <data name="Reason" xml:space="preserve">
+    <value>Reason</value>
+  </data>
+  <data name="Reasons recorded" xml:space="preserve">
+    <value>Reasons recorded</value>
+  </data>
+  <data name="Recent activity" xml:space="preserve">
+    <value>Recent activity</value>
+  </data>
+  <data name="Recent lost leads" xml:space="preserve">
+    <value>Recent lost leads</value>
+  </data>
+  <data name="Referral" xml:space="preserve">
+    <value>Referral</value>
+  </data>
+  <data name="Remaining balance" xml:space="preserve">
+    <value>Remaining balance</value>
+  </data>
+  <data name="Remember me" xml:space="preserve">
+    <value>Remember me</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Remove from favorites" xml:space="preserve">
+    <value>Remove from favorites</value>
+  </data>
+  <data name="Remove this payment plan?" xml:space="preserve">
+    <value>Remove this payment plan?</value>
+  </data>
+  <data name="Request ID:" xml:space="preserve">
+    <value>Request ID:</value>
+  </data>
+  <data name="Reserved" xml:space="preserve">
+    <value>Reserved</value>
+  </data>
+  <data name="Reserved units" xml:space="preserve">
+    <value>Reserved units</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Reset link created" xml:space="preserve">
+    <value>Reset link created</value>
+  </data>
+  <data name="Reset your password" xml:space="preserve">
+    <value>Reset your password</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>Roles</value>
+  </data>
+  <data name="Sales" xml:space="preserve">
+    <value>Sales</value>
+  </data>
+  <data name="Sales analytics" xml:space="preserve">
+    <value>Sales analytics</value>
+  </data>
+  <data name="Sales and manager dashboards" xml:space="preserve">
+    <value>Sales and manager dashboards</value>
+  </data>
+  <data name="Sales dashboard" xml:space="preserve">
+    <value>Sales dashboard</value>
+  </data>
+  <data name="Sales platform" xml:space="preserve">
+    <value>Sales platform</value>
+  </data>
+  <data name="Sales value" xml:space="preserve">
+    <value>Sales value</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Save changes" xml:space="preserve">
+    <value>Save changes</value>
+  </data>
+  <data name="Save follow-up" xml:space="preserve">
+    <value>Save follow-up</value>
+  </data>
+  <data name="Save new password" xml:space="preserve">
+    <value>Save new password</value>
+  </data>
+  <data name="Save to favorites" xml:space="preserve">
+    <value>Save to favorites</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>Saved</value>
+  </data>
+  <data name="Scheduled ahead" xml:space="preserve">
+    <value>Scheduled ahead</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Search across every project by price, area, rooms, type and delivery date." xml:space="preserve">
+    <value>Search across every project by price, area, rooms, type and delivery date.</value>
+  </data>
+  <data name="Search units" xml:space="preserve">
+    <value>Search units</value>
+  </data>
+  <data name="See lost lead analysis" xml:space="preserve">
+    <value>See lost lead analysis</value>
+  </data>
+  <data name="Semi Finished" xml:space="preserve">
+    <value>Semi Finished</value>
+  </data>
+  <data name="Set a new password" xml:space="preserve">
+    <value>Set a new password</value>
+  </data>
+  <data name="Set a project or a unit, not both." xml:space="preserve">
+    <value>Set a project or a unit, not both.</value>
+  </data>
+  <data name="Set cover" xml:space="preserve">
+    <value>Set cover</value>
+  </data>
+  <data name="Share" xml:space="preserve">
+    <value>Share</value>
+  </data>
+  <data name="Shop" xml:space="preserve">
+    <value>Shop</value>
+  </data>
+  <data name="Show" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="Showing" xml:space="preserve">
+    <value>Showing</value>
+  </data>
+  <data name="Side by side on price, area, rooms, finishing and payment plan." xml:space="preserve">
+    <value>Side by side on price, area, rooms, finishing and payment plan.</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="Sign in to search units, manage leads or open your dashboard." xml:space="preserve">
+    <value>Sign in to search units, manage leads or open your dashboard.</value>
+  </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="Similar units" xml:space="preserve">
+    <value>Similar units</value>
+  </data>
+  <data name="Site visit" xml:space="preserve">
+    <value>Site visit</value>
+  </data>
+  <data name="Site visit booking and confirmation" xml:space="preserve">
+    <value>Site visit booking and confirmation</value>
+  </data>
+  <data name="Site visits" xml:space="preserve">
+    <value>Site visits</value>
+  </data>
+  <data name="Social media" xml:space="preserve">
+    <value>Social media</value>
+  </data>
+  <data name="Sold" xml:space="preserve">
+    <value>Sold</value>
+  </data>
+  <data name="Something went wrong" xml:space="preserve">
+    <value>Something went wrong</value>
+  </data>
+  <data name="Sort" xml:space="preserve">
+    <value>Sort</value>
+  </data>
+  <data name="Sort by" xml:space="preserve">
+    <value>Sort by</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="Staff accounts, roles and the lost reason list." xml:space="preserve">
+    <value>Staff accounts, roles and the lost reason list.</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Status changed" xml:space="preserve">
+    <value>Status changed</value>
+  </data>
+  <data name="Status changes, follow-ups, visits and notes." xml:space="preserve">
+    <value>Status changes, follow-ups, visits and notes.</value>
+  </data>
+  <data name="Studio" xml:space="preserve">
+    <value>Studio</value>
+  </data>
+  <data name="Submit rating" xml:space="preserve">
+    <value>Submit rating</value>
+  </data>
+  <data name="Swapping to" xml:space="preserve">
+    <value>Swapping to</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Tap the heart on any unit to save it here." xml:space="preserve">
+    <value>Tap the heart on any unit to save it here.</value>
+  </data>
+  <data name="Team performance, projects and the visits coming up." xml:space="preserve">
+    <value>Team performance, projects and the visits coming up.</value>
+  </data>
+  <data name="Temporary password" xml:space="preserve">
+    <value>Temporary password</value>
+  </data>
+  <data name="Thanks for rating your sales agent." xml:space="preserve">
+    <value>Thanks for rating your sales agent.</value>
+  </data>
+  <data name="Thanks! A sales agent will contact you about this unit." xml:space="preserve">
+    <value>Thanks! A sales agent will contact you about this unit.</value>
+  </data>
+  <data name="The Development environment shouldn't be enabled for deployed applications." xml:space="preserve">
+    <value>The Development environment shouldn't be enabled for deployed applications.</value>
+  </data>
+  <data name="The account already has a password." xml:space="preserve">
+    <value>The account already has a password.</value>
+  </data>
+  <data name="The account already has the role '{0}'." xml:space="preserve">
+    <value>The account already has the role '{0}'.</value>
+  </data>
+  <data name="The account does not have the role '{0}'." xml:space="preserve">
+    <value>The account does not have the role '{0}'.</value>
+  </data>
+  <data name="The email '{0}' is already registered." xml:space="preserve">
+    <value>The email '{0}' is already registered.</value>
+  </data>
+  <data name="The email '{0}' is not valid." xml:space="preserve">
+    <value>The email '{0}' is not valid.</value>
+  </data>
+  <data name="The email is your sign-in name and cannot be changed here." xml:space="preserve">
+    <value>The email is your sign-in name and cannot be changed here.</value>
+  </data>
+  <data name="The link is invalid or has expired." xml:space="preserve">
+    <value>The link is invalid or has expired.</value>
+  </data>
+  <data name="The list sales agents pick from when a lead is lost." xml:space="preserve">
+    <value>The list sales agents pick from when a lead is lost.</value>
+  </data>
+  <data name="The page could not be shown. It may have been removed, or you may not have access to it." xml:space="preserve">
+    <value>The page could not be shown. It may have been removed, or you may not have access to it.</value>
+  </data>
+  <data name="The password is incorrect." xml:space="preserve">
+    <value>The password is incorrect.</value>
+  </data>
+  <data name="The password must be at least {0} characters long." xml:space="preserve">
+    <value>The password must be at least {0} characters long.</value>
+  </data>
+  <data name="The password must contain at least one lowercase letter." xml:space="preserve">
+    <value>The password must contain at least one lowercase letter.</value>
+  </data>
+  <data name="The password must contain at least one number." xml:space="preserve">
+    <value>The password must contain at least one number.</value>
+  </data>
+  <data name="The password must contain at least one symbol." xml:space="preserve">
+    <value>The password must contain at least one symbol.</value>
+  </data>
+  <data name="The password must contain at least one uppercase letter." xml:space="preserve">
+    <value>The password must contain at least one uppercase letter.</value>
+  </data>
+  <data name="The password must contain at least {0} different characters." xml:space="preserve">
+    <value>The password must contain at least {0} different characters.</value>
+  </data>
+  <data name="The passwords do not match." xml:space="preserve">
+    <value>The passwords do not match.</value>
+  </data>
+  <data name="The role '{0}' already exists." xml:space="preserve">
+    <value>The role '{0}' already exists.</value>
+  </data>
+  <data name="The role '{0}' is not valid." xml:space="preserve">
+    <value>The role '{0}' is not valid.</value>
+  </data>
+  <data name="The top of the property hierarchy." xml:space="preserve">
+    <value>The top of the property hierarchy.</value>
+  </data>
+  <data name="The unit is already {0}." xml:space="preserve">
+    <value>The unit is already {0}.</value>
+  </data>
+  <data name="The user name '{0}' is already taken." xml:space="preserve">
+    <value>The user name '{0}' is already taken.</value>
+  </data>
+  <data name="The user name '{0}' is not valid." xml:space="preserve">
+    <value>The user name '{0}' is not valid.</value>
+  </data>
+  <data name="The visit appears in &quot;My visits&quot; where you can cancel it." xml:space="preserve">
+    <value>The visit appears in "My visits" where you can cancel it.</value>
+  </data>
+  <data name="The {0} field is required." xml:space="preserve">
+    <value>The {0} field is required.</value>
+  </data>
+  <data name="Time" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Timeline" xml:space="preserve">
+    <value>Timeline</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Title / room name" xml:space="preserve">
+    <value>Title / room name</value>
+  </data>
+  <data name="To" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="To be assigned" xml:space="preserve">
+    <value>To be assigned</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="Today's calls plus everything overdue." xml:space="preserve">
+    <value>Today's calls plus everything overdue.</value>
+  </data>
+  <data name="Tomorrow" xml:space="preserve">
+    <value>Tomorrow</value>
+  </data>
+  <data name="Top reason" xml:space="preserve">
+    <value>Top reason</value>
+  </data>
+  <data name="Total leads" xml:space="preserve">
+    <value>Total leads</value>
+  </data>
+  <data name="Total visits" xml:space="preserve">
+    <value>Total visits</value>
+  </data>
+  <data name="Townhouse" xml:space="preserve">
+    <value>Townhouse</value>
+  </data>
+  <data name="Try a different status or clear the search." xml:space="preserve">
+    <value>Try a different status or clear the search.</value>
+  </data>
+  <data name="Try widening the price range or removing the delivery date." xml:space="preserve">
+    <value>Try widening the price range or removing the delivery date.</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="URL (leave empty when uploading a file)" xml:space="preserve">
+    <value>URL (leave empty when uploading a file)</value>
+  </data>
+  <data name="Unassigned" xml:space="preserve">
+    <value>Unassigned</value>
+  </data>
+  <data name="Unit" xml:space="preserve">
+    <value>Unit</value>
+  </data>
+  <data name="Unit (optional)" xml:space="preserve">
+    <value>Unit (optional)</value>
+  </data>
+  <data name="Unit added to your compare list ({0} of 4). Add at least one more unit to compare." xml:space="preserve">
+    <value>Unit added to your compare list ({0} of 4). Add at least one more unit to compare.</value>
+  </data>
+  <data name="Unit added to your compare list ({0} of 4). Open Compare from the menu to see them side by side." xml:space="preserve">
+    <value>Unit added to your compare list ({0} of 4). Open Compare from the menu to see them side by side.</value>
+  </data>
+  <data name="Unit created." xml:space="preserve">
+    <value>Unit created.</value>
+  </data>
+  <data name="Unit deleted." xml:space="preserve">
+    <value>Unit deleted.</value>
+  </data>
+  <data name="Unit number" xml:space="preserve">
+    <value>Unit number</value>
+  </data>
+  <data name="Unit price" xml:space="preserve">
+    <value>Unit price</value>
+  </data>
+  <data name="Unit removed from your favorites." xml:space="preserve">
+    <value>Unit removed from your favorites.</value>
+  </data>
+  <data name="Unit saved to your favorites." xml:space="preserve">
+    <value>Unit saved to your favorites.</value>
+  </data>
+  <data name="Unit status set to {0}." xml:space="preserve">
+    <value>Unit status set to {0}.</value>
+  </data>
+  <data name="Unit type" xml:space="preserve">
+    <value>Unit type</value>
+  </data>
+  <data name="Unit updated." xml:space="preserve">
+    <value>Unit updated.</value>
+  </data>
+  <data name="Units" xml:space="preserve">
+    <value>Units</value>
+  </data>
+  <data name="Units you saved. Compare them or book a visit." xml:space="preserve">
+    <value>Units you saved. Compare them or book a visit.</value>
+  </data>
+  <data name="Up to 25 MB. Images, mp4/webm video, or floor plans." xml:space="preserve">
+    <value>Up to 25 MB. Images, mp4/webm video, or floor plans.</value>
+  </data>
+  <data name="Upcoming" xml:space="preserve">
+    <value>Upcoming</value>
+  </data>
+  <data name="Upcoming visits" xml:space="preserve">
+    <value>Upcoming visits</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="Update contact details, source, interests or the owner." xml:space="preserve">
+    <value>Update contact details, source, interests or the owner.</value>
+  </data>
+  <data name="Update status" xml:space="preserve">
+    <value>Update status</value>
+  </data>
+  <data name="Upload" xml:space="preserve">
+    <value>Upload</value>
+  </data>
+  <data name="Upload an image, video or floor plan for a unit or a project." xml:space="preserve">
+    <value>Upload an image, video or floor plan for a unit or a project.</value>
+  </data>
+  <data name="Upload media" xml:space="preserve">
+    <value>Upload media</value>
+  </data>
+  <data name="Use as cover image" xml:space="preserve">
+    <value>Use as cover image</value>
+  </data>
+  <data name="Use at least 6 characters including a number." xml:space="preserve">
+    <value>Use at least 6 characters including a number.</value>
+  </data>
+  <data name="Use the Compare button on each card to pick 2 to 4 units." xml:space="preserve">
+    <value>Use the Compare button on each card to pick 2 to 4 units.</value>
+  </data>
+  <data name="Use this page to detail your site's privacy policy." xml:space="preserve">
+    <value>Use this page to detail your site's privacy policy.</value>
+  </data>
+  <data name="User" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Users &amp; roles" xml:space="preserve">
+    <value>Users &amp; roles</value>
+  </data>
+  <data name="Value at risk" xml:space="preserve">
+    <value>Value at risk</value>
+  </data>
+  <data name="Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="View unit" xml:space="preserve">
+    <value>View unit</value>
+  </data>
+  <data name="Villa" xml:space="preserve">
+    <value>Villa</value>
+  </data>
+  <data name="Visit" xml:space="preserve">
+    <value>Visit</value>
+  </data>
+  <data name="Visit Scheduled" xml:space="preserve">
+    <value>Visit Scheduled</value>
+  </data>
+  <data name="Visit cancelled." xml:space="preserve">
+    <value>Visit cancelled.</value>
+  </data>
+  <data name="Visit date" xml:space="preserve">
+    <value>Visit date</value>
+  </data>
+  <data name="Visit history" xml:space="preserve">
+    <value>Visit history</value>
+  </data>
+  <data name="Visit marked {0}." xml:space="preserve">
+    <value>Visit marked {0}.</value>
+  </data>
+  <data name="Visit time" xml:space="preserve">
+    <value>Visit time</value>
+  </data>
+  <data name="Visit updates, lead assignments and unit changes." xml:space="preserve">
+    <value>Visit updates, lead assignments and unit changes.</value>
+  </data>
+  <data name="Visits" xml:space="preserve">
+    <value>Visits</value>
+  </data>
+  <data name="Visits booked for this lead." xml:space="preserve">
+    <value>Visits booked for this lead.</value>
+  </data>
+  <data name="Visits scheduled for today" xml:space="preserve">
+    <value>Visits scheduled for today</value>
+  </data>
+  <data name="Walk-in" xml:space="preserve">
+    <value>Walk-in</value>
+  </data>
+  <data name="Website" xml:space="preserve">
+    <value>Website</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Welcome</value>
+  </data>
+  <data name="Welcome back" xml:space="preserve">
+    <value>Welcome back</value>
+  </data>
+  <data name="Welcome! Your customer account is ready." xml:space="preserve">
+    <value>Welcome! Your customer account is ready.</value>
+  </data>
+  <data name="What customers say about the agents who handled their deals." xml:space="preserve">
+    <value>What customers say about the agents who handled their deals.</value>
+  </data>
+  <data name="What was discussed?" xml:space="preserve">
+    <value>What was discussed?</value>
+  </data>
+  <data name="What went well? What could be better?" xml:space="preserve">
+    <value>What went well? What could be better?</value>
+  </data>
+  <data name="WhatsApp" xml:space="preserve">
+    <value>WhatsApp</value>
+  </data>
+  <data name="When" xml:space="preserve">
+    <value>When</value>
+  </data>
+  <data name="Why leads are lost, grouped by reason." xml:space="preserve">
+    <value>Why leads are lost, grouped by reason.</value>
+  </data>
+  <data name="Why was the lead lost?" xml:space="preserve">
+    <value>Why was the lead lost?</value>
+  </data>
+  <data name="With at least one rating" xml:space="preserve">
+    <value>With at least one rating</value>
+  </data>
+  <data name="Won" xml:space="preserve">
+    <value>Won</value>
+  </data>
+  <data name="Won / lost" xml:space="preserve">
+    <value>Won / lost</value>
+  </data>
+  <data name="Workspace" xml:space="preserve">
+    <value>Workspace</value>
+  </data>
+  <data name="Yearly" xml:space="preserve">
+    <value>Yearly</value>
+  </data>
+  <data name="Years" xml:space="preserve">
+    <value>Years</value>
+  </data>
+  <data name="Yesterday" xml:space="preserve">
+    <value>Yesterday</value>
+  </data>
+  <data name="You already rated the agent for this lead." xml:space="preserve">
+    <value>You already rated the agent for this lead.</value>
+  </data>
+  <data name="You are booking a visit for" xml:space="preserve">
+    <value>You are booking a visit for</value>
+  </data>
+  <data name="You can add {0} more unit(s)." xml:space="preserve">
+    <value>You can add {0} more unit(s).</value>
+  </data>
+  <data name="You can compare up to 4 units. Remove one first." xml:space="preserve">
+    <value>You can compare up to 4 units. Remove one first.</value>
+  </data>
+  <data name="You can rate the agent once the deal is closed (won or lost)." xml:space="preserve">
+    <value>You can rate the agent once the deal is closed (won or lost).</value>
+  </data>
+  <data name="You cannot deactivate your own account." xml:space="preserve">
+    <value>You cannot deactivate your own account.</value>
+  </data>
+  <data name="Your feedback helps the sales team improve." xml:space="preserve">
+    <value>Your feedback helps the sales team improve.</value>
+  </data>
+  <data name="Your full name" xml:space="preserve">
+    <value>Your full name</value>
+  </data>
+  <data name="Your leads only." xml:space="preserve">
+    <value>Your leads only.</value>
+  </data>
+  <data name="Your leads, follow-ups and visits at a glance." xml:space="preserve">
+    <value>Your leads, follow-ups and visits at a glance.</value>
+  </data>
+  <data name="Your name and phone number are used when a sales agent contacts you." xml:space="preserve">
+    <value>Your name and phone number are used when a sales agent contacts you.</value>
+  </data>
+  <data name="Your password" xml:space="preserve">
+    <value>Your password</value>
+  </data>
+  <data name="Your password was reset. You can sign in now." xml:space="preserve">
+    <value>Your password was reset. You can sign in now.</value>
+  </data>
+  <data name="Your rating" xml:space="preserve">
+    <value>Your rating</value>
+  </data>
+  <data name="Your requests" xml:space="preserve">
+    <value>Your requests</value>
+  </data>
+  <data name="Your role does not allow this page. If you think this is a mistake, contact an administrator." xml:space="preserve">
+    <value>Your role does not allow this page. If you think this is a mistake, contact an administrator.</value>
+  </data>
+  <data name="Your visit is booked for {0} at {1}. A sales agent will confirm it." xml:space="preserve">
+    <value>Your visit is booked for {0} at {1}. A sales agent will confirm it.</value>
+  </data>
+  <data name="and restarting the app." xml:space="preserve">
+    <value>and restarting the app.</value>
+  </data>
+  <data name="building Web apps with ASP.NET Core" xml:space="preserve">
+    <value>building Web apps with ASP.NET Core</value>
+  </data>
+  <data name="environment by setting the" xml:space="preserve">
+    <value>environment by setting the</value>
+  </data>
+  <data name="environment variable to" xml:space="preserve">
+    <value>environment variable to</value>
+  </data>
+  <data name="environment will display more detailed information about the error that occurred." xml:space="preserve">
+    <value>environment will display more detailed information about the error that occurred.</value>
+  </data>
+  <data name="just now" xml:space="preserve">
+    <value>just now</value>
+  </data>
+  <data name="units found" xml:space="preserve">
+    <value>units found</value>
+  </data>
+  <data name="your agent" xml:space="preserve">
+    <value>your agent</value>
+  </data>
+  <data name="{0} active · {1} inactive" xml:space="preserve">
+    <value>{0} active · {1} inactive</value>
+  </data>
+  <data name="{0} baths" xml:space="preserve">
+    <value>{0} baths</value>
+  </data>
+  <data name="{0} beds" xml:space="preserve">
+    <value>{0} beds</value>
+  </data>
+  <data name="{0} beds · {1} baths" xml:space="preserve">
+    <value>{0} beds · {1} baths</value>
+  </data>
+  <data name="{0} buildings" xml:space="preserve">
+    <value>{0} buildings</value>
+  </data>
+  <data name="{0} floors" xml:space="preserve">
+    <value>{0} floors</value>
+  </data>
+  <data name="{0} follow-up(s)" xml:space="preserve">
+    <value>{0} follow-up(s)</value>
+  </data>
+  <data name="{0} leads" xml:space="preserve">
+    <value>{0} leads</value>
+  </data>
+  <data name="{0} media items" xml:space="preserve">
+    <value>{0} media items</value>
+  </data>
+  <data name="{0} m² · {1} bedrooms · {2} bathrooms" xml:space="preserve">
+    <value>{0} m² · {1} bedrooms · {2} bathrooms</value>
+  </data>
+  <data name="{0} new" xml:space="preserve">
+    <value>{0} new</value>
+  </data>
+  <data name="{0} overdue" xml:space="preserve">
+    <value>{0} overdue</value>
+  </data>
+  <data name="{0} plans" xml:space="preserve">
+    <value>{0} plans</value>
+  </data>
+  <data name="{0} projects" xml:space="preserve">
+    <value>{0} projects</value>
+  </data>
+  <data name="{0} rating(s)" xml:space="preserve">
+    <value>{0} rating(s)</value>
+  </data>
+  <data name="{0} reasons" xml:space="preserve">
+    <value>{0} reasons</value>
+  </data>
+  <data name="{0} sold" xml:space="preserve">
+    <value>{0} sold</value>
+  </data>
+  <data name="{0} today" xml:space="preserve">
+    <value>{0} today</value>
+  </data>
+  <data name="{0} units" xml:space="preserve">
+    <value>{0} units</value>
+  </data>
+  <data name="{0} unread" xml:space="preserve">
+    <value>{0} unread</value>
+  </data>
+  <data name="{0} upcoming" xml:space="preserve">
+    <value>{0} upcoming</value>
+  </data>
+  <data name="{0} users" xml:space="preserve">
+    <value>{0} users</value>
+  </data>
+  <data name="{0} visits" xml:space="preserve">
+    <value>{0} visits</value>
+  </data>
+  <data name="{0}d ago" xml:space="preserve">
+    <value>{0}d ago</value>
+  </data>
+  <data name="{0}h ago" xml:space="preserve">
+    <value>{0}h ago</value>
+  </data>
+  <data name="{0}m ago" xml:space="preserve">
+    <value>{0}m ago</value>
+  </data>
+  <data name="· filters applied" xml:space="preserve">
+    <value>· filters applied</value>
+  </data>
+  <data name="· linked customer account" xml:space="preserve">
+    <value>· linked customer account</value>
+  </data>
+  <data name="· only available units are shown by default" xml:space="preserve">
+    <value>· only available units are shown by default</value>
+  </data>
+</root>

@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -9,6 +9,7 @@ using Makany.Domain.Enums;
 using Makany.Web.Services;
 using Makany.Web.ViewModels.Common;
 using Makany.Web.ViewModels.Units;
+using Makany.Web.Resources;
 
 namespace Makany.Web.Controllers;
 
@@ -144,12 +145,12 @@ public class UnitsController : Controller
         {
             var count = _compare.Get().Count;
             TempData["Success"] = count < 2
-                ? $"Unit added to your compare list ({count} of 4). Add at least one more unit to compare."
-                : $"Unit added to your compare list ({count} of 4). Open Compare from the menu to see them side by side.";
+                ? Strings.Format("Unit added to your compare list ({0} of 4). Add at least one more unit to compare.", count)
+                : Strings.Format("Unit added to your compare list ({0} of 4). Open Compare from the menu to see them side by side.", count);
         }
         else
         {
-            TempData["Error"] = "You can compare up to 4 units. Remove one first.";
+            TempData["Error"] = Strings.Get("You can compare up to 4 units. Remove one first.");
         }
 
         return RedirectBack(returnUrl);
@@ -185,7 +186,7 @@ public class UnitsController : Controller
             await _notifications.NotifyRoleAsync(Roles.Sales, "Customer interest",
                 $"{user.FullName} is interested in unit {unit.UnitNumber}.", "/Leads");
 
-        TempData["Success"] = "Thanks! A sales agent will contact you about this unit.";
+        TempData["Success"] = Strings.Get("Thanks! A sales agent will contact you about this unit.");
         return RedirectBack(returnUrl);
     }
 
@@ -201,7 +202,7 @@ public class UnitsController : Controller
 
         if (unit.Status == status)
         {
-            TempData["Info"] = $"The unit is already {status}.";
+            TempData["Info"] = Strings.Format("The unit is already {0}.", status.Label());
             return RedirectToAction(nameof(Details), new { id });
         }
 
@@ -212,7 +213,7 @@ public class UnitsController : Controller
             $"Unit {unit.UnitNumber} in {unit.Floor?.Building?.Project?.Name} is now {status}.",
             $"/Units/Details/{unit.Id}");
 
-        TempData["Success"] = $"Unit status set to {status}.";
+        TempData["Success"] = Strings.Format("Unit status set to {0}.", status.Label());
         return RedirectToAction(nameof(Details), new { id });
     }
 

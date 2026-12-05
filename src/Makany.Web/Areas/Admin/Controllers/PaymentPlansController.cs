@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -6,6 +6,7 @@ using Makany.Data;
 using Makany.Domain.Entities;
 using Makany.Web.Services;
 using Makany.Web.ViewModels.Admin;
+using Makany.Web.Resources;
 
 namespace Makany.Web.Areas.Admin.Controllers;
 
@@ -53,7 +54,7 @@ public class PaymentPlansController : Controller
             AnnualInterestRate = model.AnnualInterestRate
         });
         await _db.SaveChangesAsync(ct);
-        TempData["Success"] = "Payment plan created.";
+        TempData["Success"] = Strings.Get("Payment plan created.");
         return RedirectToAction(nameof(Index));
     }
 
@@ -97,7 +98,7 @@ public class PaymentPlansController : Controller
         plan.Frequency = model.Frequency;
         plan.AnnualInterestRate = model.AnnualInterestRate;
         await _db.SaveChangesAsync(ct);
-        TempData["Success"] = "Payment plan updated.";
+        TempData["Success"] = Strings.Get("Payment plan updated.");
         return RedirectToAction(nameof(Index));
     }
 
@@ -110,7 +111,7 @@ public class PaymentPlansController : Controller
 
         _db.PaymentPlans.Remove(plan);
         await _db.SaveChangesAsync(ct);
-        TempData["Success"] = "Payment plan removed.";
+        TempData["Success"] = Strings.Get("Payment plan removed.");
         return RedirectToAction(nameof(Index));
     }
 

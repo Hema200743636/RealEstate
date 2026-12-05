@@ -1,4 +1,4 @@
-@inject INotificationService Notifications
+﻿@inject INotificationService Notifications
 @inject CompareList Compare
 @{
     var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -12,9 +12,13 @@
     var isManager = User.IsInRole(Roles.Manager);
     var isAdmin = User.IsInRole(Roles.Admin);
     var compareCount = isCustomer ? Compare.Get().Count : 0;
+    // Arabic is the only right-to-left language in this build: the whole document flips direction.
+    var culture = System.Globalization.CultureInfo.CurrentUICulture;
+    var isRtl = culture.TwoLetterISOLanguageName == "ar";
+    var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
 }
 <!DOCTYPE html>
-<html lang="en">
+<html lang="@culture.TwoLetterISOLanguageName" dir="@(isRtl ? "rtl" : "ltr")">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,106 +30,106 @@
     <div class="app">
         <aside class="sidebar">
             <a class="brand" asp-area="" asp-controller="Home" asp-action="Index">
-                <span class="brand-mark">E</span>
-                <span>Makany<small>Sales platform</small></span>
+                <span class="brand-mark">@L["E"]</span>
+                <span>Makany<small>@L["Sales platform"]</small></span>
             </a>
 
             <nav class="nav">
                 @if (isCustomer)
                 {
-                    <div class="nav-section">Find a home</div>
+                    <div class="nav-section">@L["Find a home"]</div>
                     <a class="nav-link @Active("/Units")" asp-area="" asp-controller="Units" asp-action="Index">
-                        <svg class="icon"><use href="#i-search" /></svg> Search units
+                        <svg class="icon"><use href="#i-search" /></svg> @L["Search units"]
                     </a>
                     <a class="nav-link @Active("/Favorites")" asp-area="" asp-controller="Favorites" asp-action="Index">
-                        <svg class="icon"><use href="#i-heart" /></svg> Favorites
+                        <svg class="icon"><use href="#i-heart" /></svg> @L["Favorites"]
                     </a>
                     <a class="nav-link @Active("/Units/Compare")" asp-area="" asp-controller="Units" asp-action="Compare">
-                        <svg class="icon"><use href="#i-compare" /></svg> Compare
+                        <svg class="icon"><use href="#i-compare" /></svg> @L["Compare"]
                         @if (compareCount > 0)
                         {
                             <span class="count">@compareCount</span>
                         }
                     </a>
-                    <div class="nav-section">My activity</div>
+                    <div class="nav-section">@L["My activity"]</div>
                     <a class="nav-link @Active("/Visits")" asp-area="" asp-controller="Visits" asp-action="Index">
-                        <svg class="icon"><use href="#i-calendar" /></svg> My visits
+                        <svg class="icon"><use href="#i-calendar" /></svg> @L["My visits"]
                     </a>
                     <a class="nav-link @Active("/Ratings")" asp-area="" asp-controller="Ratings" asp-action="Index">
-                        <svg class="icon"><use href="#i-star" /></svg> Rate your agent
+                        <svg class="icon"><use href="#i-star" /></svg> @L["Rate your agent"]
                     </a>
                 }
                 @if (isSales)
                 {
-                    <div class="nav-section">Workspace</div>
+                    <div class="nav-section">@L["Workspace"]</div>
                     <a class="nav-link @Active("/Dashboard/Sales")" asp-area="" asp-controller="Dashboard" asp-action="Sales">
-                        <svg class="icon"><use href="#i-grid" /></svg> Sales dashboard
+                        <svg class="icon"><use href="#i-grid" /></svg> @L["Sales dashboard"]
                     </a>
                     <a class="nav-link @Active("/Leads")" asp-area="" asp-controller="Leads" asp-action="Index">
-                        <svg class="icon"><use href="#i-users" /></svg> Leads
+                        <svg class="icon"><use href="#i-users" /></svg> @L["Leads"]
                     </a>
                     <a class="nav-link @Active("/Leads/MyFollowUps")" asp-area="" asp-controller="Leads" asp-action="MyFollowUps">
-                        <svg class="icon"><use href="#i-clock" /></svg> My follow-ups
+                        <svg class="icon"><use href="#i-clock" /></svg> @L["My follow-ups"]
                     </a>
                     <a class="nav-link @Active("/Visits/Manage")" asp-area="" asp-controller="Visits" asp-action="Manage">
-                        <svg class="icon"><use href="#i-calendar" /></svg> Site visits
+                        <svg class="icon"><use href="#i-calendar" /></svg> @L["Site visits"]
                     </a>
                     <a class="nav-link @Active("/Units")" asp-area="" asp-controller="Units" asp-action="Index">
-                        <svg class="icon"><use href="#i-building" /></svg> Units
+                        <svg class="icon"><use href="#i-building" /></svg> @L["Units"]
                     </a>
                 }
                 @if (isManager)
                 {
-                    <div class="nav-section">Workspace</div>
+                    <div class="nav-section">@L["Workspace"]</div>
                     <a class="nav-link @Active("/Leads")" asp-area="" asp-controller="Leads" asp-action="Index">
-                        <svg class="icon"><use href="#i-users" /></svg> Leads
+                        <svg class="icon"><use href="#i-users" /></svg> @L["Leads"]
                     </a>
                     <a class="nav-link @Active("/Units")" asp-area="" asp-controller="Units" asp-action="Index">
-                        <svg class="icon"><use href="#i-building" /></svg> Units
+                        <svg class="icon"><use href="#i-building" /></svg> @L["Units"]
                     </a>
-                    <div class="nav-section">Management</div>
+                    <div class="nav-section">@L["Management"]</div>
                     <a class="nav-link @Active("/Dashboard/Manager")" asp-area="" asp-controller="Dashboard" asp-action="Manager">
-                        <svg class="icon"><use href="#i-chart" /></svg> Manager dashboard
+                        <svg class="icon"><use href="#i-chart" /></svg> @L["Manager dashboard"]
                     </a>
                     <a class="nav-link @Active("/Dashboard/Analytics")" asp-area="" asp-controller="Dashboard" asp-action="Analytics">
-                        <svg class="icon"><use href="#i-layers" /></svg> Sales analytics
+                        <svg class="icon"><use href="#i-layers" /></svg> @L["Sales analytics"]
                     </a>
                     <a class="nav-link @Active("/Dashboard/LostAnalysis")" asp-area="" asp-controller="Dashboard" asp-action="LostAnalysis">
-                        <svg class="icon"><use href="#i-alert" /></svg> Lost lead analysis
+                        <svg class="icon"><use href="#i-alert" /></svg> @L["Lost lead analysis"]
                     </a>
                     <a class="nav-link @Active("/Ratings/Overview")" asp-area="" asp-controller="Ratings" asp-action="Overview">
-                        <svg class="icon"><use href="#i-star" /></svg> Agent ratings
+                        <svg class="icon"><use href="#i-star" /></svg> @L["Agent ratings"]
                     </a>
                 }
                 @if (isAdmin)
                 {
-                    <div class="nav-section">Administration</div>
+                    <div class="nav-section">@L["Administration"]</div>
                     <a class="nav-link @Active("/Admin/Home")" asp-area="Admin" asp-controller="Home" asp-action="Index">
-                        <svg class="icon"><use href="#i-settings" /></svg> Admin overview
+                        <svg class="icon"><use href="#i-settings" /></svg> @L["Admin overview"]
                     </a>
                     <a class="nav-link @Active("/Admin/Projects")" asp-area="Admin" asp-controller="Projects" asp-action="Index">
-                        <svg class="icon"><use href="#i-building" /></svg> Projects
+                        <svg class="icon"><use href="#i-building" /></svg> @L["Projects"]
                     </a>
                     <a class="nav-link @Active("/Admin/Buildings")" asp-area="Admin" asp-controller="Buildings" asp-action="Index">
-                        <svg class="icon"><use href="#i-home" /></svg> Buildings
+                        <svg class="icon"><use href="#i-home" /></svg> @L["Buildings"]
                     </a>
                     <a class="nav-link @Active("/Admin/Floors")" asp-area="Admin" asp-controller="Floors" asp-action="Index">
-                        <svg class="icon"><use href="#i-layers" /></svg> Floors
+                        <svg class="icon"><use href="#i-layers" /></svg> @L["Floors"]
                     </a>
                     <a class="nav-link @Active("/Admin/Units")" asp-area="Admin" asp-controller="Units" asp-action="Index">
-                        <svg class="icon"><use href="#i-tag" /></svg> Units
+                        <svg class="icon"><use href="#i-tag" /></svg> @L["Units"]
                     </a>
                     <a class="nav-link @Active("/Admin/PaymentPlans")" asp-area="Admin" asp-controller="PaymentPlans" asp-action="Index">
-                        <svg class="icon"><use href="#i-credit" /></svg> Payment plans
+                        <svg class="icon"><use href="#i-credit" /></svg> @L["Payment plans"]
                     </a>
                     <a class="nav-link @Active("/Admin/Media")" asp-area="Admin" asp-controller="Media" asp-action="Index">
-                        <svg class="icon"><use href="#i-image" /></svg> Media
+                        <svg class="icon"><use href="#i-image" /></svg> @L["Media"]
                     </a>
                     <a class="nav-link @Active("/Admin/Users")" asp-area="Admin" asp-controller="Users" asp-action="Index">
-                        <svg class="icon"><use href="#i-users" /></svg> Users &amp; roles
+                        <svg class="icon"><use href="#i-users" /></svg> @L["Users & roles"]
                     </a>
                     <a class="nav-link @Active("/Admin/LostReasons")" asp-area="Admin" asp-controller="LostReasons" asp-action="Index">
-                        <svg class="icon"><use href="#i-alert" /></svg> Lost reasons
+                        <svg class="icon"><use href="#i-alert" /></svg> @L["Lost reasons"]
                     </a>
                 }
             </nav>
@@ -135,13 +139,13 @@
                     <span class="avatar">@Ui.Initials(fullName)</span>
                     <span>
                         <span class="name">@fullName</span>
-                        <span class="role">@role</span>
+                        <span class="role">@L[role]</span>
                     </span>
                 </div>
                 <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="mt-1">
                     @Html.AntiForgeryToken()
                     <button type="submit" class="nav-link" style="width:100%;border:none;background:transparent;cursor:pointer">
-                        <svg class="icon"><use href="#i-logout" /></svg> Sign out
+                        <svg class="icon"><use href="#i-logout" /></svg> @L["Sign out"]
                     </button>
                 </form>
             </div>
@@ -157,14 +161,20 @@
                     }
                 </div>
                 <div class="topbar-actions">
-                    <a class="icon-btn" asp-area="" asp-controller="Notifications" asp-action="Index" title="Notifications">
+                    <div class="lang-switch" role="group" aria-label="@L["Language"]">
+                        <a class="lang-opt @(isRtl ? "" : "on")" asp-area="" asp-controller="Language" asp-action="Set"
+                           asp-route-culture="en" asp-route-returnUrl="@returnUrl">@L["EN"]</a>
+                        <a class="lang-opt @(isRtl ? "on" : "")" asp-area="" asp-controller="Language" asp-action="Set"
+                           asp-route-culture="ar" asp-route-returnUrl="@returnUrl">ع</a>
+                    </div>
+                    <a class="icon-btn" asp-area="" asp-controller="Notifications" asp-action="Index" title="@L["Notifications"]">
                         <svg class="icon icon-lg"><use href="#i-bell" /></svg>
                         @if (unread > 0)
                         {
                             <span class="dot">@(unread > 9 ? "9+" : unread.ToString())</span>
                         }
                     </a>
-                    <a class="icon-btn" asp-area="" asp-controller="Account" asp-action="Profile" title="Profile">
+                    <a class="icon-btn" asp-area="" asp-controller="Account" asp-action="Profile" title="@L["Profile"]">
                         <span class="avatar sm" style="background:transparent">@Ui.Initials(fullName)</span>
                     </a>
                 </div>

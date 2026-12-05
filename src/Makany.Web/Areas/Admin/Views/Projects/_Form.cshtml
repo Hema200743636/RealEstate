@@ -1,4 +1,4 @@
-@model ProjectFormViewModel
+﻿@model ProjectFormViewModel
 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 <input type="hidden" asp-for="Id" />
 <div class="form-grid">
@@ -9,7 +9,7 @@
     </div>
     <div>
         <label asp-for="Location"></label>
-        <input asp-for="Location" class="form-control" placeholder="New Cairo, Sheikh Zayed..." />
+        <input asp-for="Location" class="form-control" placeholder="@L["New Cairo, Sheikh Zayed..."]" />
         <span asp-validation-for="Location" class="field-error"></span>
     </div>
     <div class="full">

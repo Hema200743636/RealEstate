@@ -1,28 +1,28 @@
-@model List<AgentRating>
+﻿@model List<AgentRating>
 @{
-    ViewData["Title"] = "Agent ratings";
-    ViewData["Subtitle"] = "What customers say about the agents who handled their deals.";
+    ViewData["Title"] = L["Agent ratings"];
+    ViewData["Subtitle"] = L["What customers say about the agents who handled their deals."];
     var agents = ViewBag.Agents as List<AgentRatingSummary> ?? new List<AgentRatingSummary>();
     var overall = ViewBag.Overall as double?;
 }
 <div class="grid grid-3">
-    <div class="kpi tone-primary"><div class="label">Average rating</div><div class="value">@(overall?.ToString("0.0") ?? "-")</div><div class="hint">All agents, all time</div></div>
-    <div class="kpi"><div class="label">Ratings</div><div class="value">@Model.Count</div><div class="hint">Customer submissions</div></div>
-    <div class="kpi tone-success"><div class="label">Agents rated</div><div class="value">@agents.Count</div><div class="hint">With at least one rating</div></div>
+    <div class="kpi tone-primary"><div class="label">@L["Average rating"]</div><div class="value">@(overall?.ToString("0.0") ?? "-")</div><div class="hint">@L["All agents, all time"]</div></div>
+    <div class="kpi"><div class="label">@L["Ratings"]</div><div class="value">@Model.Count</div><div class="hint">@L["Customer submissions"]</div></div>
+    <div class="kpi tone-success"><div class="label">@L["Agents rated"]</div><div class="value">@agents.Count</div><div class="hint">@L["With at least one rating"]</div></div>
 </div>
 
 <div class="grid grid-2 mt-2">
     <div class="card">
-        <h2 class="card-title">By agent</h2>
+        <h2 class="card-title">@L["By agent"]</h2>
         @if (agents.Count == 0)
         {
-            <p class="muted mb-0">No ratings yet.</p>
+            <p class="muted mb-0">@L["No ratings yet."]</p>
         }
         else
         {
             <div class="table-wrap mt-1">
                 <table class="table">
-                    <thead><tr><th>Agent</th><th class="num">Ratings</th><th class="num">Average</th><th class="num">5★</th><th class="num">1★</th></tr></thead>
+                    <thead><tr><th>@L["Agent"]</th><th class="num">@L["Ratings"]</th><th class="num">@L["Average"]</th><th class="num">5★</th><th class="num">1★</th></tr></thead>
                     <tbody>
                     @foreach (var agent in agents)
                     {
@@ -41,10 +41,10 @@
     </div>
 
     <div class="card">
-        <h2 class="card-title">Latest comments</h2>
+        <h2 class="card-title">@L["Latest comments"]</h2>
         @if (Model.Count == 0)
         {
-            <p class="muted mb-0">No comments yet.</p>
+            <p class="muted mb-0">@L["No comments yet."]</p>
         }
         else
         {
@@ -57,7 +57,7 @@
                             <strong class="small">@rating.Agent?.FullName</strong>
                             <span class="cell-sub">@rating.CreatedAt.ToString("dd MMM yyyy")</span>
                         </div>
-                        <div class="small">@(rating.Comment ?? "No comment")</div>
+                        <div class="small">@(rating.Comment ?? L["No comment"].Value)</div>
                         <div class="cell-sub">Lead: @rating.Lead?.FullName · by @rating.Customer?.FullName</div>
                     </div>
                 }

@@ -1,42 +1,42 @@
-@model List<Floor>
+﻿@model List<Floor>
 @{
-    ViewData["Title"] = "Floors";
-    ViewData["Subtitle"] = "Floors inside each building.";
+    ViewData["Title"] = L["Floors"];
+    ViewData["Subtitle"] = L["Floors inside each building."];
     var buildings = ViewBag.Buildings as List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem> ?? new();
 }
 <div class="card">
     <div class="card-header">
-        <div><h2 class="card-title">@Model.Count floors</h2></div>
+        <div><h2 class="card-title">@L["{0} floors", Model.Count]</h2></div>
         <div class="row">
             <form method="get" asp-action="Index" class="row">
                 <select name="buildingId" class="form-control" style="width:auto" onchange="this.form.submit()">
-                    <option value="">All buildings</option>
+                    <option value="">@L["All buildings"]</option>
                     @foreach (var building in buildings)
                     {
                         <option value="@building.Value" selected="@(ViewBag.BuildingId?.ToString() == building.Value)">@building.Text</option>
                     }
                 </select>
             </form>
-            <a class="btn btn-primary" asp-action="Create">New floor</a>
+            <a class="btn btn-primary" asp-action="Create">@L["New floor"]</a>
         </div>
     </div>
     <div class="table-wrap">
         <table class="table">
-            <thead><tr><th>Floor</th><th>Building</th><th>Project</th><th class="num">Units</th><th class="actions"></th></tr></thead>
+            <thead><tr><th>@L["Floor"]</th><th>@L["Building"]</th><th>@L["Project"]</th><th class="num">@L["Units"]</th><th class="actions"></th></tr></thead>
             <tbody>
             @foreach (var floor in Model)
             {
                 <tr>
-                    <td class="cell-title">@(floor.Name ?? "Floor " + floor.Number)</td>
+                    <td class="cell-title">@(floor.Name ?? L["Floor {0}", floor.Number].Value)</td>
                     <td>@floor.Building?.Name</td>
                     <td>@floor.Building?.Project?.Name</td>
                     <td class="num">@floor.Units.Count</td>
                     <td class="actions">
-                        <a class="btn btn-outline btn-sm" asp-action="Edit" asp-route-id="@floor.Id">Edit</a>
-                        <form asp-action="Delete" method="post" style="display:inline" data-confirm="Delete this floor?">
+                        <a class="btn btn-outline btn-sm" asp-action="Edit" asp-route-id="@floor.Id">@L["Edit"]</a>
+                        <form asp-action="Delete" method="post" style="display:inline" data-confirm="@L["Delete this floor?"]">
                             @Html.AntiForgeryToken()
                             <input type="hidden" name="id" value="@floor.Id" />
-                            <button type="submit" class="btn btn-ghost btn-sm">Delete</button>
+                            <button type="submit" class="btn btn-ghost btn-sm">@L["Delete"]</button>
                         </form>
                     </td>
                 </tr>

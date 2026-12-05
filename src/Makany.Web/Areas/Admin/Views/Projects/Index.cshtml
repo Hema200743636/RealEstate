@@ -1,23 +1,23 @@
-@model List<Project>
+﻿@model List<Project>
 @{
-    ViewData["Title"] = "Projects";
-    ViewData["Subtitle"] = "The top of the property hierarchy.";
+    ViewData["Title"] = L["Projects"];
+    ViewData["Subtitle"] = L["The top of the property hierarchy."];
     var unitCounts = ViewBag.UnitCounts as Dictionary<int, int> ?? new Dictionary<int, int>();
 }
 <div class="card">
     <div class="card-header">
         <div>
-            <h2 class="card-title">@Model.Count projects</h2>
-            <p class="card-sub">Deleting a project hides it but keeps its history.</p>
+            <h2 class="card-title">@L["{0} projects", Model.Count]</h2>
+            <p class="card-sub">@L["Deleting a project hides it but keeps its history."]</p>
         </div>
         <a class="btn btn-primary" asp-action="Create">
-            <svg class="icon"><use href="#i-plus" /></svg> New project
+            <svg class="icon"><use href="#i-plus" /></svg> @L["New project"]
         </a>
     </div>
     <div class="table-wrap">
         <table class="table">
             <thead>
-                <tr><th>Project</th><th>Location</th><th class="num">Buildings</th><th class="num">Units</th><th>Delivery</th><th class="actions"></th></tr>
+                <tr><th>@L["Project"]</th><th>@L["Location"]</th><th class="num">@L["Buildings"]</th><th class="num">@L["Units"]</th><th>@L["Delivery"]</th><th class="actions"></th></tr>
             </thead>
             <tbody>
             @foreach (var project in Model)
@@ -32,11 +32,11 @@
                     <td class="num">@(unitCounts.TryGetValue(project.Id, out var count) ? count : 0)</td>
                     <td>@Ui.DateLabel(project.DeliveryDate)</td>
                     <td class="actions">
-                        <a class="btn btn-outline btn-sm" asp-action="Edit" asp-route-id="@project.Id">Edit</a>
-                        <form asp-action="Delete" method="post" style="display:inline" data-confirm="Delete this project? History is kept.">
+                        <a class="btn btn-outline btn-sm" asp-action="Edit" asp-route-id="@project.Id">@L["Edit"]</a>
+                        <form asp-action="Delete" method="post" style="display:inline" data-confirm="@L["Delete this project? History is kept."]">
                             @Html.AntiForgeryToken()
                             <input type="hidden" name="id" value="@project.Id" />
-                            <button type="submit" class="btn btn-ghost btn-sm">Delete</button>
+                            <button type="submit" class="btn btn-ghost btn-sm">@L["Delete"]</button>
                         </form>
                     </td>
                 </tr>

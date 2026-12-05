@@ -1,14 +1,14 @@
-@model MediaFormViewModel
+﻿@model MediaFormViewModel
 @{
-    ViewData["Title"] = "Upload media";
-    ViewData["Subtitle"] = "Add an image, a video or a floor plan.";
+    ViewData["Title"] = L["Upload media"];
+    ViewData["Subtitle"] = L["Add an image, a video or a floor plan."];
 }
 <div class="card" style="max-width:900px">
     <form method="post" asp-action="Upload" enctype="multipart/form-data" class="stack">
         <partial name="_Form" model="Model" />
         <div class="row">
-            <button type="submit" class="btn btn-primary">Upload</button>
-            <a class="btn btn-ghost" asp-action="Index">Cancel</a>
+            <button type="submit" class="btn btn-primary">@L["Upload"]</button>
+            <a class="btn btn-ghost" asp-action="Index">@L["Cancel"]</a>
         </div>
     </form>
 </div>

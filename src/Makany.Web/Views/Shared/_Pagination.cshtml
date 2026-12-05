@@ -1,7 +1,7 @@
-@model PaginationModel
+﻿@model PaginationModel
 @if (Model.TotalPages > 1)
 {
-    <nav class="pagination" aria-label="Pagination">
+    <nav class="pagination" aria-label="@L["Pagination"]">
         @if (Model.HasPrevious)
         {
             <a href="@Model.Link(Model.Page - 1)">‹</a>

@@ -1,14 +1,14 @@
-@model VisitListViewModel
+﻿@model VisitListViewModel
 @{
-    ViewData["Title"] = "Site visits";
-    ViewData["Subtitle"] = "Confirm, complete or flag visits. Sales see their own leads' visits.";
+    ViewData["Title"] = L["Site visits"];
+    ViewData["Subtitle"] = L["Confirm, complete or flag visits. Sales see their own leads' visits."];
 }
 <div class="card">
     <form method="get" asp-action="Manage" class="row mb-2">
         <div>
-            <label>Status</label>
+            <label>@L["Status"]</label>
             <select name="status" class="form-control" style="width:auto">
-                <option value="">All statuses</option>
+                <option value="">@L["All statuses"]</option>
                 @foreach (var status in Enum.GetValues<VisitStatus>())
                 {
                     <option value="@status" selected="@(Model.Status == status)">@status.Label()</option>
@@ -16,30 +16,30 @@
             </select>
         </div>
         <div>
-            <label>From</label>
+            <label>@L["From"]</label>
             <input type="date" name="from" value="@(Model.From?.ToString("yyyy-MM-dd"))" class="form-control" />
         </div>
         <div>
-            <label>To</label>
+            <label>@L["To"]</label>
             <input type="date" name="to" value="@(Model.To?.ToString("yyyy-MM-dd"))" class="form-control" />
         </div>
         <div class="actions" style="align-self:flex-end">
-            <button type="submit" class="btn btn-primary btn-sm">Filter</button>
-            <a class="btn btn-ghost btn-sm" asp-action="Manage">Reset</a>
+            <button type="submit" class="btn btn-primary btn-sm">@L["Filter"]</button>
+            <a class="btn btn-ghost btn-sm" asp-action="Manage">@L["Reset"]</a>
         </div>
     </form>
 
     <div class="row mb-2">
-        <span class="pill active">@Model.Visits.Count visits</span>
-        <span class="pill">@Model.TodayCount today</span>
-        <span class="pill">@Model.UpcomingCount upcoming</span>
+        <span class="pill active">@L["{0} visits", Model.Visits.Count]</span>
+        <span class="pill">@L["{0} today", Model.TodayCount]</span>
+        <span class="pill">@L["{0} upcoming", Model.UpcomingCount]</span>
     </div>
 
     @if (Model.Visits.Count == 0)
     {
         <div class="empty">
             <svg class="icon icon-lg"><use href="#i-calendar" /></svg>
-            <h3>No visits in this range</h3>
+            <h3>@L["No visits in this range"]</h3>
         </div>
     }
     else
@@ -47,7 +47,7 @@
         <div class="table-wrap">
             <table class="table">
                 <thead>
-                    <tr><th>When</th><th>Customer</th><th>Project / unit</th><th>Agent</th><th>Status</th><th class="actions">Update</th></tr>
+                    <tr><th>@L["When"]</th><th>@L["Customer"]</th><th>@L["Project / unit"]</th><th>@L["Agent"]</th><th>@L["Status"]</th><th class="actions">@L["Update"]</th></tr>
                 </thead>
                 <tbody>
                 @foreach (var visit in Model.Visits)
@@ -63,9 +63,9 @@
                         </td>
                         <td>
                             <div>@visit.Project?.Name</div>
-                            <div class="cell-sub">@(visit.Unit is null ? "General visit" : $"{visit.Unit.UnitType.Label()} {visit.Unit.UnitNumber}")</div>
+                            <div class="cell-sub">@(visit.Unit is null ? L["General visit"].Value : $"{visit.Unit.UnitType.Label()} {visit.Unit.UnitNumber}")</div>
                         </td>
-                        <td>@(visit.AssignedAgent?.FullName ?? "Unassigned")</td>
+                        <td>@(visit.AssignedAgent?.FullName ?? L["Unassigned"].Value)</td>
                         <td><span class="@Ui.StatusClass(visit.Status)">@visit.Status.Label()</span></td>
                         <td class="actions">
                             <form asp-action="UpdateStatus" method="post" class="row" style="justify-content:flex-end">
@@ -77,7 +77,7 @@
                                         <option value="@status" selected="@(visit.Status == status)">@status.Label()</option>
                                     }
                                 </select>
-                                <button type="submit" class="btn btn-outline btn-sm">Save</button>
+                                <button type="submit" class="btn btn-outline btn-sm">@L["Save"]</button>
                             </form>
                         </td>
                     </tr>

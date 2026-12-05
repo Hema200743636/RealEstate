@@ -1,16 +1,16 @@
-@model RegisterViewModel
+﻿@model RegisterViewModel
 @{
     Layout = "_AuthLayout";
-    ViewData["Title"] = "Create account";
+    ViewData["Title"] = L["Create account"];
 }
-<h1>Create your account</h1>
-<p class="muted">Customer accounts can search units, save favorites and book site visits.</p>
+<h1>@L["Create your account"]</h1>
+<p class="muted">@L["Customer accounts can search units, save favorites and book site visits."]</p>
 
 <form method="post" asp-action="Register" class="stack mt-2">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
     <div>
         <label asp-for="FullName"></label>
-        <input asp-for="FullName" class="form-control" placeholder="Your full name" />
+        <input asp-for="FullName" class="form-control" placeholder="@L["Your full name"]" />
         <span asp-validation-for="FullName" class="field-error"></span>
     </div>
     <div>
@@ -27,13 +27,13 @@
         <label asp-for="Password"></label>
         <input asp-for="Password" class="form-control" />
         <span asp-validation-for="Password" class="field-error"></span>
-        <div class="hint">At least 6 characters, including a number.</div>
+        <div class="hint">@L["At least 6 characters, including a number."]</div>
     </div>
     <div>
         <label asp-for="ConfirmPassword"></label>
         <input asp-for="ConfirmPassword" class="form-control" />
         <span asp-validation-for="ConfirmPassword" class="field-error"></span>
     </div>
-    <button type="submit" class="btn btn-primary btn-lg">Create account</button>
-    <p class="small muted mb-0">Already registered? <a asp-action="Login">Sign in</a></p>
+    <button type="submit" class="btn btn-primary btn-lg">@L["Create account"]</button>
+    <p class="small muted mb-0">@L["Already registered?"] <a asp-action="Login">@L["Sign in"]</a></p>
 </form>

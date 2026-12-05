@@ -1,7 +1,7 @@
-@model FavoritesViewModel
+﻿@model FavoritesViewModel
 @{
-    ViewData["Title"] = "Favorites";
-    ViewData["Subtitle"] = "Units you saved. Compare them or book a visit.";
+    ViewData["Title"] = L["Favorites"];
+    ViewData["Subtitle"] = L["Units you saved. Compare them or book a visit."];
     var compared = Model.Cards.Count(c => c.IsCompared);
 }
 @if (Model.Cards.Count == 0)
@@ -9,9 +9,9 @@
     <div class="card">
         <div class="empty">
             <svg class="icon icon-lg"><use href="#i-heart" /></svg>
-            <h3>No favorites yet</h3>
-            <p>Tap the heart on any unit to save it here.</p>
-            <a class="btn btn-primary" asp-controller="Units" asp-action="Index">Browse units</a>
+            <h3>@L["No favorites yet"]</h3>
+            <p>@L["Tap the heart on any unit to save it here."]</p>
+            <a class="btn btn-primary" asp-controller="Units" asp-action="Index">@L["Browse units"]</a>
         </div>
     </div>
 }
@@ -25,11 +25,11 @@ else
     </div>
     <div class="row mt-2">
         <a class="btn btn-primary" asp-controller="Units" asp-action="Compare">
-            Compare units@(compared > 0 ? $" ({compared})" : "")
+            @L["Compare units"]@(compared > 0 ? $" ({compared})" : "")
         </a>
         @if (compared < 2)
         {
-            <span class="muted small">Use the Compare button on each card to pick 2 to 4 units.</span>
+            <span class="muted small">@L["Use the Compare button on each card to pick 2 to 4 units."]</span>
         }
     </div>
 }

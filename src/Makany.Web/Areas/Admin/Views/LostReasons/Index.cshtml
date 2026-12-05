@@ -1,29 +1,29 @@
-@model List<LostReason>
+﻿@model List<LostReason>
 @{
-    ViewData["Title"] = "Lost reasons";
-    ViewData["Subtitle"] = "The list sales agents pick from when a lead is lost.";
+    ViewData["Title"] = L["Lost reasons"];
+    ViewData["Subtitle"] = L["The list sales agents pick from when a lead is lost."];
 }
 <div class="card">
     <div class="card-header">
-        <div><h2 class="card-title">@Model.Count reasons</h2></div>
-        <a class="btn btn-primary" asp-action="Create">New reason</a>
+        <div><h2 class="card-title">@L["{0} reasons", Model.Count]</h2></div>
+        <a class="btn btn-primary" asp-action="Create">@L["New reason"]</a>
     </div>
     <div class="table-wrap">
         <table class="table">
-            <thead><tr><th>Reason</th><th class="num">Order</th><th>Status</th><th class="actions"></th></tr></thead>
+            <thead><tr><th>@L["Reason"]</th><th class="num">@L["Order"]</th><th>@L["Status"]</th><th class="actions"></th></tr></thead>
             <tbody>
             @foreach (var reason in Model)
             {
                 <tr>
                     <td class="cell-title">@reason.Name</td>
                     <td class="num">@reason.SortOrder</td>
-                    <td><span class="@(reason.IsActive ? "badge badge-success" : "badge badge-muted")">@(reason.IsActive ? "Active" : "Hidden")</span></td>
+                    <td><span class="@(reason.IsActive ? "badge badge-success" : "badge badge-muted")">@(reason.IsActive ? L["Active"] : L["Hidden"])</span></td>
                     <td class="actions">
-                        <a class="btn btn-outline btn-sm" asp-action="Edit" asp-route-id="@reason.Id">Edit</a>
+                        <a class="btn btn-outline btn-sm" asp-action="Edit" asp-route-id="@reason.Id">@L["Edit"]</a>
                         <form asp-action="Toggle" method="post" style="display:inline">
                             @Html.AntiForgeryToken()
                             <input type="hidden" name="id" value="@reason.Id" />
-                            <button type="submit" class="btn btn-ghost btn-sm">@(reason.IsActive ? "Hide" : "Show")</button>
+                            <button type="submit" class="btn btn-ghost btn-sm">@(reason.IsActive ? L["Hide"] : L["Show"])</button>
                         </form>
                     </td>
                 </tr>

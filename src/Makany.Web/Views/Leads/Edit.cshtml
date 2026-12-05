@@ -1,14 +1,14 @@
-@model LeadFormViewModel
+﻿@model LeadFormViewModel
 @{
-    ViewData["Title"] = "Edit lead";
-    ViewData["Subtitle"] = "Update contact details, source, interests or the owner.";
+    ViewData["Title"] = L["Edit lead"];
+    ViewData["Subtitle"] = L["Update contact details, source, interests or the owner."];
 }
 <div class="card" style="max-width:900px">
     <form method="post" asp-action="Edit" class="stack">
         <partial name="_LeadForm" model="Model" />
         <div class="row">
-            <button type="submit" class="btn btn-primary">Save changes</button>
-            <a class="btn btn-ghost" asp-action="Details" asp-route-id="@Model.Id">Cancel</a>
+            <button type="submit" class="btn btn-primary">@L["Save changes"]</button>
+            <a class="btn btn-ghost" asp-action="Details" asp-route-id="@Model.Id">@L["Cancel"]</a>
         </div>
     </form>
 </div>

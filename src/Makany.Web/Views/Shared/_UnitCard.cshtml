@@ -1,4 +1,4 @@
-@model UnitCardViewModel
+﻿@model UnitCardViewModel
 <div class="unit-card">
     <div class="unit-media">
         <a asp-controller="Units" asp-action="Details" asp-route-id="@Model.Id">
@@ -11,7 +11,7 @@
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="unitId" value="@Model.Id" />
                 <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
-                <button type="submit" class="fav @(Model.IsFavorite ? "on" : "")" title="@(Model.IsFavorite ? "Remove from favorites" : "Save to favorites")">
+                <button type="submit" class="fav @(Model.IsFavorite ? "on" : "")" title="@(Model.IsFavorite ? L["Remove from favorites"].Value : L["Save to favorites"].Value)">
                     <svg class="icon"><use href="#i-heart" /></svg>
                 </button>
             </form>
@@ -25,12 +25,12 @@
         <a class="unit-title" asp-controller="Units" asp-action="Details" asp-route-id="@Model.Id">@Model.UnitType.Label() @Model.UnitNumber</a>
         <div class="unit-loc">@Model.ProjectName · @Model.Location</div>
         <div class="unit-specs">
-            <span><svg class="icon"><use href="#i-bed" /></svg> @Model.Bedrooms beds</span>
-            <span><svg class="icon"><use href="#i-bath" /></svg> @Model.Bathrooms baths</span>
+            <span><svg class="icon"><use href="#i-bed" /></svg> @L["{0} beds", Model.Bedrooms]</span>
+            <span><svg class="icon"><use href="#i-bath" /></svg> @L["{0} baths", Model.Bathrooms]</span>
             <span><svg class="icon"><use href="#i-tag" /></svg> @Model.FinishingType.Label()</span>
         </div>
         <div class="row" style="margin-top:10px">
-            <a class="btn btn-outline btn-sm" asp-controller="Units" asp-action="Details" asp-route-id="@Model.Id">View unit</a>
+            <a class="btn btn-outline btn-sm" asp-controller="Units" asp-action="Details" asp-route-id="@Model.Id">@L["View unit"]</a>
             @if (User.IsInRole(Roles.Customer))
             {
                 <form asp-controller="Units" asp-action="AddToCompare" method="post">
@@ -38,7 +38,7 @@
                     <input type="hidden" name="id" value="@Model.Id" />
                     <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
                     <button type="submit" class="btn btn-ghost btn-sm" disabled="@Model.IsCompared">
-                        @(Model.IsCompared ? "In compare" : "Compare")
+                        @(Model.IsCompared ? L["In compare"] : L["Compare"])
                     </button>
                 </form>
             }

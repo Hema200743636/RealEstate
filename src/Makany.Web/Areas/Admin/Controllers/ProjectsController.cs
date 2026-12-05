@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Makany.Data;
@@ -6,6 +6,7 @@ using Makany.Domain.Common;
 using Makany.Domain.Entities;
 using Makany.Web.Services;
 using Makany.Web.ViewModels.Admin;
+using Makany.Web.Resources;
 
 namespace Makany.Web.Areas.Admin.Controllers;
 
@@ -50,7 +51,7 @@ public class ProjectsController : Controller
             DeliveryDate = model.DeliveryDate
         });
         await _db.SaveChangesAsync(ct);
-        TempData["Success"] = "Project created.";
+        TempData["Success"] = Strings.Get("Project created.");
         return RedirectToAction(nameof(Index));
     }
 
@@ -85,7 +86,7 @@ public class ProjectsController : Controller
         project.Description = model.Description;
         project.DeliveryDate = model.DeliveryDate;
         await _db.SaveChangesAsync(ct);
-        TempData["Success"] = "Project updated.";
+        TempData["Success"] = Strings.Get("Project updated.");
         return RedirectToAction(nameof(Index));
     }
 
@@ -98,7 +99,7 @@ public class ProjectsController : Controller
 
         project.SoftDelete();
         await _db.SaveChangesAsync(ct);
-        TempData["Success"] = "Project deleted. Its history is kept.";
+        TempData["Success"] = Strings.Get("Project deleted. Its history is kept.");
         return RedirectToAction(nameof(Index));
     }
 }

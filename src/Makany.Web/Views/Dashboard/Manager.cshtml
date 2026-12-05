@@ -1,27 +1,27 @@
-@model ManagerDashboardViewModel
+﻿@model ManagerDashboardViewModel
 @{
-    ViewData["Title"] = "Manager dashboard";
-    ViewData["Subtitle"] = "Team performance, projects and the visits coming up.";
+    ViewData["Title"] = L["Manager dashboard"];
+    ViewData["Subtitle"] = L["Team performance, projects and the visits coming up."];
 }
 <div class="card">
     <form method="get" asp-action="Manager" class="row">
         <div>
-            <label>From</label>
+            <label>@L["From"]</label>
             <input type="date" name="from" value="@Model.Filter.From?.ToString("yyyy-MM-dd")" class="form-control" />
         </div>
         <div>
-            <label>To</label>
+            <label>@L["To"]</label>
             <input type="date" name="to" value="@Model.Filter.To?.ToString("yyyy-MM-dd")" class="form-control" />
         </div>
         <div>
-            <label>Project</label>
+            <label>@L["Project"]</label>
             <select name="projectId" asp-items="Model.Filter.Projects" class="form-control" style="width:auto">
-                <option value="">All projects</option>
+                <option value="">@L["All projects"]</option>
             </select>
         </div>
         <div class="actions" style="align-self:flex-end">
-            <button type="submit" class="btn btn-primary btn-sm">Apply</button>
-            <a class="btn btn-ghost btn-sm" asp-action="Manager">Reset</a>
+            <button type="submit" class="btn btn-primary btn-sm">@L["Apply"]</button>
+            <a class="btn btn-ghost btn-sm" asp-action="Manager">@L["Reset"]</a>
         </div>
         <span class="muted small" style="align-self:flex-end">@Model.Filter.RangeLabel</span>
     </form>
@@ -37,14 +37,14 @@
 <div class="card mt-2">
     <div class="card-header">
         <div>
-            <h2 class="card-title">Agent performance</h2>
-            <p class="card-sub">Leads, visits, closed deals and the customer rating.</p>
+            <h2 class="card-title">@L["Agent performance"]</h2>
+            <p class="card-sub">@L["Leads, visits, closed deals and the customer rating."]</p>
         </div>
     </div>
     <div class="table-wrap">
         <table class="table">
             <thead>
-                <tr><th>Agent</th><th class="num">Leads</th><th class="num">Visits</th><th class="num">Won</th><th class="num">Lost</th><th class="num">Conversion</th><th>Rating</th></tr>
+                <tr><th>@L["Agent"]</th><th class="num">@L["Leads"]</th><th class="num">@L["Visits"]</th><th class="num">@L["Won"]</th><th class="num">@L["Lost"]</th><th class="num">@L["Conversion"]</th><th>@L["Rating"]</th></tr>
             </thead>
             <tbody>
             @foreach (var agent in Model.AgentPerformance)
@@ -64,7 +64,7 @@
                     <td>
                         @if (agent.AverageRating is null)
                         {
-                            <span class="cell-sub">No ratings</span>
+                            <span class="cell-sub">@L["No ratings"]</span>
                         }
                         else
                         {
@@ -81,10 +81,10 @@
 
 <div class="grid grid-2 mt-2">
     <div class="card">
-        <h2 class="card-title">Project performance</h2>
+        <h2 class="card-title">@L["Project performance"]</h2>
         <div class="table-wrap mt-1">
             <table class="table">
-                <thead><tr><th>Project</th><th class="num">Leads</th><th class="num">Visits</th><th class="num">Reserved</th><th class="num">Sold</th><th class="num">Sales value</th></tr></thead>
+                <thead><tr><th>@L["Project"]</th><th class="num">@L["Leads"]</th><th class="num">@L["Visits"]</th><th class="num">@L["Reserved"]</th><th class="num">@L["Sold"]</th><th class="num">@L["Sales value"]</th></tr></thead>
                 <tbody>
                 @foreach (var project in Model.ProjectPerformance)
                 {
@@ -104,7 +104,7 @@
 
     <div class="stack">
         <div class="card">
-            <h2 class="card-title">Pipeline</h2>
+            <h2 class="card-title">@L["Pipeline"]</h2>
             <div class="mt-1">
                 @foreach (var bar in Model.StatusBreakdown)
                 {
@@ -117,10 +117,10 @@
             </div>
         </div>
         <div class="card">
-            <h2 class="card-title">Next visits</h2>
+            <h2 class="card-title">@L["Next visits"]</h2>
             @if (Model.UpcomingVisits.Count == 0)
             {
-                <p class="muted mb-0">No visits booked.</p>
+                <p class="muted mb-0">@L["No visits booked."]</p>
             }
             else
             {
@@ -129,7 +129,7 @@
                     {
                         <div class="row-between">
                             <span>
-                                <span class="cell-title">@(visit.Customer?.FullName ?? "Customer")</span><br />
+                                <span class="cell-title">@(visit.Customer?.FullName ?? L["Customer"].Value)</span><br />
                                 <span class="cell-sub">@visit.Project?.Name · @visit.AssignedAgent?.FullName</span>
                             </span>
                             <span class="badge badge-info">@Ui.DayLabel(visit.VisitDate)</span>

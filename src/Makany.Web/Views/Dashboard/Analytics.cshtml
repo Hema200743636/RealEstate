@@ -1,28 +1,28 @@
-@model AnalyticsViewModel
+﻿@model AnalyticsViewModel
 @{
-    ViewData["Title"] = "Sales analytics";
-    ViewData["Subtitle"] = "Leads, visits, bookings and conversion over time.";
+    ViewData["Title"] = L["Sales analytics"];
+    ViewData["Subtitle"] = L["Leads, visits, bookings and conversion over time."];
     var maxLeads = Model.Monthly.Count == 0 ? 1 : Math.Max(1, Model.Monthly.Max(m => m.Leads));
 }
 <div class="card">
     <form method="get" asp-action="Analytics" class="row">
         <div>
-            <label>From</label>
+            <label>@L["From"]</label>
             <input type="date" name="from" value="@Model.Filter.From?.ToString("yyyy-MM-dd")" class="form-control" />
         </div>
         <div>
-            <label>To</label>
+            <label>@L["To"]</label>
             <input type="date" name="to" value="@Model.Filter.To?.ToString("yyyy-MM-dd")" class="form-control" />
         </div>
         <div>
-            <label>Project</label>
+            <label>@L["Project"]</label>
             <select name="projectId" asp-items="Model.Filter.Projects" class="form-control" style="width:auto">
-                <option value="">All projects</option>
+                <option value="">@L["All projects"]</option>
             </select>
         </div>
         <div class="actions" style="align-self:flex-end">
-            <button type="submit" class="btn btn-primary btn-sm">Apply</button>
-            <a class="btn btn-ghost btn-sm" asp-action="Analytics">Reset</a>
+            <button type="submit" class="btn btn-primary btn-sm">@L["Apply"]</button>
+            <a class="btn btn-ghost btn-sm" asp-action="Analytics">@L["Reset"]</a>
         </div>
     </form>
 </div>
@@ -35,11 +35,11 @@
 </div>
 
 <div class="card mt-2">
-    <h2 class="card-title">Monthly trend</h2>
-    <p class="card-sub">Leads created, visits booked and deals won per month.</p>
+    <h2 class="card-title">@L["Monthly trend"]</h2>
+    <p class="card-sub">@L["Leads created, visits booked and deals won per month."]</p>
     <div class="table-wrap mt-1">
         <table class="table">
-            <thead><tr><th>Month</th><th class="num">Leads</th><th class="num">Visits</th><th class="num">Won</th><th class="num">Conversion</th><th style="width:34%">Lead volume</th></tr></thead>
+            <thead><tr><th>@L["Month"]</th><th class="num">@L["Leads"]</th><th class="num">@L["Visits"]</th><th class="num">@L["Won"]</th><th class="num">@L["Conversion"]</th><th style="width:34%">@L["Lead volume"]</th></tr></thead>
             <tbody>
             @foreach (var month in Model.Monthly)
             {
@@ -61,10 +61,10 @@
 
 <div class="grid grid-2 mt-2">
     <div class="card">
-        <h2 class="card-title">By agent</h2>
+        <h2 class="card-title">@L["By agent"]</h2>
         <div class="table-wrap mt-1">
             <table class="table">
-                <thead><tr><th>Agent</th><th class="num">Leads</th><th class="num">Won</th><th class="num">Conversion</th><th>Rating</th></tr></thead>
+                <thead><tr><th>@L["Agent"]</th><th class="num">@L["Leads"]</th><th class="num">@L["Won"]</th><th class="num">@L["Conversion"]</th><th>@L["Rating"]</th></tr></thead>
                 <tbody>
                 @foreach (var agent in Model.ByAgent)
                 {
@@ -81,10 +81,10 @@
         </div>
     </div>
     <div class="card">
-        <h2 class="card-title">By project</h2>
+        <h2 class="card-title">@L["By project"]</h2>
         <div class="table-wrap mt-1">
             <table class="table">
-                <thead><tr><th>Project</th><th class="num">Leads</th><th class="num">Visits</th><th class="num">Sold</th><th class="num">Sales value</th></tr></thead>
+                <thead><tr><th>@L["Project"]</th><th class="num">@L["Leads"]</th><th class="num">@L["Visits"]</th><th class="num">@L["Sold"]</th><th class="num">@L["Sales value"]</th></tr></thead>
                 <tbody>
                 @foreach (var project in Model.ByProject)
                 {

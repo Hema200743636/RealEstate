@@ -1,49 +1,49 @@
-@model MediaListViewModel
+﻿@model MediaListViewModel
 @{
-    ViewData["Title"] = "Media";
-    ViewData["Subtitle"] = "Images, videos and floor plans.";
+    ViewData["Title"] = L["Media"];
+    ViewData["Subtitle"] = L["Images, videos and floor plans."];
 }
 <div class="card">
     <form method="get" asp-action="Index" class="row mb-2">
         <div>
-            <label>Project</label>
+            <label>@L["Project"]</label>
             <select name="projectId" asp-items="Model.Projects" class="form-control" style="width:auto">
-                <option value="">All projects</option>
+                <option value="">@L["All projects"]</option>
             </select>
         </div>
         <div>
-            <label>Unit</label>
+            <label>@L["Unit"]</label>
             <select name="unitId" asp-items="Model.Units" class="form-control" style="width:auto">
-                <option value="">All units</option>
+                <option value="">@L["All units"]</option>
             </select>
         </div>
         <div class="actions" style="align-self:flex-end">
-            <button type="submit" class="btn btn-primary btn-sm">Filter</button>
-            <a class="btn btn-ghost btn-sm" asp-action="Index">Reset</a>
+            <button type="submit" class="btn btn-primary btn-sm">@L["Filter"]</button>
+            <a class="btn btn-ghost btn-sm" asp-action="Index">@L["Reset"]</a>
         </div>
     </form>
 
     <div class="card-header">
         <div>
-            <h2 class="card-title">@Model.Items.Count media items</h2>
-            <p class="card-sub">@(Model.OwnerLabel ?? "All owners")</p>
+            <h2 class="card-title">@L["{0} media items", Model.Items.Count]</h2>
+            <p class="card-sub">@(Model.OwnerLabel ?? L["All owners"].Value)</p>
         </div>
-        <a class="btn btn-primary" asp-action="Upload" asp-route-unitId="@Model.UnitId" asp-route-projectId="@Model.ProjectId">Upload media</a>
+        <a class="btn btn-primary" asp-action="Upload" asp-route-unitId="@Model.UnitId" asp-route-projectId="@Model.ProjectId">@L["Upload media"]</a>
     </div>
 
     @if (Model.Items.Count == 0)
     {
         <div class="empty">
             <svg class="icon icon-lg"><use href="#i-image" /></svg>
-            <h3>No media yet</h3>
-            <p>Upload an image, video or floor plan for a unit or a project.</p>
+            <h3>@L["No media yet"]</h3>
+            <p>@L["Upload an image, video or floor plan for a unit or a project."]</p>
         </div>
     }
     else
     {
         <div class="table-wrap">
             <table class="table">
-                <thead><tr><th></th><th>Type</th><th>Owner</th><th>Title</th><th class="num">Order</th><th class="actions"></th></tr></thead>
+                <thead><tr><th></th><th>@L["Type"]</th><th>@L["Owner"]</th><th>@L["Title"]</th><th class="num">@L["Order"]</th><th class="actions"></th></tr></thead>
                 <tbody>
                 @foreach (var item in Model.Items)
                 {
@@ -60,7 +60,7 @@
                         </td>
                         <td>@item.MediaType.Label()</td>
                         <td class="cell-sub">@(item.Unit is null ? item.Project?.Name : $"{item.Unit.UnitType.Label()} {item.Unit.UnitNumber}")</td>
-                        <td>@item.Title @(item.IsCover ? "(cover)" : "")</td>
+                        <td>@item.Title @(item.IsCover ? L["(cover)"].Value : "")</td>
                         <td class="num">@item.SortOrder</td>
                         <td class="actions">
                             <form asp-action="Move" method="post" style="display:inline">
@@ -80,14 +80,14 @@
                                 <form asp-action="SetCover" method="post" style="display:inline">
                                     @Html.AntiForgeryToken()
                                     <input type="hidden" name="id" value="@item.Id" />
-                                    <button type="submit" class="btn btn-ghost btn-sm">Set cover</button>
+                                    <button type="submit" class="btn btn-ghost btn-sm">@L["Set cover"]</button>
                                 </form>
                             }
-                            <a class="btn btn-outline btn-sm" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
-                            <form asp-action="Delete" method="post" style="display:inline" data-confirm="Delete this media item?">
+                            <a class="btn btn-outline btn-sm" asp-action="Edit" asp-route-id="@item.Id">@L["Edit"]</a>
+                            <form asp-action="Delete" method="post" style="display:inline" data-confirm="@L["Delete this media item?"]">
                                 @Html.AntiForgeryToken()
                                 <input type="hidden" name="id" value="@item.Id" />
-                                <button type="submit" class="btn btn-ghost btn-sm">Delete</button>
+                                <button type="submit" class="btn btn-ghost btn-sm">@L["Delete"]</button>
                             </form>
                         </td>
                     </tr>

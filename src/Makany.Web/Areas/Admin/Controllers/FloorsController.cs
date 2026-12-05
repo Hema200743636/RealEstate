@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -7,6 +7,7 @@ using Makany.Domain.Common;
 using Makany.Domain.Entities;
 using Makany.Web.Services;
 using Makany.Web.ViewModels.Admin;
+using Makany.Web.Resources;
 
 namespace Makany.Web.Areas.Admin.Controllers;
 
@@ -44,7 +45,7 @@ public class FloorsController : Controller
 
         _db.Floors.Add(new Floor { BuildingId = model.BuildingId, Number = model.Number, Name = model.Name });
         await _db.SaveChangesAsync(ct);
-        TempData["Success"] = "Floor created.";
+        TempData["Success"] = Strings.Get("Floor created.");
         return RedirectToAction(nameof(Index), new { buildingId = model.BuildingId });
     }
 
@@ -80,7 +81,7 @@ public class FloorsController : Controller
         floor.Number = model.Number;
         floor.Name = model.Name;
         await _db.SaveChangesAsync(ct);
-        TempData["Success"] = "Floor updated.";
+        TempData["Success"] = Strings.Get("Floor updated.");
         return RedirectToAction(nameof(Index), new { buildingId = model.BuildingId });
     }
 
@@ -93,7 +94,7 @@ public class FloorsController : Controller
 
         floor.SoftDelete();
         await _db.SaveChangesAsync(ct);
-        TempData["Success"] = "Floor deleted.";
+        TempData["Success"] = Strings.Get("Floor deleted.");
         return RedirectToAction(nameof(Index), new { buildingId = floor.BuildingId });
     }
 

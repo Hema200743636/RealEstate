@@ -1,16 +1,16 @@
-@model RatingListViewModel
+﻿@model RatingListViewModel
 @{
-    ViewData["Title"] = "Rate your sales agent";
-    ViewData["Subtitle"] = "After your deal is closed you can rate the agent who handled it.";
+    ViewData["Title"] = L["Rate your sales agent"];
+    ViewData["Subtitle"] = L["After your deal is closed you can rate the agent who handled it."];
 }
 @if (Model.Items.Count == 0)
 {
     <div class="card">
         <div class="empty">
             <svg class="icon icon-lg"><use href="#i-star" /></svg>
-            <h3>Nothing to rate yet</h3>
-            <p>Once a sales agent closes your request you can rate them here.</p>
-            <a class="btn btn-primary" asp-controller="Units" asp-action="Index">Browse units</a>
+            <h3>@L["Nothing to rate yet"]</h3>
+            <p>@L["Once a sales agent closes your request you can rate them here."]</p>
+            <a class="btn btn-primary" asp-controller="Units" asp-action="Index">@L["Browse units"]</a>
         </div>
     </div>
 }
@@ -19,7 +19,7 @@ else
     <div class="card">
         <div class="card-header">
             <div>
-                <h2 class="card-title">Your requests</h2>
+                <h2 class="card-title">@L["Your requests"]</h2>
                 <p class="card-sub">@Model.PendingCount waiting for your rating.</p>
             </div>
         </div>
@@ -44,15 +44,15 @@ else
                     <div>
                         @if (item.CanRate)
                         {
-                            <a class="btn btn-primary btn-sm" asp-action="Rate" asp-route-leadId="@item.Lead.Id">Rate agent</a>
+                            <a class="btn btn-primary btn-sm" asp-action="Rate" asp-route-leadId="@item.Lead.Id">@L["Rate agent"]</a>
                         }
                         else if (item.ExistingRating is not null)
                         {
-                            <span class="badge badge-success">Rated</span>
+                            <span class="badge badge-success">@L["Rated"]</span>
                         }
                         else
                         {
-                            <span class="cell-sub">Not closed yet</span>
+                            <span class="cell-sub">@L["Not closed yet"]</span>
                         }
                     </div>
                 </div>

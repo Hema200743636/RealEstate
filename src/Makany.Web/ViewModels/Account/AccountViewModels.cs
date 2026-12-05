@@ -4,10 +4,10 @@ namespace Makany.Web.ViewModels.Account;
 
 public class LoginViewModel
 {
-    [Required, EmailAddress, Display(Name = "Email")]
+    [Required(ErrorMessage = "The {0} field is required."), EmailAddress, Display(Name = "Email")]
     public string Email { get; set; } = string.Empty;
 
-    [Required, DataType(DataType.Password), Display(Name = "Password")]
+    [Required(ErrorMessage = "The {0} field is required."), DataType(DataType.Password), Display(Name = "Password")]
     public string Password { get; set; } = string.Empty;
 
     [Display(Name = "Remember me")]
@@ -18,52 +18,52 @@ public class LoginViewModel
 
 public class RegisterViewModel
 {
-    [Required, StringLength(120), Display(Name = "Full name")]
+    [Required(ErrorMessage = "The {0} field is required."), StringLength(120), Display(Name = "Full name")]
     public string FullName { get; set; } = string.Empty;
 
-    [Required, Phone, StringLength(30), Display(Name = "Phone number")]
+    [Required(ErrorMessage = "The {0} field is required."), Phone, StringLength(30), Display(Name = "Phone number")]
     [RegularExpression(@"^\+?\d{9,15}$", ErrorMessage = "Enter a valid phone number, for example +201001234567.")]
     public string PhoneNumber { get; set; } = string.Empty;
 
-    [Required, EmailAddress, Display(Name = "Email")]
+    [Required(ErrorMessage = "The {0} field is required."), EmailAddress, Display(Name = "Email")]
     public string Email { get; set; } = string.Empty;
 
-    [Required, StringLength(100, MinimumLength = 6), DataType(DataType.Password)]
+    [Required(ErrorMessage = "The {0} field is required."), StringLength(100, MinimumLength = 6), DataType(DataType.Password)]
     public string Password { get; set; } = string.Empty;
 
-    [Required, DataType(DataType.Password), Display(Name = "Confirm password")]
+    [Required(ErrorMessage = "The {0} field is required."), DataType(DataType.Password), Display(Name = "Confirm password")]
     [Compare(nameof(Password), ErrorMessage = "The passwords do not match.")]
     public string ConfirmPassword { get; set; } = string.Empty;
 }
 
 public class ForgotPasswordViewModel
 {
-    [Required, EmailAddress]
+    [Required(ErrorMessage = "The {0} field is required."), EmailAddress]
     public string Email { get; set; } = string.Empty;
 }
 
 public class ResetPasswordViewModel
 {
-    [Required]
+    [Required(ErrorMessage = "The {0} field is required.")]
     public string Email { get; set; } = string.Empty;
 
-    [Required]
+    [Required(ErrorMessage = "The {0} field is required.")]
     public string Token { get; set; } = string.Empty;
 
-    [Required, StringLength(100, MinimumLength = 6), DataType(DataType.Password)]
+    [Required(ErrorMessage = "The {0} field is required."), StringLength(100, MinimumLength = 6), DataType(DataType.Password)]
     public string Password { get; set; } = string.Empty;
 
-    [Required, DataType(DataType.Password), Display(Name = "Confirm password")]
+    [Required(ErrorMessage = "The {0} field is required."), DataType(DataType.Password), Display(Name = "Confirm password")]
     [Compare(nameof(Password), ErrorMessage = "The passwords do not match.")]
     public string ConfirmPassword { get; set; } = string.Empty;
 }
 
 public class ProfileViewModel
 {
-    [Required, StringLength(120), Display(Name = "Full name")]
+    [Required(ErrorMessage = "The {0} field is required."), StringLength(120), Display(Name = "Full name")]
     public string FullName { get; set; } = string.Empty;
 
-    [Required, Phone, StringLength(30), Display(Name = "Phone number")]
+    [Required(ErrorMessage = "The {0} field is required."), Phone, StringLength(30), Display(Name = "Phone number")]
     public string PhoneNumber { get; set; } = string.Empty;
 
     [Display(Name = "Email")]
@@ -75,13 +75,13 @@ public class ProfileViewModel
 
 public class ChangePasswordViewModel
 {
-    [Required, DataType(DataType.Password), Display(Name = "Current password")]
+    [Required(ErrorMessage = "The {0} field is required."), DataType(DataType.Password), Display(Name = "Current password")]
     public string CurrentPassword { get; set; } = string.Empty;
 
-    [Required, StringLength(100, MinimumLength = 6), DataType(DataType.Password), Display(Name = "New password")]
+    [Required(ErrorMessage = "The {0} field is required."), StringLength(100, MinimumLength = 6), DataType(DataType.Password), Display(Name = "New password")]
     public string NewPassword { get; set; } = string.Empty;
 
-    [Required, DataType(DataType.Password), Display(Name = "Confirm new password")]
+    [Required(ErrorMessage = "The {0} field is required."), DataType(DataType.Password), Display(Name = "Confirm new password")]
     [Compare(nameof(NewPassword), ErrorMessage = "The passwords do not match.")]
     public string ConfirmNewPassword { get; set; } = string.Empty;
 }

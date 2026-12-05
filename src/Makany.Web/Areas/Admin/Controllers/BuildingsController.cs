@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -7,6 +7,7 @@ using Makany.Domain.Common;
 using Makany.Domain.Entities;
 using Makany.Web.Services;
 using Makany.Web.ViewModels.Admin;
+using Makany.Web.Resources;
 
 namespace Makany.Web.Areas.Admin.Controllers;
 
@@ -44,7 +45,7 @@ public class BuildingsController : Controller
 
         _db.Buildings.Add(new Building { ProjectId = model.ProjectId, Name = model.Name.Trim() });
         await _db.SaveChangesAsync(ct);
-        TempData["Success"] = "Building created.";
+        TempData["Success"] = Strings.Get("Building created.");
         return RedirectToAction(nameof(Index), new { projectId = model.ProjectId });
     }
 
@@ -78,7 +79,7 @@ public class BuildingsController : Controller
         building.ProjectId = model.ProjectId;
         building.Name = model.Name.Trim();
         await _db.SaveChangesAsync(ct);
-        TempData["Success"] = "Building updated.";
+        TempData["Success"] = Strings.Get("Building updated.");
         return RedirectToAction(nameof(Index), new { projectId = model.ProjectId });
     }
 
@@ -91,7 +92,7 @@ public class BuildingsController : Controller
 
         building.SoftDelete();
         await _db.SaveChangesAsync(ct);
-        TempData["Success"] = "Building deleted.";
+        TempData["Success"] = Strings.Get("Building deleted.");
         return RedirectToAction(nameof(Index), new { projectId = building.ProjectId });
     }
 

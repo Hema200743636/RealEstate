@@ -64,10 +64,10 @@ public class LeadFormViewModel
 {
     public int Id { get; set; }
 
-    [Required, StringLength(120), Display(Name = "Full name")]
+    [Required(ErrorMessage = "The {0} field is required."), StringLength(120), Display(Name = "Full name")]
     public string FullName { get; set; } = string.Empty;
 
-    [Required, StringLength(30), Display(Name = "Phone")]
+    [Required(ErrorMessage = "The {0} field is required."), StringLength(30), Display(Name = "Phone")]
     [RegularExpression(@"^\+?\d{9,15}$", ErrorMessage = "Enter a valid phone number, for example +201001234567.")]
     public string Phone { get; set; } = string.Empty;
 
@@ -98,10 +98,10 @@ public class FollowUpInputViewModel
     [Display(Name = "Type")]
     public FollowUpType Type { get; set; } = FollowUpType.Call;
 
-    [Required, Display(Name = "Date")]
+    [Required(ErrorMessage = "The {0} field is required."), Display(Name = "Date")]
     public DateOnly DueDate { get; set; } = DateOnly.FromDateTime(DateTime.UtcNow);
 
-    [Required, StringLength(2000), Display(Name = "Notes")]
+    [Required(ErrorMessage = "The {0} field is required."), StringLength(2000), Display(Name = "Notes")]
     public string Notes { get; set; } = string.Empty;
 
     [Display(Name = "Next follow-up date")]

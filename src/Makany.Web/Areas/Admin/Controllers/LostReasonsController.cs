@@ -1,10 +1,11 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Makany.Data;
 using Makany.Domain.Entities;
 using Makany.Web.Services;
 using Makany.Web.ViewModels.Admin;
+using Makany.Web.Resources;
 
 namespace Makany.Web.Areas.Admin.Controllers;
 
@@ -35,7 +36,7 @@ public class LostReasonsController : Controller
             SortOrder = model.SortOrder
         });
         await _db.SaveChangesAsync(ct);
-        TempData["Success"] = "Lost reason added.";
+        TempData["Success"] = Strings.Get("Lost reason added.");
         return RedirectToAction(nameof(Index));
     }
 
@@ -66,7 +67,7 @@ public class LostReasonsController : Controller
         reason.IsActive = model.IsActive;
         reason.SortOrder = model.SortOrder;
         await _db.SaveChangesAsync(ct);
-        TempData["Success"] = "Lost reason updated.";
+        TempData["Success"] = Strings.Get("Lost reason updated.");
         return RedirectToAction(nameof(Index));
     }
 

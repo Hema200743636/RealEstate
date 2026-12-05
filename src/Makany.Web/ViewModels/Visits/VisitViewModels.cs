@@ -7,17 +7,17 @@ namespace Makany.Web.ViewModels.Visits;
 
 public class VisitBookingViewModel
 {
-    [Required, Display(Name = "Project")]
+    [Required(ErrorMessage = "The {0} field is required."), Display(Name = "Project")]
     public int ProjectId { get; set; }
 
     [Display(Name = "Unit (optional)")]
     public int? UnitId { get; set; }
 
-    [Required, Display(Name = "Visit date")]
+    [Required(ErrorMessage = "The {0} field is required."), Display(Name = "Visit date")]
     [DataType(DataType.Date)]
     public DateOnly VisitDate { get; set; } = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(1));
 
-    [Required, Display(Name = "Visit time")]
+    [Required(ErrorMessage = "The {0} field is required."), Display(Name = "Visit time")]
     [DataType(DataType.Time)]
     public TimeOnly VisitTime { get; set; } = new(11, 0);
 

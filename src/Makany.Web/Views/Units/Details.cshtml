@@ -1,4 +1,4 @@
-@model UnitDetailsViewModel
+﻿@model UnitDetailsViewModel
 @{
     ViewData["Title"] = $"{Model.Unit.UnitType.Label()} {Model.Unit.UnitNumber}";
     ViewData["Subtitle"] = $"{Model.ProjectName} · {Model.Location} · {Model.BuildingName} · {Model.FloorName}";
@@ -24,9 +24,9 @@
                     }
                     @if (images.Count < 4)
                     {
-                        <img src="/img/unit-placeholder-2.svg" alt="Living room" />
-                        <img src="/img/unit-placeholder-3.svg" alt="Villa" />
-                        <img src="/img/floorplan-placeholder.svg" alt="Floor plan" />
+                        <img src="/img/unit-placeholder-2.svg" alt="@L["Living room"]" />
+                        <img src="/img/unit-placeholder-3.svg" alt="@L["Villa"]" />
+                        <img src="/img/floorplan-placeholder.svg" alt="@L["Floor plan"]" />
                     }
                 </div>
             </div>
@@ -37,7 +37,7 @@
                 <div>
                     <span class="@Ui.StatusClass(Model.Unit.Status)">@Model.Unit.Status.Label()</span>
                     <h2 class="mt-1 mb-0">@Model.Unit.Price.Money()</h2>
-                    <p class="muted mb-0">@Model.Unit.Area.ToString("0") m² · @Model.Unit.Bedrooms bedrooms · @Model.Unit.Bathrooms bathrooms</p>
+                    <p class="muted mb-0">@L["{0} m² · {1} bedrooms · {2} bathrooms", Model.Unit.Area.ToString("0"), Model.Unit.Bedrooms, Model.Unit.Bathrooms]</p>
                 </div>
                 <div class="row">
                     @if (Model.CanFavorite)
@@ -47,7 +47,7 @@
                             <input type="hidden" name="unitId" value="@Model.Unit.Id" />
                             <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
                             <button type="submit" class="btn btn-outline">
-                                <svg class="icon"><use href="#i-heart" /></svg> @(Model.IsFavorite ? "Saved" : "Save")
+                                <svg class="icon"><use href="#i-heart" /></svg> @(Model.IsFavorite ? L["Saved"] : L["Save"])
                             </button>
                         </form>
                     }
@@ -58,7 +58,7 @@
                             <input type="hidden" name="id" value="@Model.Unit.Id" />
                             <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
                             <button type="submit" class="btn btn-outline" disabled="@Model.IsCompared">
-                                <svg class="icon"><use href="#i-compare" /></svg> @(Model.IsCompared ? "In compare" : "Compare")
+                                <svg class="icon"><use href="#i-compare" /></svg> @(Model.IsCompared ? L["In compare"] : L["Compare"])
                             </button>
                         </form>
                     }
@@ -67,12 +67,12 @@
 
             <div class="divider"></div>
             <div class="spec-grid">
-                <div class="spec"><div class="k">Unit type</div><div class="v">@Model.Unit.UnitType.Label()</div></div>
-                <div class="spec"><div class="k">Finishing</div><div class="v">@Model.Unit.FinishingType.Label()</div></div>
-                <div class="spec"><div class="k">Area</div><div class="v">@Model.Unit.Area.ToString("0") m²</div></div>
-                <div class="spec"><div class="k">Delivery date</div><div class="v">@Ui.DateLabel(Model.Unit.DeliveryDate)</div></div>
-                <div class="spec"><div class="k">Building / floor</div><div class="v">@Model.BuildingName · @Model.FloorName</div></div>
-                <div class="spec"><div class="k">Project</div><div class="v">@Model.ProjectName</div></div>
+                <div class="spec"><div class="k">@L["Unit type"]</div><div class="v">@Model.Unit.UnitType.Label()</div></div>
+                <div class="spec"><div class="k">@L["Finishing"]</div><div class="v">@Model.Unit.FinishingType.Label()</div></div>
+                <div class="spec"><div class="k">@L["Area"]</div><div class="v">@Model.Unit.Area.ToString("0") m²</div></div>
+                <div class="spec"><div class="k">@L["Delivery date"]</div><div class="v">@Ui.DateLabel(Model.Unit.DeliveryDate)</div></div>
+                <div class="spec"><div class="k">@L["Building / floor"]</div><div class="v">@Model.BuildingName · @Model.FloorName</div></div>
+                <div class="spec"><div class="k">@L["Project"]</div><div class="v">@Model.ProjectName</div></div>
             </div>
             @if (!string.IsNullOrWhiteSpace(Model.Unit.Description))
             {
@@ -85,7 +85,7 @@
                     @if (Model.CanBookVisit)
                     {
                         <a class="btn btn-primary" asp-controller="Visits" asp-action="Book" asp-route-unitId="@Model.Unit.Id">
-                            <svg class="icon"><use href="#i-calendar" /></svg> Book a site visit
+                            <svg class="icon"><use href="#i-calendar" /></svg> @L["Book a site visit"]
                         </a>
                     }
                     <form asp-action="Interest" method="post">
@@ -103,14 +103,14 @@
                 <form asp-action="ChangeStatus" method="post" class="row">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Unit.Id" />
-                    <label class="mb-0">Change unit status</label>
+                    <label class="mb-0">@L["Change unit status"]</label>
                     <select name="status" class="form-control" style="width:auto">
                         @foreach (var status in Enum.GetValues<UnitStatus>())
                         {
                             <option value="@status" selected="@(Model.Unit.Status == status)">@status.Label()</option>
                         }
                     </select>
-                    <button type="submit" class="btn btn-outline btn-sm">Update status</button>
+                    <button type="submit" class="btn btn-outline btn-sm">@L["Update status"]</button>
                 </form>
             }
         </div>
@@ -120,14 +120,14 @@
             <div class="card">
                 <div class="card-header">
                     <div>
-                        <h2 class="card-title">Payment plans</h2>
-                        <p class="card-sub">Informational only. The calculator creates no commitment.</p>
+                        <h2 class="card-title">@L["Payment plans"]</h2>
+                        <p class="card-sub">@L["Informational only. The calculator creates no commitment."]</p>
                     </div>
                 </div>
                 <div class="table-wrap">
                     <table class="table">
                         <thead>
-                            <tr><th>Plan</th><th>Down payment</th><th>Years</th><th>Frequency</th><th class="num">Installment</th></tr>
+                            <tr><th>@L["Plan"]</th><th>@L["Down payment"]</th><th>@L["Years"]</th><th>@L["Frequency"]</th><th class="num">@L["Installment"]</th></tr>
                         </thead>
                         <tbody>
                         @foreach (var plan in Model.PaymentPlans)
@@ -155,11 +155,11 @@
             <div class="card">
                 <div class="card-header">
                     <div>
-                        <h2 class="card-title">Floor plan</h2>
+                        <h2 class="card-title">@L["Floor plan"]</h2>
                     </div>
                 </div>
                 <div class="plan">
-                    <img src="@Model.FloorPlan.Url" alt="Floor plan" />
+                    <img src="@Model.FloorPlan.Url" alt="@L["Floor plan"]" />
                 </div>
             </div>
         }
@@ -167,26 +167,26 @@
 
     <div class="stack">
         <div class="card">
-            <h2 class="card-title">Payment calculator</h2>
-            <p class="card-sub">Estimate the installment for this unit.</p>
+            <h2 class="card-title">@L["Payment calculator"]</h2>
+            <p class="card-sub">@L["Estimate the installment for this unit."]</p>
             <form id="calc-form" class="stack mt-1" data-calc-url="@Url.Action("Calculate", "Units")">
                 @Html.AntiForgeryToken()
                 <div>
-                    <label>Unit price</label>
+                    <label>@L["Unit price"]</label>
                     <input name="Price" value="@Model.Unit.Price.ToString("0.##")" class="form-control" type="number" step="1000" />
                 </div>
                 <div class="grid grid-2" style="gap:10px">
                     <div>
-                        <label>Down payment %</label>
+                        <label>@L["Down payment %"]</label>
                         <input name="DownPaymentPercent" value="10" class="form-control" type="number" step="1" min="0" max="100" />
                     </div>
                     <div>
-                        <label>Years</label>
+                        <label>@L["Years"]</label>
                         <input name="Years" value="8" class="form-control" type="number" step="1" min="1" max="30" />
                     </div>
                 </div>
                 <div>
-                    <label>Frequency</label>
+                    <label>@L["Frequency"]</label>
                     <select name="Frequency" class="form-control">
                         @foreach (var frequency in Enum.GetValues<InstallmentFrequency>())
                         {
@@ -195,36 +195,36 @@
                     </select>
                 </div>
                 <div>
-                    <label>Annual interest % (0 = interest free)</label>
+                    <label>@L["Annual interest % (0 = interest free)"]</label>
                     <input name="AnnualInterestRate" value="0" class="form-control" type="number" step="0.1" min="0" max="100" />
                 </div>
-                <button type="submit" class="btn btn-primary">Calculate</button>
+                <button type="submit" class="btn btn-primary">@L["Calculate"]</button>
             </form>
             <div id="calc-result" class="mt-2" hidden>
-                <div class="spec"><div class="k">Installment</div><div class="v" id="calc-installment">-</div></div>
-                <div class="spec mt-1"><div class="k">Down payment</div><div class="v" id="calc-down">-</div></div>
-                <div class="spec mt-1"><div class="k">Remaining balance</div><div class="v" id="calc-remaining">-</div></div>
-                <p class="hint mt-1">Estimates only. No financial commitment is created (BR-13).</p>
+                <div class="spec"><div class="k">@L["Installment"]</div><div class="v" id="calc-installment">-</div></div>
+                <div class="spec mt-1"><div class="k">@L["Down payment"]</div><div class="v" id="calc-down">-</div></div>
+                <div class="spec mt-1"><div class="k">@L["Remaining balance"]</div><div class="v" id="calc-remaining">-</div></div>
+                <p class="hint mt-1">@L["Estimates only. No financial commitment is created (BR-13)."]</p>
             </div>
         </div>
 
         <div class="card">
-            <h2 class="card-title">Interested in this unit?</h2>
-            <p class="card-sub">A sales agent will call you. Your interest is added to your lead automatically.</p>
+            <h2 class="card-title">@L["Interested in this unit?"]</h2>
+            <p class="card-sub">@L["A sales agent will call you. Your interest is added to your lead automatically."]</p>
             @if (User.IsInRole(Roles.Customer))
             {
-                <a class="btn btn-primary" asp-controller="Visits" asp-action="Book" asp-route-unitId="@Model.Unit.Id">Book a visit</a>
+                <a class="btn btn-primary" asp-controller="Visits" asp-action="Book" asp-route-unitId="@Model.Unit.Id">@L["Book a visit"]</a>
             }
             else
             {
-                <a class="btn btn-outline" asp-controller="Leads" asp-action="Create">Create a lead</a>
+                <a class="btn btn-outline" asp-controller="Leads" asp-action="Create">@L["Create a lead"]</a>
             }
         </div>
 
         @if (Model.SimilarUnits.Any())
         {
             <div class="card">
-                <h2 class="card-title">Similar units</h2>
+                <h2 class="card-title">@L["Similar units"]</h2>
                 <div class="stack mt-1">
                     @foreach (var similar in Model.SimilarUnits)
                     {

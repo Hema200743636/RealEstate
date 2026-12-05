@@ -1,4 +1,4 @@
-@model PaymentPlanFormViewModel
+﻿@model PaymentPlanFormViewModel
 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 <input type="hidden" asp-for="Id" />
 <div class="form-grid">
@@ -9,7 +9,7 @@
     </div>
     <div>
         <label asp-for="Name"></label>
-        <input asp-for="Name" class="form-control" placeholder="10% down / 8 years" />
+        <input asp-for="Name" class="form-control" placeholder="@L["10% down / 8 years"]" />
         <span asp-validation-for="Name" class="field-error"></span>
     </div>
     <div>

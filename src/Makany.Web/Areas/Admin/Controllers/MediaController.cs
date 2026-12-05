@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -7,6 +7,7 @@ using Makany.Domain.Entities;
 using Makany.Domain.Enums;
 using Makany.Web.Services;
 using Makany.Web.ViewModels.Admin;
+using Makany.Web.Resources;
 
 namespace Makany.Web.Areas.Admin.Controllers;
 
@@ -104,7 +105,7 @@ public class MediaController : Controller
         });
         await _db.SaveChangesAsync(ct);
 
-        TempData["Success"] = "Media added.";
+        TempData["Success"] = Strings.Get("Media added.");
         return RedirectToAction(nameof(Index), new { unitId = model.UnitId, projectId = model.ProjectId });
     }
 
@@ -163,7 +164,7 @@ public class MediaController : Controller
         media.SortOrder = model.SortOrder;
 
         await _db.SaveChangesAsync(ct);
-        TempData["Success"] = "Media updated.";
+        TempData["Success"] = Strings.Get("Media updated.");
         return RedirectToAction(nameof(Index), new { unitId = media.UnitId, projectId = media.ProjectId });
     }
 
@@ -177,7 +178,7 @@ public class MediaController : Controller
         await ClearCoverAsync(media.UnitId, media.ProjectId, ct);
         media.IsCover = true;
         await _db.SaveChangesAsync(ct);
-        TempData["Success"] = "Cover image set.";
+        TempData["Success"] = Strings.Get("Cover image set.");
         return RedirectToAction(nameof(Index), new { unitId = media.UnitId, projectId = media.ProjectId });
     }
 
@@ -203,7 +204,7 @@ public class MediaController : Controller
         _db.UnitMedia.Remove(media);
         await _db.SaveChangesAsync(ct);
         _storage.Delete(media.Url);
-        TempData["Success"] = "Media deleted.";
+        TempData["Success"] = Strings.Get("Media deleted.");
         return RedirectToAction(nameof(Index), new { unitId = media.UnitId, projectId = media.ProjectId });
     }
 

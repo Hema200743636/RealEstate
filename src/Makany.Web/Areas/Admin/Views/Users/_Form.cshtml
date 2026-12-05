@@ -1,4 +1,4 @@
-@model UserFormViewModel
+﻿@model UserFormViewModel
 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 <input type="hidden" asp-for="Id" />
 <div class="form-grid">
@@ -25,10 +25,10 @@
     <div>
         <label asp-for="Password"></label>
         <input asp-for="Password" class="form-control" autocomplete="new-password" />
-        <div class="hint">@(string.IsNullOrEmpty(Model.Id) ? "At least 6 characters." : "Leave empty to keep the current password.")</div>
+        <div class="hint">@(string.IsNullOrEmpty(Model.Id) ? L["At least 6 characters."].Value : L["Leave empty to keep the current password."].Value)</div>
         <span asp-validation-for="Password" class="field-error"></span>
     </div>
     <div>
-        <label class="checkbox"><input asp-for="IsActive" /> Account active</label>
+        <label class="checkbox"><input asp-for="IsActive" /> @L["Account active"]</label>
     </div>
 </div>

@@ -10,10 +10,10 @@ public class ProjectFormViewModel
 {
     public int Id { get; set; }
 
-    [Required, StringLength(120)]
+    [Required(ErrorMessage = "The {0} field is required."), StringLength(120)]
     public string Name { get; set; } = string.Empty;
 
-    [Required, StringLength(120), Display(Name = "Location")]
+    [Required(ErrorMessage = "The {0} field is required."), StringLength(120), Display(Name = "Location")]
     public string Location { get; set; } = string.Empty;
 
     [StringLength(200)]
@@ -30,10 +30,10 @@ public class BuildingFormViewModel
 {
     public int Id { get; set; }
 
-    [Required, Display(Name = "Project")]
+    [Required(ErrorMessage = "The {0} field is required."), Display(Name = "Project")]
     public int ProjectId { get; set; }
 
-    [Required, StringLength(80)]
+    [Required(ErrorMessage = "The {0} field is required."), StringLength(80)]
     public string Name { get; set; } = string.Empty;
 
     public List<SelectListItem> Projects { get; set; } = new();
@@ -43,7 +43,7 @@ public class FloorFormViewModel
 {
     public int Id { get; set; }
 
-    [Required, Display(Name = "Building")]
+    [Required(ErrorMessage = "The {0} field is required."), Display(Name = "Building")]
     public int BuildingId { get; set; }
 
     [Range(0, 200), Display(Name = "Floor number")]
@@ -59,10 +59,10 @@ public class UnitFormViewModel
 {
     public int Id { get; set; }
 
-    [Required, Display(Name = "Floor")]
+    [Required(ErrorMessage = "The {0} field is required."), Display(Name = "Floor")]
     public int FloorId { get; set; }
 
-    [Required, StringLength(30), Display(Name = "Unit number")]
+    [Required(ErrorMessage = "The {0} field is required."), StringLength(30), Display(Name = "Unit number")]
     public string UnitNumber { get; set; } = string.Empty;
 
     [Display(Name = "Unit type")]
@@ -100,10 +100,10 @@ public class PaymentPlanFormViewModel
 {
     public int Id { get; set; }
 
-    [Required, Display(Name = "Unit")]
+    [Required(ErrorMessage = "The {0} field is required."), Display(Name = "Unit")]
     public int UnitId { get; set; }
 
-    [Required, StringLength(80)]
+    [Required(ErrorMessage = "The {0} field is required."), StringLength(80)]
     public string Name { get; set; } = string.Empty;
 
     [Range(0, 100), Display(Name = "Down payment %")]
@@ -169,16 +169,16 @@ public class UserFormViewModel
 {
     public string? Id { get; set; }
 
-    [Required, StringLength(120), Display(Name = "Full name")]
+    [Required(ErrorMessage = "The {0} field is required."), StringLength(120), Display(Name = "Full name")]
     public string FullName { get; set; } = string.Empty;
 
-    [Required, EmailAddress]
+    [Required(ErrorMessage = "The {0} field is required."), EmailAddress]
     public string Email { get; set; } = string.Empty;
 
-    [Required, Phone, StringLength(30), Display(Name = "Phone number")]
+    [Required(ErrorMessage = "The {0} field is required."), Phone, StringLength(30), Display(Name = "Phone number")]
     public string PhoneNumber { get; set; } = string.Empty;
 
-    [Required, Display(Name = "Role")]
+    [Required(ErrorMessage = "The {0} field is required."), Display(Name = "Role")]
     public string Role { get; set; } = string.Empty;
 
     [StringLength(100, MinimumLength = 6), DataType(DataType.Password), Display(Name = "Temporary password")]
@@ -217,7 +217,7 @@ public class LostReasonFormViewModel
 {
     public int Id { get; set; }
 
-    [Required, StringLength(80)]
+    [Required(ErrorMessage = "The {0} field is required."), StringLength(80)]
     public string Name { get; set; } = string.Empty;
 
     [Display(Name = "Active")]

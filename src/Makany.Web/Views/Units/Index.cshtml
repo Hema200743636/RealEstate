@@ -1,7 +1,7 @@
-@model UnitSearchViewModel
+﻿@model UnitSearchViewModel
 @{
-    ViewData["Title"] = "Find your unit";
-    ViewData["Subtitle"] = "Search across every project by price, area, rooms, type and delivery date.";
+    ViewData["Title"] = L["Find your unit"];
+    ViewData["Subtitle"] = L["Search across every project by price, area, rooms, type and delivery date."];
     var query = new Dictionary<string, string?>
     {
         ["Location"] = Model.Location,
@@ -29,9 +29,9 @@
     <form method="get" asp-action="Index">
         <div class="filters">
             <div>
-                <label>Location</label>
+                <label>@L["Location"]</label>
                 <select name="Location" class="form-control">
-                    <option value="">All locations</option>
+                    <option value="">@L["All locations"]</option>
                     @foreach (var location in Model.Locations)
                     {
                         <option value="@location" selected="@(Model.Location == location)">@location</option>
@@ -39,23 +39,23 @@
                 </select>
             </div>
             <div>
-                <label>Price range (EGP)</label>
+                <label>@L["Price range (EGP)"]</label>
                 <div class="input-group">
-                    <input type="number" name="MinPrice" value="@Model.MinPrice" class="form-control" placeholder="Min" />
-                    <input type="number" name="MaxPrice" value="@Model.MaxPrice" class="form-control" placeholder="Max" />
+                    <input type="number" name="MinPrice" value="@Model.MinPrice" class="form-control" placeholder="@L["Min"]" />
+                    <input type="number" name="MaxPrice" value="@Model.MaxPrice" class="form-control" placeholder="@L["Max"]" />
                 </div>
             </div>
             <div>
-                <label>Area (m²)</label>
+                <label>@L["Area (m²)"]</label>
                 <div class="input-group">
-                    <input type="number" name="MinArea" value="@Model.MinArea" class="form-control" placeholder="Min" />
-                    <input type="number" name="MaxArea" value="@Model.MaxArea" class="form-control" placeholder="Max" />
+                    <input type="number" name="MinArea" value="@Model.MinArea" class="form-control" placeholder="@L["Min"]" />
+                    <input type="number" name="MaxArea" value="@Model.MaxArea" class="form-control" placeholder="@L["Max"]" />
                 </div>
             </div>
             <div>
-                <label>Bedrooms</label>
+                <label>@L["Bedrooms"]</label>
                 <select name="Bedrooms" class="form-control">
-                    <option value="">Any</option>
+                    <option value="">@L["Any"]</option>
                     @for (var i = 1; i <= 5; i++)
                     {
                         <option value="@i" selected="@(Model.Bedrooms == i)">@i+</option>
@@ -63,9 +63,9 @@
                 </select>
             </div>
             <div>
-                <label>Unit type</label>
+                <label>@L["Unit type"]</label>
                 <select name="UnitType" class="form-control">
-                    <option value="">Any type</option>
+                    <option value="">@L["Any type"]</option>
                     @foreach (var type in Enum.GetValues<UnitType>())
                     {
                         <option value="@type" selected="@(Model.UnitType == type)">@type.Label()</option>
@@ -73,9 +73,9 @@
                 </select>
             </div>
             <div>
-                <label>Finishing</label>
+                <label>@L["Finishing"]</label>
                 <select name="FinishingType" class="form-control">
-                    <option value="">Any</option>
+                    <option value="">@L["Any"]</option>
                     @foreach (var finishing in Enum.GetValues<FinishingType>())
                     {
                         <option value="@finishing" selected="@(Model.FinishingType == finishing)">@finishing.Label()</option>
@@ -83,11 +83,11 @@
                 </select>
             </div>
             <div>
-                <label>Delivery before</label>
+                <label>@L["Delivery before"]</label>
                 <input type="date" name="DeliveryBefore" value="@(Model.DeliveryBefore?.ToString("yyyy-MM-dd"))" class="form-control" />
             </div>
             <div>
-                <label>Status</label>
+                <label>@L["Status"]</label>
                 <select name="Status" class="form-control">
                     @foreach (var status in Enum.GetValues<UnitStatus>())
                     {
@@ -97,9 +97,9 @@
             </div>
             <div class="actions" style="grid-column: span 2">
                 <button type="submit" class="btn btn-primary">
-                    <svg class="icon"><use href="#i-search" /></svg> Search
+                    <svg class="icon"><use href="#i-search" /></svg> @L["Search"]
                 </button>
-                <a class="btn btn-ghost" asp-action="Index">Reset</a>
+                <a class="btn btn-ghost" asp-action="Index">@L["Reset"]</a>
                 @if (Model.CompareIds.Count > 0)
                 {
                     <a class="btn btn-outline" asp-action="Compare">
@@ -113,14 +113,14 @@
 
 <div class="row-between mt-2">
     <div>
-        <strong>@Model.Results.TotalCount</strong> units found
+        <strong>@Model.Results.TotalCount</strong> @L["units found"]
         @if (Model.HasFilters)
         {
-            <span class="muted">· filters applied</span>
+            <span class="muted">@L["· filters applied"]</span>
         }
         else
         {
-            <span class="muted">· only available units are shown by default</span>
+            <span class="muted">@L["· only available units are shown by default"]</span>
         }
     </div>
     <form method="get" asp-action="Index" class="row">
@@ -128,14 +128,14 @@
         {
             <input type="hidden" name="@item.Key" value="@item.Value" />
         }
-        <label class="mb-0 small muted">Sort</label>
+        <label class="mb-0 small muted">@L["Sort"]</label>
         <select name="Sort" class="form-control" style="width:auto" onchange="this.form.submit()">
-            <option value="newest" selected="@(Model.Sort == "newest")">Newest</option>
-            <option value="price_asc" selected="@(Model.Sort == "price_asc")">Price: low to high</option>
-            <option value="price_desc" selected="@(Model.Sort == "price_desc")">Price: high to low</option>
-            <option value="area_asc" selected="@(Model.Sort == "area_asc")">Area: small to large</option>
-            <option value="area_desc" selected="@(Model.Sort == "area_desc")">Area: large to small</option>
-            <option value="delivery" selected="@(Model.Sort == "delivery")">Delivery date</option>
+            <option value="newest" selected="@(Model.Sort == "newest")">@L["Newest"]</option>
+            <option value="price_asc" selected="@(Model.Sort == "price_asc")">@L["Price: low to high"]</option>
+            <option value="price_desc" selected="@(Model.Sort == "price_desc")">@L["Price: high to low"]</option>
+            <option value="area_asc" selected="@(Model.Sort == "area_asc")">@L["Area: small to large"]</option>
+            <option value="area_desc" selected="@(Model.Sort == "area_desc")">@L["Area: large to small"]</option>
+            <option value="delivery" selected="@(Model.Sort == "delivery")">@L["Delivery date"]</option>
         </select>
     </form>
 </div>
@@ -145,9 +145,9 @@
     <div class="card mt-2">
         <div class="empty">
             <svg class="icon icon-lg"><use href="#i-search" /></svg>
-            <h3>No units match these filters</h3>
-            <p>Try widening the price range or removing the delivery date.</p>
-            <a class="btn btn-outline" asp-action="Index">Clear filters</a>
+            <h3>@L["No units match these filters"]</h3>
+            <p>@L["Try widening the price range or removing the delivery date."]</p>
+            <a class="btn btn-outline" asp-action="Index">@L["Clear filters"]</a>
         </div>
     </div>
 }

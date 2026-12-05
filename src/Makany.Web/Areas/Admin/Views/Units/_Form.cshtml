@@ -1,4 +1,4 @@
-@model UnitFormViewModel
+﻿@model UnitFormViewModel
 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 <input type="hidden" asp-for="Id" />
 <div class="form-grid">
@@ -9,7 +9,7 @@
     </div>
     <div>
         <label asp-for="UnitNumber"></label>
-        <input asp-for="UnitNumber" class="form-control" placeholder="A101" />
+        <input asp-for="UnitNumber" class="form-control" placeholder="@L["A101"]" />
         <span asp-validation-for="UnitNumber" class="field-error"></span>
     </div>
     <div>

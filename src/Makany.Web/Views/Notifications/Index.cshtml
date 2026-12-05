@@ -1,20 +1,20 @@
-@model List<Notification>
+﻿@model List<Notification>
 @{
-    ViewData["Title"] = "Notifications";
-    ViewData["Subtitle"] = "Visit updates, lead assignments and unit changes.";
+    ViewData["Title"] = L["Notifications"];
+    ViewData["Subtitle"] = L["Visit updates, lead assignments and unit changes."];
     var unread = Model.Count(n => !n.IsRead);
 }
 <div class="card">
     <div class="card-header">
         <div>
-            <h2 class="card-title">@unread unread</h2>
-            <p class="card-sub">Newest first.</p>
+            <h2 class="card-title">@L["{0} unread", unread]</h2>
+            <p class="card-sub">@L["Newest first."]</p>
         </div>
         @if (unread > 0)
         {
             <form asp-action="MarkAllRead" method="post">
                 @Html.AntiForgeryToken()
-                <button type="submit" class="btn btn-outline btn-sm">Mark all as read</button>
+                <button type="submit" class="btn btn-outline btn-sm">@L["Mark all as read"]</button>
             </form>
         }
     </div>
@@ -23,7 +23,7 @@
     {
         <div class="empty">
             <svg class="icon icon-lg"><use href="#i-bell" /></svg>
-            <h3>No notifications yet</h3>
+            <h3>@L["No notifications yet"]</h3>
         </div>
     }
     else
@@ -37,7 +37,7 @@
                             <strong>@notification.Title</strong>
                             @if (!notification.IsRead)
                             {
-                                <span class="badge badge-primary">New</span>
+                                <span class="badge badge-primary">@L["New"]</span>
                             }
                         </div>
                         <div class="muted small">@notification.Message</div>
@@ -46,14 +46,14 @@
                     <div class="row">
                         @if (!string.IsNullOrEmpty(notification.Url))
                         {
-                            <a class="btn btn-outline btn-sm" href="@notification.Url">Open</a>
+                            <a class="btn btn-outline btn-sm" href="@notification.Url">@L["Open"]</a>
                         }
                         @if (!notification.IsRead)
                         {
                             <form asp-action="MarkRead" method="post">
                                 @Html.AntiForgeryToken()
                                 <input type="hidden" name="id" value="@notification.Id" />
-                                <button type="submit" class="btn btn-ghost btn-sm">Mark read</button>
+                                <button type="submit" class="btn btn-ghost btn-sm">@L["Mark read"]</button>
                             </form>
                         }
                     </div>

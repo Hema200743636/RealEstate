@@ -1,10 +1,10 @@
-@model LeadFormViewModel
+﻿@model LeadFormViewModel
 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 <input type="hidden" asp-for="Id" />
 <div class="form-grid">
     <div>
         <label asp-for="FullName"></label>
-        <input asp-for="FullName" class="form-control" placeholder="Full name" />
+        <input asp-for="FullName" class="form-control" placeholder="@L["Full name"]" />
         <span asp-validation-for="FullName" class="field-error"></span>
     </div>
     <div>
@@ -14,7 +14,7 @@
     </div>
     <div>
         <label asp-for="Email"></label>
-        <input asp-for="Email" class="form-control" placeholder="Optional" />
+        <input asp-for="Email" class="form-control" placeholder="@L["Optional"]" />
         <span asp-validation-for="Email" class="field-error"></span>
     </div>
     <div>
@@ -31,16 +31,16 @@
         <div>
             <label asp-for="AssignedAgentId"></label>
             <select asp-for="AssignedAgentId" asp-items="Model.Agents" class="form-control">
-                <option value="">Unassigned</option>
+                <option value="">@L["Unassigned"]</option>
             </select>
         </div>
     }
     <div class="full">
         <label asp-for="Notes"></label>
-        <textarea asp-for="Notes" class="form-control" placeholder="Budget, preferred area, anything useful"></textarea>
+        <textarea asp-for="Notes" class="form-control" placeholder="@L["Budget, preferred area, anything useful"]"></textarea>
     </div>
     <div class="full">
-        <label>Interested units</label>
+        <label>@L["Interested units"]</label>
         <select name="SelectedUnitIds" multiple size="8" class="form-control">
             @foreach (var unit in Model.AvailableUnits)
             {
@@ -49,6 +49,6 @@
                 </option>
             }
         </select>
-        <div class="hint">Hold Ctrl (or Cmd) to select more than one unit.</div>
+        <div class="hint">@L["Hold Ctrl (or Cmd) to select more than one unit."]</div>
     </div>
 </div>

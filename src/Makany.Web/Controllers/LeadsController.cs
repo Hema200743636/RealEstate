@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -10,6 +10,7 @@ using Makany.Domain.Enums;
 using Makany.Web.Services;
 using Makany.Web.ViewModels.Common;
 using Makany.Web.ViewModels.Leads;
+using Makany.Web.Resources;
 
 namespace Makany.Web.Controllers;
 
@@ -115,7 +116,7 @@ public class LeadsController : Controller
 
         var user = await _users.GetUserAsync(User);
         var lead = await _leads.CreateAsync(model, user?.Id, user?.FullName ?? "Staff", ct);
-        TempData["Success"] = $"Lead {lead.FullName} created.";
+        TempData["Success"] = Strings.Format("Lead {0} created.", lead.FullName);
         return RedirectToAction(nameof(Details), new { id = lead.Id });
     }
 
@@ -160,7 +161,7 @@ public class LeadsController : Controller
             return View(await BuildFormAsync(model, ct));
         }
 
-        TempData["Success"] = "Lead updated.";
+        TempData["Success"] = Strings.Get("Lead updated.");
         return RedirectToAction(nameof(Details), new { id = model.Id });
     }
 
@@ -176,7 +177,7 @@ public class LeadsController : Controller
             input.LostReasonNotes, userId, user?.FullName ?? "Staff", ct);
 
         TempData[result.Succeeded ? "Success" : "Error"] = result.Succeeded
-            ? $"Lead status changed to {input.Status.Label()}."
+            ? Strings.Format("Lead status changed to {0}.", input.Status.Label())
             : result.Error;
         return RedirectToAction(nameof(Details), new { id = input.LeadId });
     }
@@ -188,7 +189,7 @@ public class LeadsController : Controller
     {
         var user = await _users.GetUserAsync(User);
         var result = await _leads.AssignAsync(leadId, agentId, user?.Id, user?.FullName ?? "Manager", ct);
-        TempData[result.Succeeded ? "Success" : "Error"] = result.Succeeded ? "Lead assignment updated." : result.Error;
+        TempData[result.Succeeded ? "Success" : "Error"] = result.Succeeded ? Strings.Get("Lead assignment updated.") : result.Error;
         return RedirectToAction(nameof(Details), new { id = leadId });
     }
 
@@ -201,7 +202,7 @@ public class LeadsController : Controller
 
         var user = await _users.GetUserAsync(User);
         var result = await _leads.AddFollowUpAsync(input, userId, user?.FullName ?? "Staff", ct);
-        TempData[result.Succeeded ? "Success" : "Error"] = result.Succeeded ? "Follow-up logged." : result.Error;
+        TempData[result.Succeeded ? "Success" : "Error"] = result.Succeeded ? Strings.Get("Follow-up logged.") : result.Error;
         return RedirectToAction(nameof(Details), new { id = input.LeadId });
     }
 
@@ -214,7 +215,7 @@ public class LeadsController : Controller
 
         var user = await _users.GetUserAsync(User);
         var result = await _leads.AddNoteAsync(leadId, note, userId, user?.FullName ?? "Staff", ct);
-        TempData[result.Succeeded ? "Success" : "Error"] = result.Succeeded ? "Note added." : result.Error;
+        TempData[result.Succeeded ? "Success" : "Error"] = result.Succeeded ? Strings.Get("Note added.") : result.Error;
         return RedirectToAction(nameof(Details), new { id = leadId });
     }
 
@@ -225,7 +226,7 @@ public class LeadsController : Controller
     {
         var user = await _users.GetUserAsync(User);
         await _leads.SoftDeleteAsync(id, user?.Id, user?.FullName ?? "Manager", ct);
-        TempData["Success"] = "Lead deleted. The history is kept.";
+        TempData["Success"] = Strings.Get("Lead deleted. The history is kept.");
         return RedirectToAction(nameof(Index));
     }
 
