@@ -1,4 +1,5 @@
-﻿@model LoginViewModel
+@model LoginViewModel
+@inject Makany.Web.Options.DemoOptions Demo
 @{
     Layout = "_AuthLayout";
     ViewData["Title"] = L["Sign in"];
@@ -26,6 +27,8 @@
     <p class="small muted mb-0">@L["New here?"] <a asp-action="Register">@L["Create a customer account"]</a></p>
 </form>
 
+@if (Demo.ShowAccounts)
+{
 <div class="demo mt-3">
     <strong>@L["Demo accounts"]</strong><br />
     @L["Admin"] <code>admin@makany.local</code> / <code>Admin@123</code><br />
@@ -33,3 +36,4 @@
     @L["Sales"] <code>sara.sales@makany.local</code> / <code>Staff@123</code><br />
     @L["Customer"] <code>customer@makany.local</code> / <code>Customer@123</code>
 </div>
+}

@@ -75,6 +75,12 @@ var supportedCultures = new[]
     new CultureInfo("en"),
     new CultureInfo("ar-EG")
 };
+// The demo account list on the login page is a development convenience only.
+builder.Services.AddSingleton(new Makany.Web.Options.DemoOptions
+{
+    ShowAccounts = builder.Configuration.GetValue("Demo:ShowAccounts", builder.Environment.IsDevelopment())
+});
+
 builder.Services.AddScoped<Makany.Web.Services.Email.IEmailSender, Makany.Web.Services.Email.SmtpEmailSender>();
 
 // Keep the DataProtection keys on disk so password reset links and auth cookies survive an

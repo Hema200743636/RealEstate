@@ -75,6 +75,7 @@ None of this is committed. Every value comes from configuration or the environme
 | `Smtp:EnableSsl` | `Smtp__EnableSsl` | Defaults to `true`. |
 | `Seed:AdminPassword` | `Seed__AdminPassword` | Password for the seeded admin account. |
 | `DataProtection:KeysPath` | `DataProtection__KeysPath` | Where the DataProtection keys are stored. |
+| `Demo:ShowAccounts` | `Demo__ShowAccounts` | Show the demo account list on the login page. On in Development, off otherwise unless set to `true`. |
 
 **Password reset.** When `Smtp:Host` and `Smtp:From` are set, Forgot password emails the reset
 link (always an `https` URL) and the confirmation page shows only the generic message. Without
