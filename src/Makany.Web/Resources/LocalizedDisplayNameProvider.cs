@@ -22,8 +22,12 @@ public class LocalizedDisplayNameProvider : IDisplayMetadataProvider
         if (string.IsNullOrEmpty(name)) return;
         if (context.Attributes.OfType<DisplayAttribute>().Any()) return;
 
-        var localized = _localizer[name];
-        if (localized.ResourceNotFound) return;
-        context.DisplayMetadata.DisplayName = () => localized.Value;
+        // Resolve on every render, not here: MVC builds this metadata once and caches it for the
+        // process, so a lookup made now would freeze the label to whichever language came first.
+        context.DisplayMetadata.DisplayName = () =>
+        {
+            var localized = _localizer[name];
+            return localized.ResourceNotFound ? name : localized.Value;
+        };
     }
 }

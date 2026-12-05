@@ -172,7 +172,7 @@ public class UserFormViewModel
     [Required(ErrorMessage = "The {0} field is required."), StringLength(120), Display(Name = "Full name")]
     public string FullName { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "The {0} field is required."), EmailAddress]
+    [Required(ErrorMessage = "The {0} field is required."), EmailAddress, Display(Name = "Email")]
     public string Email { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "The {0} field is required."), Phone, StringLength(30), Display(Name = "Phone number")]

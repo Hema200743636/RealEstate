@@ -81,7 +81,7 @@
                             <div class="t-meta">@activity.CreatedAt.ToString("dd MMM yyyy HH:mm") · @(activity.CreatedByName ?? L["System"].Value)</div>
                             @if (!string.IsNullOrWhiteSpace(activity.Description))
                             {
-                                <div class="t-desc">@activity.Description</div>
+                                <div class="t-desc">@Ui.ActivityDescription(activity.Description)</div>
                             }
                         </li>
                     }

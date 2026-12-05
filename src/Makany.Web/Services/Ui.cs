@@ -85,6 +85,45 @@ public static class Ui
         return title;
     }
 
+    private static readonly System.Text.RegularExpressions.Regex InterestInUnit =
+        new(@"^Showed interest in unit (.+)\.$", System.Text.RegularExpressions.RegexOptions.Compiled);
+
+    private static readonly System.Text.RegularExpressions.Regex CreatedBy =
+        new(@"^(?:Manual lead created by|Assigned to an agent by|Updated by) (.+)$", System.Text.RegularExpressions.RegexOptions.Compiled);
+
+    /// <summary>
+    /// Description line of a timeline entry. The system writes these in English when it stores them,
+    /// so the known shapes are rebuilt in the language of the interface; free text (notes the user
+    /// typed) is returned untouched.
+    /// </summary>
+    public static string ActivityDescription(string? description)
+    {
+        if (string.IsNullOrWhiteSpace(description)) return string.Empty;
+        if (System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName != "ar") return description;
+
+        var interest = InterestInUnit.Match(description);
+        if (interest.Success) return Strings.Format("Showed interest in unit {0}", interest.Groups[1].Value);
+
+        var by = CreatedBy.Match(description);
+        if (by.Success)
+        {
+            if (description.StartsWith("Manual lead created by", StringComparison.Ordinal))
+                return Strings.Format("Manual lead created by {0}", by.Groups[1].Value);
+            if (description.StartsWith("Assigned to an agent by", StringComparison.Ordinal))
+                return Strings.Format("Assigned to an agent by {0}", by.Groups[1].Value);
+            return Strings.Format("Updated by {0}", by.Groups[1].Value);
+        }
+
+        var fixedText = description switch
+        {
+            "Created when the customer showed interest or booked a visit." =>
+                "Created when the customer showed interest or booked a visit.",
+            "The customer showed interest in a unit." => "The customer showed interest in a unit.",
+            _ => null
+        };
+        return fixedText is null ? description : Strings.Get(fixedText);
+    }
+
     public static string StatusClass(UnitStatus status) => status switch
     {
         UnitStatus.Available => "badge badge-success",

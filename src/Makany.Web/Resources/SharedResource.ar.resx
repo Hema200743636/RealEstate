@@ -2176,4 +2176,22 @@
   <data name="Lead not found." xml:space="preserve">
     <value>العميل المحتمل غير موجود.</value>
   </data>
+  <data name="Showed interest in unit {0}" xml:space="preserve">
+    <value>أبدى اهتمامًا بالوحدة {0}.</value>
+  </data>
+  <data name="Manual lead created by {0}" xml:space="preserve">
+    <value>أُنشئ يدويًا بواسطة {0}</value>
+  </data>
+  <data name="Assigned to an agent by {0}" xml:space="preserve">
+    <value>تم تعيينه لمندوب بواسطة {0}</value>
+  </data>
+  <data name="Updated by {0}" xml:space="preserve">
+    <value>حُدِّث بواسطة {0}</value>
+  </data>
+  <data name="Created when the customer showed interest or booked a visit." xml:space="preserve">
+    <value>أُنشئ تلقائيًا عند إبداء الاهتمام بالوحدة أو حجز زيارة.</value>
+  </data>
+  <data name="The customer showed interest in a unit." xml:space="preserve">
+    <value>أبدى العميل اهتمامًا بوحدة.</value>
+  </data>
 </root>
