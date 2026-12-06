@@ -2221,4 +2221,19 @@
   <data name="A floor with this name already exists in this building." xml:space="preserve">
     <value>يوجد طابق بهذا الاسم بالفعل في هذا المبنى.</value>
   </data>
+  <data name="A lost reason with this name already exists." xml:space="preserve">
+    <value>يوجد سبب خسارة بهذا الاسم بالفعل.</value>
+  </data>
+  <data name="Enter a valid link that starts with http:// or https://." xml:space="preserve">
+    <value>أدخل رابطاً صحيحاً يبدأ بـ http:// أو https://.</value>
+  </data>
+  <data name="Choose a building" xml:space="preserve">
+    <value>اختر المبنى</value>
+  </data>
+  <data name="Choose a floor" xml:space="preserve">
+    <value>اختر الدور</value>
+  </data>
+  <data name="Choose a unit" xml:space="preserve">
+    <value>اختر الوحدة</value>
+  </data>
 </root>

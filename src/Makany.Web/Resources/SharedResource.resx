@@ -2221,4 +2221,19 @@
   <data name="A floor with this name already exists in this building." xml:space="preserve">
     <value>A floor with this name already exists in this building.</value>
   </data>
+  <data name="A lost reason with this name already exists." xml:space="preserve">
+    <value>A lost reason with this name already exists.</value>
+  </data>
+  <data name="Enter a valid link that starts with http:// or https://." xml:space="preserve">
+    <value>Enter a valid link that starts with http:// or https://.</value>
+  </data>
+  <data name="Choose a building" xml:space="preserve">
+    <value>Choose a building</value>
+  </data>
+  <data name="Choose a floor" xml:space="preserve">
+    <value>Choose a floor</value>
+  </data>
+  <data name="Choose a unit" xml:space="preserve">
+    <value>Choose a unit</value>
+  </data>
 </root>

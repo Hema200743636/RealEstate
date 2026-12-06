@@ -90,6 +90,12 @@ public class FloorsController : Controller
     /// <summary>A floor number and a floor name each have to be unique inside their building.</summary>
     private async Task CheckFloorAsync(FloorFormViewModel model, CancellationToken ct)
     {
+        if (!await _db.Buildings.AsNoTracking().AnyAsync(b => b.Id == model.BuildingId, ct))
+        {
+            ModelState.AddModelError(nameof(model.BuildingId), Strings.Get("Choose a building"));
+            return;
+        }
+
         if (await _db.Floors.AsNoTracking()
                 .AnyAsync(f => f.BuildingId == model.BuildingId && f.Number == model.Number && f.Id != model.Id, ct))
             ModelState.AddModelError(nameof(model.Number),

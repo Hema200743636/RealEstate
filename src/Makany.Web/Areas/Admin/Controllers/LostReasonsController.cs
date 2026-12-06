@@ -23,10 +23,20 @@ public class LostReasonsController : Controller
 
     public IActionResult Create() => View(new LostReasonFormViewModel { IsActive = true });
 
+    /// <summary>Two reasons with the same name make the lost-lead report ambiguous. Checked here, no DB index.</summary>
+    private async Task CheckNameAsync(LostReasonFormViewModel model, CancellationToken ct)
+    {
+        var name = (model.Name ?? string.Empty).Trim();
+        if (name.Length == 0) return;
+        if (await _db.LostReasons.AsNoTracking().AnyAsync(r => r.Name == name && r.Id != model.Id, ct))
+            ModelState.AddModelError(nameof(model.Name), Strings.Get("A lost reason with this name already exists."));
+    }
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(LostReasonFormViewModel model, CancellationToken ct)
     {
+        await CheckNameAsync(model, ct);
         if (!ModelState.IsValid) return View(model);
 
         _db.LostReasons.Add(new LostReason
@@ -58,6 +68,7 @@ public class LostReasonsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(LostReasonFormViewModel model, CancellationToken ct)
     {
+        await CheckNameAsync(model, ct);
         if (!ModelState.IsValid) return View(model);
 
         var reason = await _db.LostReasons.FirstOrDefaultAsync(r => r.Id == model.Id, ct);

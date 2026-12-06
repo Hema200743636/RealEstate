@@ -31,6 +31,7 @@
     <div class="full">
         <label asp-for="Url"></label>
         <input asp-for="Url" class="form-control" placeholder="@L["/img/unit-placeholder-1.svg or an external URL"]" />
+        <span asp-validation-for="Url" class="field-error"></span>
     </div>
     <div class="full">
         <label asp-for="File"></label>

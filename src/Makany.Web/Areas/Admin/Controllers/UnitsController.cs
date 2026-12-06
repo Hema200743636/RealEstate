@@ -163,6 +163,12 @@ public class UnitsController : Controller
         if (model.Area <= 0)
             ModelState.AddModelError(nameof(model.Area), Strings.Get("The area has to be greater than zero."));
 
+        if (!await _db.Floors.AsNoTracking().AnyAsync(f => f.Id == model.FloorId, ct))
+        {
+            ModelState.AddModelError(nameof(model.FloorId), Strings.Get("Choose a floor"));
+            return;
+        }
+
         var number = (model.UnitNumber ?? string.Empty).Trim();
         if (number.Length == 0) return; // [Required] already reports an empty number.
 

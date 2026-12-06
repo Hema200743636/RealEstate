@@ -88,6 +88,11 @@ public class BuildingsController : Controller
     /// <summary>A building name has to be unique inside its project: "Building A" twice is ambiguous.</summary>
     private async Task CheckBuildingNameAsync(BuildingFormViewModel model, CancellationToken ct)
     {
+        if (!await _db.Projects.AsNoTracking().AnyAsync(p => p.Id == model.ProjectId, ct))
+        {
+            ModelState.AddModelError(nameof(model.ProjectId), Strings.Get("Choose a project"));
+            return;
+        }
         var name = (model.Name ?? string.Empty).Trim();
         if (name.Length == 0) return;
         if (await _db.Buildings.AsNoTracking()

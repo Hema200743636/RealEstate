@@ -67,6 +67,18 @@ public class MediaController : Controller
     public async Task<IActionResult> Upload(int? unitId, int? projectId, CancellationToken ct) =>
         View(await BuildFormAsync(new MediaFormViewModel { UnitId = unitId, ProjectId = projectId }, ct));
 
+    /// <summary>A typed link has to be an http(s) address or a site path such as /img/x.svg.</summary>
+    private void CheckUrl(MediaFormViewModel model)
+    {
+        var url = model.Url?.Trim();
+        if (string.IsNullOrEmpty(url)) return;
+        var ok = (url.StartsWith('/') && !url.StartsWith("//") && !url.Contains(' ')) ||
+                 (Uri.TryCreate(url, UriKind.Absolute, out var uri) &&
+                  (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps));
+        if (!ok)
+            ModelState.AddModelError(nameof(model.Url), Strings.Get("Enter a valid link that starts with http:// or https://."));
+    }
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Upload(MediaFormViewModel model, CancellationToken ct)
@@ -76,6 +88,7 @@ public class MediaController : Controller
 
         if (string.IsNullOrWhiteSpace(model.Url) && model.File is null)
             ModelState.AddModelError(string.Empty, Strings.Get("Upload a file or enter a URL."));
+        CheckUrl(model);
 
         if (!ModelState.IsValid)
             return View(await BuildFormAsync(model, ct));
@@ -136,6 +149,7 @@ public class MediaController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(MediaFormViewModel model, CancellationToken ct)
     {
+        CheckUrl(model);
         if (!ModelState.IsValid)
             return View(await BuildFormAsync(model, ct));
 

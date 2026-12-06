@@ -38,6 +38,7 @@ public class PaymentPlansController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(PaymentPlanFormViewModel model, CancellationToken ct)
     {
+        await CheckUnitAsync(model, ct);
         if (!ModelState.IsValid)
         {
             model.Units = await UnitListAsync(ct);
@@ -82,6 +83,7 @@ public class PaymentPlansController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(PaymentPlanFormViewModel model, CancellationToken ct)
     {
+        await CheckUnitAsync(model, ct);
         if (!ModelState.IsValid)
         {
             model.Units = await UnitListAsync(ct);
@@ -113,6 +115,12 @@ public class PaymentPlansController : Controller
         await _db.SaveChangesAsync(ct);
         TempData["Success"] = Strings.Get("Payment plan removed.");
         return RedirectToAction(nameof(Index));
+    }
+
+    private async Task CheckUnitAsync(PaymentPlanFormViewModel model, CancellationToken ct)
+    {
+        if (!await _db.Units.AsNoTracking().AnyAsync(u => u.Id == model.UnitId, ct))
+            ModelState.AddModelError(nameof(model.UnitId), Strings.Get("Choose a unit"));
     }
 
     private async Task<List<SelectListItem>> UnitListAsync(CancellationToken ct) =>
