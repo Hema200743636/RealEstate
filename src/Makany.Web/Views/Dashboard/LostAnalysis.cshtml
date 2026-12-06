@@ -89,7 +89,7 @@
                                 <div class="cell-title">@lead.FullName</div>
                                 <div class="cell-sub">@lead.Phone</div>
                             </td>
-                            <td class="cell-sub">@(lead.LostReason?.Name ?? "-")</td>
+                            <td class="cell-sub">@Ui.ReasonLabel(lead.LostReason?.Name)</td>
                             <td class="cell-sub">@(lead.AssignedAgent?.FullName ?? "-")</td>
                             <td class="actions"><a class="btn btn-outline btn-sm" asp-controller="Leads" asp-action="Details" asp-route-id="@lead.Id">@L["Open"]</a></td>
                         </tr>

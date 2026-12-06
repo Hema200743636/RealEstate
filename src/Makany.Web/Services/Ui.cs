@@ -48,6 +48,11 @@ public static class Ui
         new(@"^(.+) follow-up logged$", System.Text.RegularExpressions.RegexOptions.Compiled);
     private static readonly System.Text.RegularExpressions.Regex VisitBooked =
         new(@"^Visit booked for (.+)$", System.Text.RegularExpressions.RegexOptions.Compiled);
+    private static readonly System.Text.RegularExpressions.Regex VisitMarked =
+        new(@"^Visit marked (.+)$", System.Text.RegularExpressions.RegexOptions.Compiled);
+    private static readonly System.Text.RegularExpressions.Regex ChangedBy =
+        new(@"^Changed by (.+)$", System.Text.RegularExpressions.RegexOptions.Compiled);
+    private static readonly string[] StoredDateTime = { "dd MMM yyyy 'at' HH:mm" };
 
     /// <summary>
     /// Lead timeline entries are stored in English. The known titles are shown in the interface
@@ -94,7 +99,15 @@ public static class Ui
         if (follow.Success) return Strings.Format("{0} follow-up logged", Strings.Get(follow.Groups[1].Value.Trim()));
 
         var visit = VisitBooked.Match(title);
-        if (visit.Success) return Strings.Format("Visit booked for {0}", visit.Groups[1].Value.Trim());
+        if (visit.Success) return VisitBookedLine(visit.Groups[1].Value.Trim());
+
+        var marked = VisitMarked.Match(title);
+        if (marked.Success)
+        {
+            var status = marked.Groups[1].Value.Trim();
+            var label = Enum.TryParse<VisitStatus>(status, out var parsedStatus) ? parsedStatus.Label() : Strings.Get(status);
+            return Strings.Format("Visit marked {0}", label);
+        }
 
         return title;
     }
@@ -122,6 +135,25 @@ public static class Ui
     /// so the known shapes are rebuilt in the language of the interface; free text (notes the user
     /// typed) is returned untouched.
     /// </summary>
+    /// <summary>
+    /// "10 Dec 2026 at 11:00" becomes a date and a time in the interface language, so an Arabic
+    /// timeline does not carry an English month name.
+    /// </summary>
+    private static string VisitBookedLine(string stored)
+    {
+        if (DateTime.TryParseExact(stored, StoredDateTime, CultureInfo.InvariantCulture,
+                DateTimeStyles.None, out var when))
+        {
+            return Strings.Format("Visit booked for {0} at {1}",
+                when.ToString("dd MMMM yyyy", CultureInfo.CurrentUICulture), when.ToString("HH:mm"));
+        }
+        return Strings.Format("Visit booked for {0}", stored);
+    }
+
+    /// <summary>Lost reasons are stored in English by the seed; the known ones follow the language.</summary>
+    public static string ReasonLabel(string? name) =>
+        string.IsNullOrWhiteSpace(name) ? "-" : Strings.Get(name);
+
     public static string ActivityDescription(string? description)
     {
         if (string.IsNullOrWhiteSpace(description)) return string.Empty;
@@ -129,6 +161,9 @@ public static class Ui
 
         var interest = InterestInUnit.Match(description);
         if (interest.Success) return Strings.Format("Showed interest in unit {0}", interest.Groups[1].Value);
+
+        var changed = ChangedBy.Match(description);
+        if (changed.Success) return Strings.Format("Changed by {0}", changed.Groups[1].Value);
 
         var by = CreatedBy.Match(description);
         if (by.Success)

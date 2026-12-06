@@ -44,7 +44,7 @@
     {
         <div class="alert alert-danger mt-2 mb-0">
             <svg class="icon"><use href="#i-alert" /></svg>
-            <span><strong>@L["Lost:"]</strong> @Model.Lead.LostReason.Name @(string.IsNullOrWhiteSpace(Model.Lead.LostReasonNotes) ? "" : "· " + Model.Lead.LostReasonNotes)</span>
+            <span><strong>@L["Lost:"]</strong> @Ui.ReasonLabel(Model.Lead.LostReason.Name) @(string.IsNullOrWhiteSpace(Model.Lead.LostReasonNotes) ? "" : "· " + Model.Lead.LostReasonNotes)</span>
         </div>
     }
 
@@ -194,7 +194,7 @@
                         <option value="">@L["Choose a reason"]</option>
                         @foreach (var reason in Model.LostReasons)
                         {
-                            <option value="@reason.Id" selected="@(Model.Lead.LostReasonId == reason.Id)">@reason.Name</option>
+                            <option value="@reason.Id" selected="@(Model.Lead.LostReasonId == reason.Id)">@Ui.ReasonLabel(reason.Name)</option>
                         }
                     </select>
                     <label class="mt-1">@L["Notes"]</label>

@@ -302,7 +302,7 @@ public class DashboardService : IDashboardService
             .GroupBy(l => l.LostReason?.Name ?? "No reason recorded")
             .Select(g => new LostReasonRow
             {
-                Reason = g.Key,
+                Reason = Strings.Get(g.Key),
                 Count = g.Count(),
                 Percent = total == 0 ? 0 : Math.Round(g.Count() * 100.0 / total, 1),
                 LostValue = g.SelectMany(l => l.Interests).Sum(i => i.Unit?.Price ?? 0)

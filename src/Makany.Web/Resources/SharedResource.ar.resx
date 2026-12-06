@@ -2302,4 +2302,25 @@
   <data name="{0} sold, current status" xml:space="preserve">
     <value>{0} مبيع · الحالة الحالية</value>
   </data>
+  <data name="Visit booked for {0} at {1}" xml:space="preserve">
+    <value>تم حجز زيارة في {0} الساعة {1}</value>
+  </data>
+  <data name="Visit marked {0}" xml:space="preserve">
+    <value>تم تعليم الزيارة كـ {0}</value>
+  </data>
+  <data name="Changed by {0}" xml:space="preserve">
+    <value>تم التغيير بواسطة {0}</value>
+  </data>
+  <data name="Location not suitable" xml:space="preserve">
+    <value>الموقع غير مناسب</value>
+  </data>
+  <data name="Payment plan not suitable" xml:space="preserve">
+    <value>خطة السداد غير مناسبة</value>
+  </data>
+  <data name="No response" xml:space="preserve">
+    <value>لا يوجد رد</value>
+  </data>
+  <data name="No reason recorded" xml:space="preserve">
+    <value>لا يوجد سبب مسجل</value>
+  </data>
 </root>
