@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Makany.Data;
 using Makany.Domain.Common;
 using Makany.Domain.Entities;
@@ -190,6 +190,13 @@ public class LeadService : ILeadService
         // BR-08 / FR-31: a lead cannot be set to Lost without a lost reason.
         if (newStatus == LeadStatus.Lost && !lostReasonId.HasValue)
             return ServiceResult.Fail("Choose a lost reason before marking the lead as lost.");
+
+        // A reason the admin deactivated is no longer offered; an old form cannot put it back.
+        if (newStatus == LeadStatus.Lost && lostReasonId.HasValue)
+        {
+            var stillOffered = await _db.LostReasons.AnyAsync(r => r.Id == lostReasonId.Value && r.IsActive, ct);
+            if (!stillOffered) return ServiceResult.Fail("That lost reason is no longer available. Choose another one.");
+        }
 
         var oldStatus = lead.Status;
         lead.Status = newStatus;
