@@ -46,6 +46,8 @@ public static class Ui
         new(@"^Status changed to (.+)$", System.Text.RegularExpressions.RegexOptions.Compiled);
     private static readonly System.Text.RegularExpressions.Regex FollowUpLogged =
         new(@"^(.+) follow-up logged$", System.Text.RegularExpressions.RegexOptions.Compiled);
+    private static readonly System.Text.RegularExpressions.Regex VisitBooked =
+        new(@"^Visit booked for (.+)$", System.Text.RegularExpressions.RegexOptions.Compiled);
 
     /// <summary>
     /// Lead timeline entries are stored in English. The known titles are shown in the interface
@@ -90,6 +92,9 @@ public static class Ui
 
         var follow = FollowUpLogged.Match(title);
         if (follow.Success) return Strings.Format("{0} follow-up logged", Strings.Get(follow.Groups[1].Value.Trim()));
+
+        var visit = VisitBooked.Match(title);
+        if (visit.Success) return Strings.Format("Visit booked for {0}", visit.Groups[1].Value.Trim());
 
         return title;
     }
@@ -140,6 +145,7 @@ public static class Ui
             "Created when the customer showed interest or booked a visit." =>
                 "Created when the customer showed interest or booked a visit.",
             "The customer showed interest in a unit." => "The customer showed interest in a unit.",
+            "Automatic change when a site visit was booked." => "Automatic change when a site visit was booked.",
             _ => null
         };
         return fixedText is null ? description : Strings.Get(fixedText);

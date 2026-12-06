@@ -234,9 +234,9 @@ public class DashboardService : IDashboardService
                 new() { Label = Strings.Get("Total leads"), Value = leads.Count.ToString(), Hint = Strings.Format("{0} new", leads.Count(l => l.Status == LeadStatus.New)), Url = "/Leads", Tone = "primary" },
                 new() { Label = Strings.Get("Site visits"), Value = visits.Count.ToString(), Hint = Strings.Get("In the selected range"), Url = "/Visits/Manage", Tone = "info" },
                 new() { Label = Strings.Get("Won / lost"), Value = $"{won} / {lost}", Hint = Strings.Format("Conversion {0}%", leads.Count == 0 ? "0" : Math.Round(won * 100.0 / leads.Count, 1).ToString("0.0")), Tone = "success" },
-                new() { Label = Strings.Get("Reserved units"), Value = reservedUnits.ToString(), Hint = Strings.Format("{0} sold", soldUnits), Tone = "warning" },
+                new() { Label = Strings.Get("Reserved units"), Value = reservedUnits.ToString(), Hint = Strings.Format("{0} sold, current status", soldUnits), Tone = "warning" },
                 new() { Label = Strings.Get("Avg agent rating"), Value = overallRating?.ToString("0.0") ?? "-",
-                        Hint = ratingCount == 0 ? Strings.Get("No ratings yet") : Strings.Format("{0} rating(s)", ratingCount), Url = "/Ratings/Overview", Tone = "dark" }
+                        Hint = ratingCount == 0 ? Strings.Get("No ratings yet") : Strings.Format("{0} rating(s), all time", ratingCount), Url = "/Ratings/Overview", Tone = "dark" }
             }
         };
     }

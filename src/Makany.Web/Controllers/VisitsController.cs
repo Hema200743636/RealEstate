@@ -163,9 +163,20 @@ public class VisitsController : Controller
                 .FirstOrDefaultAsync(u => u.Id == unitId.Value, ct);
             if (unit is not null)
             {
-                vm.UnitId = unit.Id;
+                // Only an available unit can be booked, so a reserved or sold one is not claimed
+                // on the form after a rejected submit; the dropdown falls back to a general visit.
+                if (unit.Status == UnitStatus.Available)
+                {
+                    vm.UnitId = unit.Id;
+                    vm.UnitName = $"{unit.UnitType.Label()} {unit.UnitNumber}";
+                }
+                else
+                {
+                    vm.UnitId = null;
+                    vm.UnitName = null;
+                }
+
                 vm.ProjectId = unit.Floor!.Building!.ProjectId;
-                vm.UnitName = $"{unit.UnitType.Label()} {unit.UnitNumber}";
                 vm.ProjectName = unit.Floor.Building.Project?.Name;
             }
         }

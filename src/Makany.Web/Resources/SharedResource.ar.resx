@@ -2293,4 +2293,13 @@
   <data name="Watch the video" xml:space="preserve">
     <value>شاهد الفيديو</value>
   </data>
+  <data name="Visit booked for {0}" xml:space="preserve">
+    <value>تم حجز زيارة في {0}</value>
+  </data>
+  <data name="Automatic change when a site visit was booked." xml:space="preserve">
+    <value>تغيير تلقائي عند حجز زيارة للموقع.</value>
+  </data>
+  <data name="{0} sold, current status" xml:space="preserve">
+    <value>{0} مبيع · الحالة الحالية</value>
+  </data>
 </root>

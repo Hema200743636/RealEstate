@@ -97,7 +97,11 @@ public class RatingsController : Controller
     [Authorize(Policy = Policies.Management)]
     public async Task<IActionResult> Overview(CancellationToken ct)
     {
+        // A rating is a record of the agent's performance, so it still counts after its lead is
+        // soft-deleted. IgnoreQueryFilters stops the Lead filter from dropping those rows through
+        // the required-navigation join, which made this page disagree with the dashboards.
         var rows = await _db.AgentRatings.AsNoTracking()
+            .IgnoreQueryFilters()
             .Include(r => r.Agent)
             .Include(r => r.Customer)
             .Include(r => r.Lead)
