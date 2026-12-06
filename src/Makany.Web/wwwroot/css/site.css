@@ -103,6 +103,8 @@ small, .small { font-size: .82rem; }
 .sidebar-user { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 12px; }
 .sidebar-user .name { color: #fff; font-weight: 600; font-size: .86rem; line-height: 1.2; }
 .sidebar-user .role { color: #8F8FB5; font-size: .74rem; }
+.sidebar-signout { width: 100%; border: none; background: transparent; cursor: pointer; text-align: left; }
+[dir="rtl"] .sidebar-signout { text-align: right; }
 
 .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 
@@ -299,7 +301,12 @@ table.table { width: 100%; border-collapse: separate; border-spacing: 0; font-si
 .divider { height: 1px; background: var(--border); margin: 16px 0; }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px; background: #F6F6FB; color: #55556F; font-size: .78rem; }
 .filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.filters .actions { display: flex; gap: 8px; align-items: flex-end; }
+/* The submit row takes the last two columns on a wide screen. Kept here rather
+   than inline on the element so the narrow layouts can drop the span. */
+.filters .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+/* Only the unit search form puts its buttons under the last two columns; the
+   admin list filter keeps its buttons in the grid flow. */
+.filters-search .actions { grid-column: span 2; }
 .rating { color: #F5A623; letter-spacing: 2px; font-size: 1rem; }
 .rating-input { display: flex; gap: 6px; flex-direction: row-reverse; justify-content: flex-end; }
 .rating-input input { display: none; }
@@ -316,7 +323,7 @@ table.table { width: 100%; border-collapse: separate; border-spacing: 0; font-si
 }
 .btn-outline-danger { background: var(--danger-soft); border-color: #F5B7B1; color: #B42318; font-weight: 700; }
 .btn-outline-danger:hover { background: var(--danger); border-color: var(--danger); color: #fff; }
-.pagination { display: flex; gap: 6px; justify-content: center; margin-top: 22px; }
+.pagination { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 22px; }
 .pagination a, .pagination span { min-width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: #fff; border: 1px solid var(--border); color: var(--text); font-weight: 600; font-size: .85rem; }
 .pagination .current { background: var(--primary); border-color: var(--primary); color: #fff; }
 .pagination .disabled { opacity: .45; }
@@ -354,11 +361,32 @@ table.table { width: 100%; border-collapse: separate; border-spacing: 0; font-si
   .sidebar { position: static; width: 100%; flex: none; height: auto; flex-direction: column; }
   .sidebar .nav { display: flex; flex-wrap: wrap; gap: 6px; }
   .sidebar .nav-section { display: none; }
-  .sidebar-footer { display: none; }
+  /* Keep the account row and its sign-out button reachable on a phone. */
+  .sidebar-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 10px; }
+  .sidebar-footer .mt-1 { margin-top: 0; }
+  .sidebar-footer .sidebar-signout { width: auto; padding: 8px 12px; }
   .content, .topbar { padding-left: 16px; padding-right: 16px; }
-  .grid-5, .grid-4, .grid-3, .grid-2, .grid-sidebar, .form-grid, .filters { grid-template-columns: minmax(0, 1fr); }
+  .grid-5, .grid-4, .grid-3, .grid-2, .grid-sidebar, .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .filters-search { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Two columns is all a filter row can hold here, so the submit row spans both. */
+  .filters-search .actions { grid-column: 1 / -1; }
+  .card-header { flex-wrap: wrap; row-gap: 10px; }
   .gallery { grid-template-columns: 1fr; }
   .gallery-thumbs { grid-template-rows: none; grid-template-columns: repeat(3, 1fr); }
+  /* Data tables keep their columns readable and scroll inside .table-wrap. */
+  .table-wrap > .table { min-width: 560px; }
+}
+
+@media (max-width: 560px) {
+  .topbar { flex-wrap: wrap; row-gap: 10px; }
+  .topbar-actions { margin-inline-start: auto; }
+  .page-title { font-size: 1.3rem; }
+  .content, .topbar { padding-left: 14px; padding-right: 14px; }
+  .card { padding: 16px; }
+  .filters-search { grid-template-columns: minmax(0, 1fr); }
+  .filters-search .actions .btn { flex: 1 1 auto; }
+  .table-wrap > .table { min-width: 480px; }
+  .pagination a, .pagination span { min-width: 32px; height: 32px; }
 }
 
 /* ---------- language switch ---------- */

@@ -178,7 +178,7 @@
                 </div>
                 <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="mt-1">
                     @Html.AntiForgeryToken()
-                    <button type="submit" class="nav-link" style="width:100%;border:none;background:transparent;cursor:pointer">
+                    <button type="submit" class="nav-link sidebar-signout">
                         <svg class="icon"><use href="#i-logout" /></svg> @L["Sign out"]
                     </button>
                 </form>

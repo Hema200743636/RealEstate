@@ -27,7 +27,7 @@
 
 <div class="card">
     <form method="get" asp-action="Index">
-        <div class="filters">
+        <div class="filters filters-search">
             <div>
                 <label>@L["Location"]</label>
                 <select name="Location" class="form-control">
@@ -95,7 +95,7 @@
                     }
                 </select>
             </div>
-            <div class="actions" style="grid-column: span 2">
+            <div class="actions">
                 <button type="submit" class="btn btn-primary">
                     <svg class="icon"><use href="#i-search" /></svg> @L["Search"]
                 </button>
