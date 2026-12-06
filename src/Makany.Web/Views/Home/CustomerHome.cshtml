@@ -1,0 +1,33 @@
+@model CustomerHomeViewModel
+@{
+    ViewData["Title"] = L["Home"];
+    ViewData["Subtitle"] = L["Shortcuts to what you use most."];
+}
+
+<div class="card">
+    <h2 class="card-title">@L["Welcome back, {0}", Model.FullName]</h2>
+    <p class="card-sub">@L["Shortcuts to what you use most."]</p>
+</div>
+
+<div class="grid grid-3 mt-2">
+    <a class="card" asp-controller="Units" asp-action="Index" style="text-decoration:none">
+        <div class="card-title">@L["Search units"]</div>
+        <p class="card-sub">@L["Search across every project by price, area, rooms, type and delivery date."]</p>
+    </a>
+    <a class="card" asp-controller="Favorites" asp-action="Index" style="text-decoration:none">
+        <div class="card-title">@L["Your favorites"]</div>
+        <p class="card-sub">@L["{0} saved", Model.FavoritesCount]</p>
+    </a>
+    <a class="card" asp-controller="Units" asp-action="Compare" style="text-decoration:none">
+        <div class="card-title">@L["Compare units"]</div>
+        <p class="card-sub">@L["{0} in the list", Model.CompareCount]</p>
+    </a>
+    <a class="card" asp-controller="Visits" asp-action="Index" style="text-decoration:none">
+        <div class="card-title">@L["My visits"]</div>
+        <p class="card-sub">@L["{0} upcoming", Model.UpcomingVisits]</p>
+    </a>
+    <a class="card" asp-controller="Ratings" asp-action="Index" style="text-decoration:none">
+        <div class="card-title">@L["Rate your agent"]</div>
+        <p class="card-sub">@L["{0} waiting for your rating", Model.PendingRatings]</p>
+    </a>
+</div>
