@@ -60,6 +60,12 @@ public class RatingsController : Controller
             return RedirectToAction(nameof(Index));
         }
 
+        if (string.IsNullOrEmpty(lead.AssignedAgentId))
+        {
+            TempData["Error"] = Strings.Get("This lead has no agent to rate.");
+            return RedirectToAction(nameof(Index));
+        }
+
         return View(new RatingInputViewModel
         {
             LeadId = lead.Id,

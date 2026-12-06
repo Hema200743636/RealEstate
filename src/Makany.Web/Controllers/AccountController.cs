@@ -62,6 +62,9 @@ public class AccountController : Controller
             _logger.LogInformation("User {Email} signed in.", user.Email);
             if (!string.IsNullOrEmpty(model.ReturnUrl) && Url.IsLocalUrl(model.ReturnUrl))
                 return Redirect(model.ReturnUrl);
+            // An admin starts on the administration home rather than the customer home page.
+            if (User.IsInRole(Roles.Admin))
+                return RedirectToAction("Index", "Home", new { area = "Admin" });
             return RedirectToAction("Index", "Home");
         }
 

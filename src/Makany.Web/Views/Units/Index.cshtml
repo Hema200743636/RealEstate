@@ -4,6 +4,7 @@
     ViewData["Subtitle"] = L["Search across every project by price, area, rooms, type and delivery date."];
     var query = new Dictionary<string, string?>
     {
+        ["Search"] = Model.Search,
         ["Location"] = Model.Location,
         ["MinPrice"] = Model.MinPrice?.ToString(),
         ["MaxPrice"] = Model.MaxPrice?.ToString(),
@@ -28,6 +29,11 @@
 <div class="card">
     <form method="get" asp-action="Index">
         <div class="filters filters-search">
+            <div>
+                <label>@L["Search"]</label>
+                <input type="text" name="Search" value="@Model.Search" class="form-control"
+                       placeholder="@L["Unit number, project or location"]" />
+            </div>
             <div>
                 <label>@L["Location"]</label>
                 <select name="Location" class="form-control">

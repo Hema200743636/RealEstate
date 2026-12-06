@@ -42,6 +42,7 @@ public class UnitsController : Controller
     {
         var query = new UnitSearchQuery
         {
+            Search = vm.Search,
             Location = vm.Location,
             MinPrice = vm.MinPrice,
             MaxPrice = vm.MaxPrice,

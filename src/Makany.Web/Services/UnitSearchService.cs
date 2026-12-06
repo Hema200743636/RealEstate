@@ -8,6 +8,7 @@ namespace Makany.Web.Services;
 
 public class UnitSearchQuery
 {
+    public string? Search { get; set; }
     public string? Location { get; set; }
     public decimal? MinPrice { get; set; }
     public decimal? MaxPrice { get; set; }
@@ -49,6 +50,16 @@ public class UnitSearchService : IUnitSearchService
         // FR-18: only Available units are listed by default (the query defaults to Available).
         if (query.Status.HasValue)
             units = units.Where(u => u.Status == query.Status.Value);
+
+        // Free text over the unit number, building, project and location.
+        if (!string.IsNullOrWhiteSpace(query.Search))
+        {
+            var term = query.Search.Trim();
+            units = units.Where(u => u.UnitNumber.Contains(term)
+                || u.Floor!.Building!.Name.Contains(term)
+                || u.Floor.Building.Project!.Name.Contains(term)
+                || u.Floor.Building.Project.Location.Contains(term));
+        }
 
         if (!string.IsNullOrWhiteSpace(query.Location))
             units = units.Where(u => u.Floor!.Building!.Project!.Location == query.Location);

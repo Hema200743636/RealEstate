@@ -16,6 +16,8 @@
         (L["Delivery"].Value, u => Ui.DateLabel(u.DeliveryDate)),
         (L["Payment plans"].Value, u => u.PaymentPlans.Any() ? string.Join(", ", u.PaymentPlans.Select(p => L["{0}% / {1} years", p.DownPaymentPercent.ToString("0.#"), p.Years].Value)) : "-")
     };
+    var bestPriceId = Model.Units.OrderBy(u => u.Price).Select(u => u.Id).FirstOrDefault();
+    var largestId = Model.Units.OrderByDescending(u => u.Area).Select(u => u.Id).FirstOrDefault();
 }
 
 @if (Model.Units.Count == 0)
@@ -41,6 +43,13 @@ else
                         {
                             <th>
                                 <div class="cell-title">@unit.UnitType.Label() @unit.UnitNumber</div>
+                                @if (unit.Id == bestPriceId || unit.Id == largestId)
+                                {
+                                    <div class="row mt-1" style="gap:6px">
+                                        @if (unit.Id == bestPriceId) { <span class="badge badge-success">@L["Best price"]</span> }
+                                        @if (unit.Id == largestId) { <span class="badge badge-info">@L["Largest"]</span> }
+                                    </div>
+                                }
                                 <div class="cell-sub">@unit.Floor?.Building?.Project?.Name</div>
                                 <form asp-action="RemoveFromCompare" method="post" class="mt-1">
                                     @Html.AntiForgeryToken()

@@ -2323,4 +2323,16 @@
   <data name="No reason recorded" xml:space="preserve">
     <value>لا يوجد سبب مسجل</value>
   </data>
+  <data name="{0} lead(s)" xml:space="preserve">
+    <value>{0} عميل محتمل</value>
+  </data>
+  <data name="Best price" xml:space="preserve">
+    <value>أفضل سعر</value>
+  </data>
+  <data name="Largest" xml:space="preserve">
+    <value>الأكبر مساحة</value>
+  </data>
+  <data name="Unit number, project or location" xml:space="preserve">
+    <value>رقم الوحدة أو المشروع أو الموقع</value>
+  </data>
 </root>

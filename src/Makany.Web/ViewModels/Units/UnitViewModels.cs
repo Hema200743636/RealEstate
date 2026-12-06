@@ -8,6 +8,9 @@ namespace Makany.Web.ViewModels.Units;
 public class UnitSearchViewModel
 {
     // ---- filters (FR-16, FR-17) ----
+    [Display(Name = "Search")]
+    public string? Search { get; set; }
+
     [Display(Name = "Location")]
     public string? Location { get; set; }
 
