@@ -2284,4 +2284,13 @@
   <data name="{0} rating(s), all time" xml:space="preserve">
     <value>{0} تقييم، على مدار الوقت</value>
   </data>
+  <data name="Video tour" xml:space="preserve">
+    <value>جولة بالفيديو</value>
+  </data>
+  <data name="Walk through the unit on video." xml:space="preserve">
+    <value>شاهد الوحدة بالفيديو.</value>
+  </data>
+  <data name="Watch the video" xml:space="preserve">
+    <value>شاهد الفيديو</value>
+  </data>
 </root>

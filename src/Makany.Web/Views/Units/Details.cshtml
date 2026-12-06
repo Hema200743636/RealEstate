@@ -162,6 +162,40 @@
                 </div>
             </div>
         }
+
+        @if (Model.Videos.Any())
+        {
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">@L["Video tour"]</h2>
+                        <p class="card-sub">@L["Walk through the unit on video."]</p>
+                    </div>
+                </div>
+                <div class="stack mt-1">
+                    @foreach (var video in Model.Videos)
+                    {
+                        var yt = Ui.YouTubeId(video.Url);
+                        if (yt is not null)
+                        {
+                            <div class="video">
+                                <iframe src="https://www.youtube-nocookie.com/embed/@yt" title="@L["Video tour"]"
+                                        loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+                                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        }
+                        else
+                        {
+                            <a class="btn btn-outline" href="@video.Url" target="_blank" rel="noopener">@L["Watch the video"]</a>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(video.Title))
+                        {
+                            <p class="small muted mb-0">@video.Title</p>
+                        }
+                    }
+                </div>
+            </div>
+        }
     </div>
 
     <div class="stack">

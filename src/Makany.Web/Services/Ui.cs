@@ -94,6 +94,15 @@ public static class Ui
         return title;
     }
 
+    /// <summary>The video id of a YouTube link, so the details page can embed it; null for anything else.</summary>
+    public static string? YouTubeId(string? url)
+    {
+        if (string.IsNullOrWhiteSpace(url)) return null;
+        var m = System.Text.RegularExpressions.Regex.Match(url,
+            @"(?:youtube\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/)|youtu\.be/)([A-Za-z0-9_-]{11})");
+        return m.Success ? m.Groups[1].Value : null;
+    }
+
     private static readonly System.Text.RegularExpressions.Regex LeadCreatedFrom =
         new(@"^Lead created from (.+)$", System.Text.RegularExpressions.RegexOptions.Compiled);
 

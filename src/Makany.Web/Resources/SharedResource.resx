@@ -2284,4 +2284,13 @@
   <data name="{0} rating(s), all time" xml:space="preserve">
     <value>{0} rating(s), all time</value>
   </data>
+  <data name="Video tour" xml:space="preserve">
+    <value>Video tour</value>
+  </data>
+  <data name="Walk through the unit on video." xml:space="preserve">
+    <value>Walk through the unit on video.</value>
+  </data>
+  <data name="Watch the video" xml:space="preserve">
+    <value>Watch the video</value>
+  </data>
 </root>
