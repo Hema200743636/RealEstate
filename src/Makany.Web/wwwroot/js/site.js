@@ -25,7 +25,11 @@
                 body: body.toString()
             })
                 .then(function (response) {
-                    if (!response.ok) { throw new Error('bad response'); }
+                    if (!response.ok) {
+                        return response.json().then(function (body) {
+                            throw new Error((body && body.error) || 'bad response');
+                        }, function () { throw new Error('bad response'); });
+                    }
                     return response.json();
                 })
                 .then(function (result) {
@@ -33,16 +37,25 @@
                     var installment = document.getElementById('calc-installment');
                     var down = document.getElementById('calc-down');
                     var remaining = document.getElementById('calc-remaining');
+                    var paidLabel = calcForm.getAttribute('data-paid-label') || 'Paid in full';
                     var suffix = result.numberOfInstallments > 1 ? ' x ' + result.numberOfInstallments + ' payments' : '';
-                    if (installment) { installment.textContent = money(result.installmentAmount) + suffix; }
+                    if (installment) {
+                        installment.textContent = result.financedAmount > 0
+                            ? money(result.installmentAmount) + suffix
+                            : paidLabel;
+                    }
                     if (down) { down.textContent = money(result.downPayment); }
                     if (remaining) { remaining.textContent = money(result.remainingBalance); }
                     if (box) { box.hidden = false; }
                 })
-                .catch(function () {
+                .catch(function (error) {
                     var box = document.getElementById('calc-result');
                     var installment = document.getElementById('calc-installment');
-                    if (installment) { installment.textContent = 'Could not calculate. Check the values and try again.'; }
+                    if (installment) {
+                        installment.textContent = (error && error.message && error.message !== 'bad response')
+                            ? error.message
+                            : 'Could not calculate. Check the values and try again.';
+                    }
                     if (box) { box.hidden = false; }
                 });
         });
@@ -66,6 +79,8 @@
                         var option = document.createElement('option');
                         option.value = unit.id;
                         option.textContent = unit.text;
+                        // Reserved and sold units stay visible but cannot be picked.
+                        if (unit.disabled) { option.disabled = true; }
                         unitSelect.appendChild(option);
                     });
                     if (!units.length) {

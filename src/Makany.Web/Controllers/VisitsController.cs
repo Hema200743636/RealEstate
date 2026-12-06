@@ -49,6 +49,11 @@ public class VisitsController : Controller
     {
         var vm = new VisitBookingViewModel();
         await FillBookingListsAsync(vm, unitId, projectId, ct);
+
+        // Opening the form for a reserved or sold unit says so at once instead of on submit.
+        if (unitId.HasValue && vm.UnitId is null)
+            TempData["Error"] = Strings.Get("This unit is not available any more.");
+
         return View(vm);
     }
 
@@ -57,6 +62,10 @@ public class VisitsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Book(VisitBookingViewModel model, CancellationToken ct)
     {
+        // A required field left empty must never create a visit.
+        if (model.ProjectId <= 0)
+            ModelState.AddModelError(nameof(model.ProjectId), Strings.Get("Choose a project."));
+
         if (!ModelState.IsValid)
         {
             await FillBookingListsAsync(model, model.UnitId, model.ProjectId, ct);
@@ -139,14 +148,17 @@ public class VisitsController : Controller
     public async Task<IActionResult> UnitsForProject(int projectId, CancellationToken ct)
     {
         var units = await _db.Units.AsNoTracking()
-            .Where(u => u.Floor!.Building!.ProjectId == projectId && u.Status == UnitStatus.Available)
+            .Where(u => u.Floor!.Building!.ProjectId == projectId)
             .OrderBy(u => (double)u.Price)
-            .Select(u => new { u.Id, u.UnitType, u.UnitNumber, u.Area, u.Price })
+            .Select(u => new { u.Id, u.UnitType, u.UnitNumber, u.Area, u.Price, u.Status })
             .ToListAsync(ct);
         return Json(units.Select(u => new
         {
             id = u.Id,
-            text = $"{u.UnitType.Label()} {u.UnitNumber} - {Ui.Area(u.Area)} - {u.Price.Money()}"
+            text = u.Status == UnitStatus.Available
+                ? $"{u.UnitType.Label()} {u.UnitNumber} - {Ui.Area(u.Area)} - {u.Price.Money()}"
+                : $"{u.UnitType.Label()} {u.UnitNumber} - {Ui.Area(u.Area)} - {u.Status.Label()}",
+            disabled = u.Status != UnitStatus.Available
         }).ToList());
     }
 
@@ -188,14 +200,20 @@ public class VisitsController : Controller
         if (vm.ProjectId == 0 && vm.Projects.Count > 0)
             vm.ProjectId = int.Parse(vm.Projects[0].Value!);
 
+        // Reserved and sold units stay in the list but cannot be picked (the service still refuses them).
         var units = await _db.Units.AsNoTracking()
-            .Where(u => u.Floor!.Building!.ProjectId == vm.ProjectId && u.Status == UnitStatus.Available)
+            .Where(u => u.Floor!.Building!.ProjectId == vm.ProjectId)
             .OrderBy(u => (double)u.Price)
-            .Select(u => new { u.Id, u.UnitType, u.UnitNumber, u.Area })
+            .Select(u => new { u.Id, u.UnitType, u.UnitNumber, u.Area, u.Status })
             .ToListAsync(ct);
 
         vm.Units = units
-            .Select(u => new SelectListItem($"{u.UnitType.Label()} {u.UnitNumber} - {Ui.Area(u.Area)}", u.Id.ToString()))
+            .Select(u => new SelectListItem(
+                u.Status == UnitStatus.Available
+                    ? $"{u.UnitType.Label()} {u.UnitNumber} - {Ui.Area(u.Area)}"
+                    : $"{u.UnitType.Label()} {u.UnitNumber} - {Ui.Area(u.Area)} ({u.Status.Label()})",
+                u.Id.ToString())
+            { Disabled = u.Status != UnitStatus.Available })
             .ToList();
     }
 }

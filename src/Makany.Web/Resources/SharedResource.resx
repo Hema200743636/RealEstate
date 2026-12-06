@@ -2335,4 +2335,52 @@
   <data name="Unit number, project or location" xml:space="preserve">
     <value>Unit number, project or location</value>
   </data>
+  <data name="Choose a project." xml:space="preserve">
+    <value>Choose a project.</value>
+  </data>
+  <data name="This unit is not available any more." xml:space="preserve">
+    <value>This unit is not available any more.</value>
+  </data>
+  <data name="Reason (optional)" xml:space="preserve">
+    <value>Reason (optional)</value>
+  </data>
+  <data name="Paid in full, no installments" xml:space="preserve">
+    <value>Paid in full, no installments</value>
+  </data>
+  <data name="Role customer" xml:space="preserve">
+    <value>Customer</value>
+  </data>
+  <data name="Role sales" xml:space="preserve">
+    <value>Sales</value>
+  </data>
+  <data name="Role manager" xml:space="preserve">
+    <value>Manager</value>
+  </data>
+  <data name="Role admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Welcome back, {0}" xml:space="preserve">
+    <value>Welcome back, {0}</value>
+  </data>
+  <data name="Your favorites" xml:space="preserve">
+    <value>Your favorites</value>
+  </data>
+  <data name="Shortcuts to what you use most." xml:space="preserve">
+    <value>Shortcuts to what you use most.</value>
+  </data>
+  <data name="{0} unit(s)" xml:space="preserve">
+    <value>{0} unit(s)</value>
+  </data>
+  <data name="{0} saved" xml:space="preserve">
+    <value>{0} saved</value>
+  </data>
+  <data name="{0} in the list" xml:space="preserve">
+    <value>{0} in the list</value>
+  </data>
+  <data name="{0} waiting for your rating" xml:space="preserve">
+    <value>{0} waiting for your rating</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
 </root>

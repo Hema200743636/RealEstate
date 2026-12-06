@@ -202,7 +202,8 @@
         <div class="card">
             <h2 class="card-title">@L["Payment calculator"]</h2>
             <p class="card-sub">@L["Estimate the installment for this unit."]</p>
-            <form id="calc-form" class="stack mt-1" data-calc-url="@Url.Action("Calculate", "Units")">
+            <form id="calc-form" class="stack mt-1" data-calc-url="@Url.Action("Calculate", "Units")"
+                  data-paid-label="@L["Paid in full, no installments"]">
                 @Html.AntiForgeryToken()
                 <div>
                     <label>@L["Unit price"]</label>
@@ -215,7 +216,7 @@
                     </div>
                     <div>
                         <label>@L["Years"]</label>
-                        <input name="Years" value="8" class="form-control" type="number" step="1" min="1" max="30" />
+                        <input name="Years" value="8" class="form-control" type="number" step="1" min="1" max="30" required />
                     </div>
                 </div>
                 <div>

@@ -37,7 +37,8 @@ public class RatingService : IRatingService
     {
         var leads = await _db.Leads.AsNoTracking()
             .Include(l => l.AssignedAgent)
-            .Where(l => l.CustomerId == customerId)
+            .Where(l => l.CustomerId == customerId &&
+                        (l.Status == LeadStatus.Won || l.Status == LeadStatus.Lost))
             .OrderByDescending(l => l.StatusChangedAt ?? l.CreatedAt)
             .ToListAsync(ct);
 

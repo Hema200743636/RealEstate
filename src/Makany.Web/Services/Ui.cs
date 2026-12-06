@@ -150,6 +150,16 @@ public static class Ui
         return Strings.Format("Visit booked for {0}", stored);
     }
 
+    /// <summary>Identity role names in the interface language.</summary>
+    public static string RoleLabel(string? role) => role switch
+    {
+        "Customer" => Strings.Get("Role customer"),
+        "Sales" => Strings.Get("Role sales"),
+        "Manager" => Strings.Get("Role manager"),
+        "Admin" => Strings.Get("Role admin"),
+        _ => string.IsNullOrWhiteSpace(role) ? "-" : role
+    };
+
     /// <summary>Lost reasons are stored in English by the seed; the known ones follow the language.</summary>
     public static string ReasonLabel(string? name) =>
         string.IsNullOrWhiteSpace(name) ? "-" : Strings.Get(name);

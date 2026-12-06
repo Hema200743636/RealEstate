@@ -2335,4 +2335,52 @@
   <data name="Unit number, project or location" xml:space="preserve">
     <value>رقم الوحدة أو المشروع أو الموقع</value>
   </data>
+  <data name="Choose a project." xml:space="preserve">
+    <value>اختر مشروعًا.</value>
+  </data>
+  <data name="This unit is not available any more." xml:space="preserve">
+    <value>هذه الوحدة لم تعد متاحة.</value>
+  </data>
+  <data name="Reason (optional)" xml:space="preserve">
+    <value>السبب (اختياري)</value>
+  </data>
+  <data name="Paid in full, no installments" xml:space="preserve">
+    <value>مدفوع بالكامل، بدون أقساط</value>
+  </data>
+  <data name="Role customer" xml:space="preserve">
+    <value>عميل</value>
+  </data>
+  <data name="Role sales" xml:space="preserve">
+    <value>مبيعات</value>
+  </data>
+  <data name="Role manager" xml:space="preserve">
+    <value>مدير</value>
+  </data>
+  <data name="Role admin" xml:space="preserve">
+    <value>مسؤول النظام</value>
+  </data>
+  <data name="Welcome back, {0}" xml:space="preserve">
+    <value>أهلًا بعودتك، {0}</value>
+  </data>
+  <data name="Your favorites" xml:space="preserve">
+    <value>وحداتك المفضلة</value>
+  </data>
+  <data name="Shortcuts to what you use most." xml:space="preserve">
+    <value>اختصارات لأكثر ما تستخدمه.</value>
+  </data>
+  <data name="{0} unit(s)" xml:space="preserve">
+    <value>{0} وحدة</value>
+  </data>
+  <data name="{0} saved" xml:space="preserve">
+    <value>{0} محفوظة</value>
+  </data>
+  <data name="{0} in the list" xml:space="preserve">
+    <value>{0} في القائمة</value>
+  </data>
+  <data name="{0} waiting for your rating" xml:space="preserve">
+    <value>{0} بانتظار تقييمك</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
 </root>

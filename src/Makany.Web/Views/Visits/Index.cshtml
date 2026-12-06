@@ -60,6 +60,8 @@
                                 <form asp-action="Cancel" method="post" data-confirm="@L["Cancel this visit?"]">
                                     @Html.AntiForgeryToken()
                                     <input type="hidden" name="id" value="@visit.Id" />
+                                    <input name="reason" maxlength="300" class="form-control"
+                                           placeholder="@L["Reason (optional)"]" style="width:180px" />
                                     <button type="submit" class="btn btn-ghost btn-sm">@L["Cancel"]</button>
                                 </form>
                             }

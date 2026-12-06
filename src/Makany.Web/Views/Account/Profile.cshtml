@@ -30,7 +30,7 @@
                 <div class="hint">@L["The email is your sign-in name and cannot be changed here."]</div>
             </div>
             <div class="row-between">
-                <span class="chip">@L["Role"]: @L[Model.Role]</span>
+                <span class="chip">@L["Role"]: @Ui.RoleLabel(Model.Role)</span>
                 <span class="muted small">@L["Member since"] @Model.CreatedAt.ToString("dd MMM yyyy")</span>
             </div>
             <button type="submit" class="btn btn-primary">@L["Save changes"]</button>

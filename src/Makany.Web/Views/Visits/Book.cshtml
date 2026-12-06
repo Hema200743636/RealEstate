@@ -16,7 +16,7 @@
             }
             <div>
                 <label asp-for="ProjectId">@L["Project"]</label>
-                <select asp-for="ProjectId" asp-items="Model.Projects" class="form-control" id="project-select">
+                <select asp-for="ProjectId" asp-items="Model.Projects" class="form-control" id="project-select" required>
                     <option value="">@L["Choose a project"]</option>
                 </select>
                 <span asp-validation-for="ProjectId" class="field-error"></span>
