@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Makany.Data;
@@ -40,6 +40,7 @@ public class ProjectsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(ProjectFormViewModel model, CancellationToken ct)
     {
+        await CheckProjectNameAsync(model, ct);
         if (!ModelState.IsValid) return View(model);
 
         _db.Projects.Add(new Project
@@ -75,6 +76,7 @@ public class ProjectsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(ProjectFormViewModel model, CancellationToken ct)
     {
+        await CheckProjectNameAsync(model, ct);
         if (!ModelState.IsValid) return View(model);
 
         var project = await _db.Projects.FirstOrDefaultAsync(p => p.Id == model.Id, ct);
@@ -88,6 +90,15 @@ public class ProjectsController : Controller
         await _db.SaveChangesAsync(ct);
         TempData["Success"] = Strings.Get("Project updated.");
         return RedirectToAction(nameof(Index));
+    }
+
+    /// <summary>Project names appear in every picker, so two projects cannot share one.</summary>
+    private async Task CheckProjectNameAsync(ProjectFormViewModel model, CancellationToken ct)
+    {
+        var name = (model.Name ?? string.Empty).Trim();
+        if (name.Length == 0) return;
+        if (await _db.Projects.AsNoTracking().AnyAsync(p => p.Name == name && p.Id != model.Id, ct))
+            ModelState.AddModelError(nameof(model.Name), Strings.Get("A project with this name already exists."));
     }
 
     [HttpPost]

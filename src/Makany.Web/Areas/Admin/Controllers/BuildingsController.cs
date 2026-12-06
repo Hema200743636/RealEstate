@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -37,6 +37,7 @@ public class BuildingsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(BuildingFormViewModel model, CancellationToken ct)
     {
+        await CheckBuildingNameAsync(model, ct);
         if (!ModelState.IsValid)
         {
             model.Projects = await ProjectListAsync(ct);
@@ -67,6 +68,7 @@ public class BuildingsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(BuildingFormViewModel model, CancellationToken ct)
     {
+        await CheckBuildingNameAsync(model, ct);
         if (!ModelState.IsValid)
         {
             model.Projects = await ProjectListAsync(ct);
@@ -81,6 +83,17 @@ public class BuildingsController : Controller
         await _db.SaveChangesAsync(ct);
         TempData["Success"] = Strings.Get("Building updated.");
         return RedirectToAction(nameof(Index), new { projectId = model.ProjectId });
+    }
+
+    /// <summary>A building name has to be unique inside its project: "Building A" twice is ambiguous.</summary>
+    private async Task CheckBuildingNameAsync(BuildingFormViewModel model, CancellationToken ct)
+    {
+        var name = (model.Name ?? string.Empty).Trim();
+        if (name.Length == 0) return;
+        if (await _db.Buildings.AsNoTracking()
+                .AnyAsync(b => b.ProjectId == model.ProjectId && b.Name == name && b.Id != model.Id, ct))
+            ModelState.AddModelError(nameof(model.Name),
+                Strings.Get("A building with this name already exists in this project."));
     }
 
     [HttpPost]

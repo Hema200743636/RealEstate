@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -392,23 +392,29 @@ public static class DbSeeder
         string fullName, string email, string phone, string password, string role)
     {
         var user = await userManager.FindByEmailAsync(email);
-        if (user is null)
+        if (user is not null)
         {
-            user = new ApplicationUser
-            {
-                UserName = email,
-                Email = email,
-                EmailConfirmed = true,
-                FullName = fullName,
-                PhoneNumber = phone,
-                IsActive = true,
-                CreatedAt = DateTime.UtcNow
-            };
-            var result = await userManager.CreateAsync(user, password);
-            if (!result.Succeeded)
-                throw new InvalidOperationException($"Could not create seed user {email}: " +
-                    string.Join("; ", result.Errors.Select(e => e.Description)));
+            // An existing account is never touched again. Re-applying the seed role here would
+            // undo a role change made in the admin area on the next app start, and re-applying the
+            // seed password would undo a password change. Startup seeding runs on every deploy,
+            // so both would happen constantly.
+            return user;
         }
+
+        user = new ApplicationUser
+        {
+            UserName = email,
+            Email = email,
+            EmailConfirmed = true,
+            FullName = fullName,
+            PhoneNumber = phone,
+            IsActive = true,
+            CreatedAt = DateTime.UtcNow
+        };
+        var result = await userManager.CreateAsync(user, password);
+        if (!result.Succeeded)
+            throw new InvalidOperationException($"Could not create seed user {email}: " +
+                string.Join("; ", result.Errors.Select(e => e.Description)));
 
         if (!await userManager.IsInRoleAsync(user, role))
             await userManager.AddToRoleAsync(user, role);

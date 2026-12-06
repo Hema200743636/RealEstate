@@ -37,6 +37,7 @@ public class FloorsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(FloorFormViewModel model, CancellationToken ct)
     {
+        await CheckFloorAsync(model, ct);
         if (!ModelState.IsValid)
         {
             model.Buildings = await BuildingListAsync(ct);
@@ -68,6 +69,7 @@ public class FloorsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(FloorFormViewModel model, CancellationToken ct)
     {
+        await CheckFloorAsync(model, ct);
         if (!ModelState.IsValid)
         {
             model.Buildings = await BuildingListAsync(ct);
@@ -83,6 +85,22 @@ public class FloorsController : Controller
         await _db.SaveChangesAsync(ct);
         TempData["Success"] = Strings.Get("Floor updated.");
         return RedirectToAction(nameof(Index), new { buildingId = model.BuildingId });
+    }
+
+    /// <summary>A floor number and a floor name each have to be unique inside their building.</summary>
+    private async Task CheckFloorAsync(FloorFormViewModel model, CancellationToken ct)
+    {
+        if (await _db.Floors.AsNoTracking()
+                .AnyAsync(f => f.BuildingId == model.BuildingId && f.Number == model.Number && f.Id != model.Id, ct))
+            ModelState.AddModelError(nameof(model.Number),
+                Strings.Get("This floor number already exists in this building."));
+
+        var name = (model.Name ?? string.Empty).Trim();
+        if (name.Length == 0) return;
+        if (await _db.Floors.AsNoTracking()
+                .AnyAsync(f => f.BuildingId == model.BuildingId && f.Name == name && f.Id != model.Id, ct))
+            ModelState.AddModelError(nameof(model.Name),
+                Strings.Get("A floor with this name already exists in this building."));
     }
 
     [HttpPost]

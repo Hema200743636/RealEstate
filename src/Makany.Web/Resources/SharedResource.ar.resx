@@ -2200,4 +2200,25 @@
   <data name="Address" xml:space="preserve">
     <value>العنوان</value>
   </data>
+  <data name="The price has to be greater than zero." xml:space="preserve">
+    <value>يجب أن يكون السعر أكبر من صفر.</value>
+  </data>
+  <data name="The area has to be greater than zero." xml:space="preserve">
+    <value>يجب أن تكون المساحة أكبر من صفر.</value>
+  </data>
+  <data name="This unit number is already used in this building." xml:space="preserve">
+    <value>رقم الوحدة هذا مستخدم بالفعل في هذا المبنى.</value>
+  </data>
+  <data name="A project with this name already exists." xml:space="preserve">
+    <value>يوجد مشروع بهذا الاسم بالفعل.</value>
+  </data>
+  <data name="A building with this name already exists in this project." xml:space="preserve">
+    <value>يوجد مبنى بهذا الاسم بالفعل في هذا المشروع.</value>
+  </data>
+  <data name="This floor number already exists in this building." xml:space="preserve">
+    <value>رقم الطابق هذا موجود بالفعل في هذا المبنى.</value>
+  </data>
+  <data name="A floor with this name already exists in this building." xml:space="preserve">
+    <value>يوجد طابق بهذا الاسم بالفعل في هذا المبنى.</value>
+  </data>
 </root>

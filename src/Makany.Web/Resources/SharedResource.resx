@@ -2200,4 +2200,25 @@
   <data name="Address" xml:space="preserve">
     <value>Address</value>
   </data>
+  <data name="The price has to be greater than zero." xml:space="preserve">
+    <value>The price has to be greater than zero.</value>
+  </data>
+  <data name="The area has to be greater than zero." xml:space="preserve">
+    <value>The area has to be greater than zero.</value>
+  </data>
+  <data name="This unit number is already used in this building." xml:space="preserve">
+    <value>This unit number is already used in this building.</value>
+  </data>
+  <data name="A project with this name already exists." xml:space="preserve">
+    <value>A project with this name already exists.</value>
+  </data>
+  <data name="A building with this name already exists in this project." xml:space="preserve">
+    <value>A building with this name already exists in this project.</value>
+  </data>
+  <data name="This floor number already exists in this building." xml:space="preserve">
+    <value>This floor number already exists in this building.</value>
+  </data>
+  <data name="A floor with this name already exists in this building." xml:space="preserve">
+    <value>A floor with this name already exists in this building.</value>
+  </data>
 </root>

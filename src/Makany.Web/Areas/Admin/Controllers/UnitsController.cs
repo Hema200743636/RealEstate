@@ -57,6 +57,7 @@ public class UnitsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(UnitFormViewModel model, CancellationToken ct)
     {
+        await ValidateUnitAsync(model, existing: null, ct);
         if (!ModelState.IsValid)
         {
             model.Floors = await FloorListAsync(ct);
@@ -109,14 +110,15 @@ public class UnitsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(UnitFormViewModel model, CancellationToken ct)
     {
+        var unit = await _db.Units.FirstOrDefaultAsync(u => u.Id == model.Id, ct);
+        if (unit is null) return NotFound();
+
+        await ValidateUnitAsync(model, unit, ct);
         if (!ModelState.IsValid)
         {
             model.Floors = await FloorListAsync(ct);
             return View(model);
         }
-
-        var unit = await _db.Units.FirstOrDefaultAsync(u => u.Id == model.Id, ct);
-        if (unit is null) return NotFound();
 
         unit.FloorId = model.FloorId;
         unit.UnitNumber = model.UnitNumber.Trim();
@@ -146,6 +148,45 @@ public class UnitsController : Controller
         await _db.SaveChangesAsync(ct);
         TempData["Success"] = Strings.Get("Unit deleted.");
         return RedirectToAction(nameof(Index));
+    }
+
+    /// <summary>
+    /// Unit rules the form itself cannot express: a unit has to cost something and cover some
+    /// ground, and its number has to be unique inside its building. Checked here rather than with
+    /// a database index, so a duplicate already in the data cannot block a deploy.
+    /// </summary>
+    private async Task ValidateUnitAsync(UnitFormViewModel model, Unit? existing, CancellationToken ct)
+    {
+        if (model.Price <= 0)
+            ModelState.AddModelError(nameof(model.Price), Strings.Get("The price has to be greater than zero."));
+
+        if (model.Area <= 0)
+            ModelState.AddModelError(nameof(model.Area), Strings.Get("The area has to be greater than zero."));
+
+        var number = (model.UnitNumber ?? string.Empty).Trim();
+        if (number.Length == 0) return; // [Required] already reports an empty number.
+
+        // A unit that keeps its own number on its own floor is not a duplicate of itself.
+        if (existing is not null && existing.FloorId == model.FloorId &&
+            string.Equals(existing.UnitNumber, number, StringComparison.OrdinalIgnoreCase))
+            return;
+
+        var buildingId = await _db.Floors.AsNoTracking()
+            .Where(f => f.Id == model.FloorId)
+            .Select(f => (int?)f.BuildingId)
+            .FirstOrDefaultAsync(ct);
+        if (buildingId is null) return; // Unknown floor: the model binding already reports it.
+
+        // Unique per building, not per project: "Apartment A001" identifies a unit inside one
+        // building, and separate buildings in the same project may each have their own A001.
+        var taken = await _db.Units.AsNoTracking().AnyAsync(u =>
+            u.Floor!.BuildingId == buildingId.Value &&
+            u.UnitNumber == number &&
+            (existing == null || u.Id != existing.Id), ct);
+
+        if (taken)
+            ModelState.AddModelError(nameof(model.UnitNumber),
+                Strings.Get("This unit number is already used in this building."));
     }
 
     private async Task<List<SelectListItem>> FloorListAsync(CancellationToken ct) =>
