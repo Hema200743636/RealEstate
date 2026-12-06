@@ -66,7 +66,13 @@
                             <div class="cell-sub">@(visit.Unit is null ? L["General visit"].Value : $"{visit.Unit.UnitType.Label()} {visit.Unit.UnitNumber}")</div>
                         </td>
                         <td>@(visit.Lead?.AssignedAgent?.FullName ?? visit.AssignedAgent?.FullName ?? L["Unassigned"].Value)</td>
-                        <td><span class="@Ui.StatusClass(visit.Status)">@visit.Status.Label()</span></td>
+                        <td>
+                            <span class="@Ui.StatusClass(visit.Status)">@visit.Status.Label()</span>
+                            @if (visit.Status == VisitStatus.Cancelled && !string.IsNullOrWhiteSpace(visit.CancelReason))
+                            {
+                                <div class="cell-sub">@L["Reason"]: @visit.CancelReason</div>
+                            }
+                        </td>
                         <td class="actions">
                             <form asp-action="UpdateStatus" method="post" class="row" style="justify-content:flex-end">
                                 @Html.AntiForgeryToken()
@@ -77,6 +83,7 @@
                                         <option value="@status" selected="@(visit.Status == status)">@status.Label()</option>
                                     }
                                 </select>
+                                <input name="Reason" maxlength="300" class="form-control cancel-reason" style="width:180px" placeholder="@L["Reason for cancelling (required)"]" hidden />
                                 <button type="submit" class="btn btn-outline btn-sm">@L["Save"]</button>
                             </form>
                         </td>
@@ -87,3 +94,22 @@
         </div>
     }
 </div>
+
+@section Scripts {
+    <script>
+        (function () {
+            document.querySelectorAll('form[action$="/UpdateStatus"], form[action*="UpdateStatus"]').forEach(function (form) {
+                var select = form.querySelector('select[name=Status]');
+                var reason = form.querySelector('.cancel-reason');
+                if (!select || !reason) return;
+                function sync() {
+                    var cancelled = select.value === 'Cancelled';
+                    reason.hidden = !cancelled;
+                    reason.required = cancelled;
+                }
+                select.addEventListener('change', sync);
+                sync();
+            });
+        })();
+    </script>
+}

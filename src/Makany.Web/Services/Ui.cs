@@ -67,6 +67,7 @@ public static class Ui
             "Linked to a customer account" => "Linked to a customer account",
             "Lead deleted" => "Lead deleted",
             "Visit cancelled by the customer" => "Visit cancelled by the customer",
+            "Follow-up marked done" => "Follow-up marked done",
             _ => null
         };
         if (known is not null) return Strings.Get(known);
@@ -79,11 +80,22 @@ public static class Ui
         var to = StatusChangedTo.Match(title);
         if (to.Success) return Strings.Format("Status changed to {0}", Strings.Get(to.Groups[1].Value.Trim()));
 
+        var created = LeadCreatedFrom.Match(title);
+        if (created.Success)
+        {
+            var src = created.Groups[1].Value.Trim();
+            var label = Enum.TryParse<Makany.Domain.Enums.LeadSource>(src, out var parsed) ? parsed.Label() : Strings.Get(src);
+            return Strings.Format("Lead created from {0}", label);
+        }
+
         var follow = FollowUpLogged.Match(title);
         if (follow.Success) return Strings.Format("{0} follow-up logged", Strings.Get(follow.Groups[1].Value.Trim()));
 
         return title;
     }
+
+    private static readonly System.Text.RegularExpressions.Regex LeadCreatedFrom =
+        new(@"^Lead created from (.+)$", System.Text.RegularExpressions.RegexOptions.Compiled);
 
     private static readonly System.Text.RegularExpressions.Regex InterestInUnit =
         new(@"^Showed interest in unit (.+)\.$", System.Text.RegularExpressions.RegexOptions.Compiled);

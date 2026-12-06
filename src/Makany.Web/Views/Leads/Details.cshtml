@@ -104,7 +104,7 @@
             {
                 <div class="table-wrap">
                     <table class="table">
-                        <thead><tr><th>@L["Type"]</th><th>@L["Date"]</th><th>@L["Notes"]</th><th>@L["Next"]</th></tr></thead>
+                        <thead><tr><th>@L["Type"]</th><th>@L["Date"]</th><th>@L["Notes"]</th><th>@L["Next"]</th><th></th></tr></thead>
                         <tbody>
                         @foreach (var followUp in Model.FollowUps)
                         {
@@ -120,6 +120,17 @@
                                     else
                                     {
                                         <span class="badge @(followUp.NextFollowUpDate < today ? "badge-danger" : "badge-info")">@Ui.DayLabel(followUp.NextFollowUpDate.Value)</span>
+                                    }
+                                </td>
+                                <td class="actions">
+                                    @if (followUp.NextFollowUpDate is not null)
+                                    {
+                                        <form asp-action="CompleteFollowUp" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@followUp.Id" />
+                                            <input type="hidden" name="returnTo" value="lead" />
+                                            <button type="submit" class="btn btn-outline btn-sm">@L["Mark done"]</button>
+                                        </form>
                                     }
                                 </td>
                             </tr>
@@ -226,7 +237,7 @@
                     </div>
                     <div>
                         <label>@L["Date"]</label>
-                        <input type="date" name="DueDate" value="@(today.ToString("yyyy-MM-dd"))" class="form-control" />
+                        <input type="date" name="DueDate" value="@(today.ToString("yyyy-MM-dd"))" class="form-control" required />
                     </div>
                 </div>
                 <div>

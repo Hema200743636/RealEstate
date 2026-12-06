@@ -44,6 +44,14 @@ public class LeadsController : Controller
                 _db.Roles.Any(r => r.Id == ur.RoleId && r.Name == Roles.Sales)))
             .ToDictionaryAsync(u => u.Id, u => u.FullName, ct);
 
+        var pageIds = page.Select(l => l.Id).ToList();
+        var lastActivity = (await _db.LeadActivities.AsNoTracking()
+                .Where(a => pageIds.Contains(a.LeadId))
+                .GroupBy(a => a.LeadId)
+                .Select(g => new { LeadId = g.Key, At = g.Max(a => a.CreatedAt) })
+                .ToListAsync(ct))
+            .ToDictionary(x => x.LeadId, x => x.At);
+
         var vm = new LeadListViewModel
         {
             Filter = filter,
@@ -69,6 +77,7 @@ public class LeadsController : Controller
                     NextFollowUp = l.FollowUps.Where(f => f.NextFollowUpDate != null)
                         .OrderBy(f => f.NextFollowUpDate).Select(f => f.NextFollowUpDate).FirstOrDefault(),
                     CreatedAt = l.CreatedAt,
+                    LastActivityAt = lastActivity.TryGetValue(l.Id, out var lastAt) ? lastAt : l.CreatedAt,
                     IsOverdue = l.FollowUps.Any(f => f.NextFollowUpDate < DateOnly.FromDateTime(DateTime.Now))
                 }).ToList(),
                 page.TotalCount, page.Page, page.PageSize)
@@ -200,6 +209,22 @@ public class LeadsController : Controller
         var userId = _users.GetUserId(User)!;
         if (!await _leads.CanAccessAsync(input.LeadId, userId, IsManagement, ct)) return Forbid();
 
+        if (input.DueDate is null)
+        {
+            TempData["Error"] = Strings.Get("Choose the follow-up date.");
+            return RedirectToAction(nameof(Details), new { id = input.LeadId });
+        }
+        if (string.IsNullOrWhiteSpace(input.Notes))
+        {
+            TempData["Error"] = Strings.Get("Write what was discussed.");
+            return RedirectToAction(nameof(Details), new { id = input.LeadId });
+        }
+        if (!ModelState.IsValid)
+        {
+            TempData["Error"] = Strings.Get("The follow-up could not be saved. Check the date and notes.");
+            return RedirectToAction(nameof(Details), new { id = input.LeadId });
+        }
+
         var user = await _users.GetUserAsync(User);
         var result = await _leads.AddFollowUpAsync(input, userId, user?.FullName ?? "Staff", ct);
         TempData[result.Succeeded ? "Success" : "Error"] = result.Succeeded ? Strings.Get("Follow-up logged.") : result.Error;
@@ -213,9 +238,15 @@ public class LeadsController : Controller
         var userId = _users.GetUserId(User)!;
         if (!await _leads.CanAccessAsync(leadId, userId, IsManagement, ct)) return Forbid();
 
+        if (string.IsNullOrWhiteSpace(note))
+        {
+            TempData["Error"] = Strings.Get("Write a note first.");
+            return RedirectToAction(nameof(Details), new { id = leadId });
+        }
+
         var user = await _users.GetUserAsync(User);
         var result = await _leads.AddNoteAsync(leadId, note, userId, user?.FullName ?? "Staff", ct);
-        TempData[result.Succeeded ? "Success" : "Error"] = result.Succeeded ? Strings.Get("Note added.") : result.Error;
+        TempData[result.Succeeded ? "Success" : "Error"] = result.Succeeded ? Strings.Get("Note added.") : Strings.Get(result.Error ?? string.Empty);
         return RedirectToAction(nameof(Details), new { id = leadId });
     }
 
@@ -228,6 +259,46 @@ public class LeadsController : Controller
         await _leads.SoftDeleteAsync(id, user?.Id, user?.FullName ?? "Manager", ct);
         TempData["Success"] = Strings.Get("Lead deleted. The history is kept.");
         return RedirectToAction(nameof(Index));
+    }
+
+    /// <summary>Marks a follow-up done: it leaves the Overdue / Today / Upcoming buckets and the timeline records it.</summary>
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CompleteFollowUp(int id, string? returnTo, CancellationToken ct)
+    {
+        var followUp = await _db.FollowUps.FirstOrDefaultAsync(f => f.Id == id, ct);
+        if (followUp is null) return NotFound();
+
+        var userId = _users.GetUserId(User)!;
+        if (!await _leads.CanAccessAsync(followUp.LeadId, userId, IsManagement, ct)) return Forbid();
+
+        if (followUp.NextFollowUpDate is null && followUp.IsCompleted)
+        {
+            TempData["Error"] = Strings.Get("This follow-up is already done.");
+        }
+        else
+        {
+            var user = await _users.GetUserAsync(User);
+            followUp.IsCompleted = true;
+            followUp.CompletedAt = DateTime.UtcNow;
+            followUp.NextFollowUpDate = null;
+            _db.LeadActivities.Add(new LeadActivity
+            {
+                LeadId = followUp.LeadId,
+                Type = LeadActivityType.FollowUp,
+                Title = "Follow-up marked done",
+                Description = followUp.Notes,
+                CreatedAt = DateTime.UtcNow,
+                CreatedById = userId,
+                CreatedByName = user?.FullName ?? "Staff"
+            });
+            await _db.SaveChangesAsync(ct);
+            TempData["Success"] = Strings.Get("Follow-up marked done.");
+        }
+
+        return returnTo == "lead"
+            ? RedirectToAction(nameof(Details), new { id = followUp.LeadId })
+            : RedirectToAction(nameof(MyFollowUps));
     }
 
     /// <summary>FR-38: today's and overdue follow-ups for the signed-in agent.</summary>

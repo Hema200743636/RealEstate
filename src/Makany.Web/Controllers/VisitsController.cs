@@ -120,8 +120,14 @@ public class VisitsController : Controller
         if (!await _visits.CanManageAsync(input.VisitId, userId, privileged, ct))
             return Forbid();
 
+        if (input.Status == VisitStatus.Cancelled && string.IsNullOrWhiteSpace(input.Reason))
+        {
+            TempData["Error"] = Strings.Get("Write the reason for cancelling this visit.");
+            return RedirectToAction(nameof(Manage));
+        }
+
         var user = await _users.GetUserAsync(User);
-        var result = await _visits.UpdateStatusAsync(input.VisitId, input.Status, input.Reason, userId,
+        var result = await _visits.UpdateStatusAsync(input.VisitId, input.Status, input.Reason?.Trim(), userId,
             user?.FullName ?? "Staff", ct);
 
         TempData[result.Succeeded ? "Success" : "Error"] = result.Succeeded ? Strings.Format("Visit marked {0}.", input.Status.Label()) : result.Error;

@@ -152,6 +152,7 @@ small, .small { font-size: .82rem; }
 .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.grid-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .grid-sidebar { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
 .stack { display: flex; flex-direction: column; gap: 14px; }
 .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
@@ -348,7 +349,7 @@ table.table { width: 100%; border-collapse: separate; border-spacing: 0; font-si
 .auth-card .demo code { color: var(--primary-dark); font-size: .78rem; }
 
 @media (max-width: 1100px) {
-  .grid-5, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-6, .grid-5, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-sidebar, .grid-2 { grid-template-columns: minmax(0, 1fr); }
   .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -366,7 +367,7 @@ table.table { width: 100%; border-collapse: separate; border-spacing: 0; font-si
   .sidebar-footer .mt-1 { margin-top: 0; }
   .sidebar-footer .sidebar-signout { width: auto; padding: 8px 12px; }
   .content, .topbar { padding-left: 16px; padding-right: 16px; }
-  .grid-5, .grid-4, .grid-3, .grid-2, .grid-sidebar, .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .grid-6, .grid-5, .grid-4, .grid-3, .grid-2, .grid-sidebar, .form-grid { grid-template-columns: minmax(0, 1fr); }
   .filters-search { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Two columns is all a filter row can hold here, so the submit row spans both. */
   .filters-search .actions { grid-column: 1 / -1; }

@@ -107,7 +107,7 @@
         <div class="table-wrap">
             <table class="table">
                 <thead>
-                    <tr><th>@L["Lead"]</th><th>@L["Source"]</th><th>@L["Interested in"]</th><th>@L["Agent"]</th><th>@L["Next follow-up"]</th><th>@L["Status"]</th><th class="actions"></th></tr>
+                    <tr><th>@L["Lead"]</th><th>@L["Source"]</th><th>@L["Interested in"]</th><th>@L["Agent"]</th><th>@L["Next follow-up"]</th><th>@L["Last activity"]</th><th>@L["Status"]</th><th class="actions"></th></tr>
                 </thead>
                 <tbody>
                 @foreach (var lead in Model.Results)
@@ -130,6 +130,7 @@
                                 <span class="badge @(lead.IsOverdue ? "badge-danger" : "badge-info")">@Ui.DayLabel(lead.NextFollowUp.Value)</span>
                             }
                         </td>
+                        <td class="cell-sub">@(lead.LastActivityAt is null ? "-" : lead.LastActivityAt.Value.ToLocalTime().ToString("dd MMM yyyy HH:mm"))</td>
                         <td><span class="@Ui.StatusClass(lead.Status)">@lead.Status.Label()</span></td>
                         <td class="actions">
                             <a class="btn btn-outline btn-sm" asp-action="Details" asp-route-id="@lead.Id">@L["Open"]</a>

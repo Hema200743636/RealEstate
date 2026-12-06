@@ -96,6 +96,12 @@ public class AccountController : Controller
             return View(model);
         }
 
+        if (await _users.FindByEmailAsync(model.Email.Trim()) is not null)
+        {
+            ModelState.AddModelError(nameof(model.Email), Strings.Get("An account with this email already exists."));
+            return View(model);
+        }
+
         var user = new ApplicationUser
         {
             UserName = model.Email.Trim(),
@@ -120,13 +126,12 @@ public class AccountController : Controller
 
         if (!result.Succeeded)
         {
-            foreach (var error in result.Errors)
-            {
-                var text = error.Code is "DuplicateUserName" or "DuplicateEmail"
-                    ? Strings.Get("An account with this email already exists.")
-                    : error.Description;
+            foreach (var text in result.Errors
+                         .Select(e => e.Code is "DuplicateUserName" or "DuplicateEmail"
+                             ? Strings.Get("An account with this email already exists.")
+                             : e.Description)
+                         .Distinct())
                 ModelState.AddModelError(string.Empty, text);
-            }
             return View(model);
         }
 
@@ -296,6 +301,7 @@ public class AccountController : Controller
             return View(model);
         }
 
+        await _signIn.RefreshSignInAsync(user);
         TempData["Success"] = Strings.Get("Profile updated.");
         return RedirectToAction(nameof(Profile));
     }

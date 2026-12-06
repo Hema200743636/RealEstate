@@ -116,6 +116,7 @@ public class DashboardService : IDashboardService
 
         var openLeads = myLeads.Count(l => l.Status is not (LeadStatus.Won or LeadStatus.Lost));
         var won = myLeads.Count(l => l.Status == LeadStatus.Won);
+        var lost = myLeads.Count(l => l.Status == LeadStatus.Lost);
 
         return new SalesDashboardViewModel
         {
@@ -132,11 +133,12 @@ public class DashboardService : IDashboardService
             {
                 new() { Label = Strings.Get("Open leads"), Value = openLeads.ToString(), Hint = Strings.Get("New, contacted, visit, negotiation"), Url = "/Leads", Tone = "primary" },
                 new() { Label = Strings.Get("Won"), Value = won.ToString(), Hint = Strings.Get("Closed deals in range"), Tone = "success" },
-                new() { Label = Strings.Get("Upcoming visits"), Value = visits.Count.ToString(), Hint = Strings.Get("Pending or confirmed"), Url = "/Visits/Manage", Tone = "info" },
+                new() { Label = Strings.Get("Lost"), Value = lost.ToString(), Hint = Strings.Get("Lost leads in range"), Tone = "danger" },
+                new() { Label = Strings.Get("Upcoming visits"), Value = visits.Count.ToString(), Hint = Strings.Get("From today, any date (not filtered by the range)"), Url = "/Visits/Manage", Tone = "info" },
                 new() { Label = Strings.Get("Follow-ups today"), Value = followUps.Count(f => f.NextFollowUpDate == today).ToString(),
                         Hint = Strings.Format("{0} overdue", followUps.Count(f => f.NextFollowUpDate < today)), Url = "/Leads/MyFollowUps", Tone = "warning" },
                 new() { Label = Strings.Get("Customer rating"), Value = ratingAverage?.ToString("0.0") ?? "-",
-                        Hint = ratingCount == 0 ? Strings.Get("No ratings yet") : Strings.Format("{0} rating(s)", ratingCount), Tone = "dark" }
+                        Hint = ratingCount == 0 ? Strings.Get("No ratings yet") : Strings.Format("{0} rating(s), all time", ratingCount), Tone = "dark" }
             }
         };
     }

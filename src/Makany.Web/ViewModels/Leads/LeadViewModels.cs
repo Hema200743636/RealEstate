@@ -30,6 +30,7 @@ public class LeadRowViewModel
     public string InterestedUnits { get; set; } = string.Empty;
     public DateOnly? NextFollowUp { get; set; }
     public DateTime CreatedAt { get; set; }
+    public DateTime? LastActivityAt { get; set; }
     public bool IsOverdue { get; set; }
 }
 
@@ -99,7 +100,7 @@ public class FollowUpInputViewModel
     public FollowUpType Type { get; set; } = FollowUpType.Call;
 
     [Required(ErrorMessage = "The {0} field is required."), Display(Name = "Date")]
-    public DateOnly DueDate { get; set; } = DateOnly.FromDateTime(DateTime.UtcNow);
+    public DateOnly? DueDate { get; set; }
 
     [Required(ErrorMessage = "The {0} field is required."), StringLength(2000), Display(Name = "Notes")]
     public string Notes { get; set; } = string.Empty;

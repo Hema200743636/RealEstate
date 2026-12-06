@@ -251,11 +251,11 @@ public class LeadService : ILeadService
         {
             LeadId = lead.Id,
             Type = input.Type,
-            DueDate = input.DueDate,
+            DueDate = input.DueDate!.Value,
             Notes = input.Notes.Trim(),
             NextFollowUpDate = input.NextFollowUpDate,
-            IsCompleted = input.DueDate <= DateOnly.FromDateTime(DateTime.UtcNow),
-            CompletedAt = input.DueDate <= DateOnly.FromDateTime(DateTime.UtcNow) ? DateTime.UtcNow : null,
+            IsCompleted = input.DueDate.Value <= DateOnly.FromDateTime(DateTime.UtcNow),
+            CompletedAt = input.DueDate.Value <= DateOnly.FromDateTime(DateTime.UtcNow) ? DateTime.UtcNow : null,
             CreatedById = actorId
         });
 

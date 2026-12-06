@@ -45,6 +45,11 @@
                             <td class="cell-sub" style="max-width:320px">@followUp.Notes</td>
                             <td>@Ui.DayLabel(followUp.NextFollowUpDate!.Value)</td>
                             <td class="actions">
+                                <form asp-action="CompleteFollowUp" method="post" style="display:inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@followUp.Id" />
+                                    <button type="submit" class="btn btn-primary btn-sm">@L["Mark done"]</button>
+                                </form>
                                 <a class="btn btn-outline btn-sm" asp-action="Details" asp-route-id="@followUp.LeadId">@L["Open lead"]</a>
                             </td>
                         </tr>

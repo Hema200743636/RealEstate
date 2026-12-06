@@ -2236,4 +2236,52 @@
   <data name="Choose a unit" xml:space="preserve">
     <value>Choose a unit</value>
   </data>
+  <data name="Lead #{0} · created {1}" xml:space="preserve">
+    <value>Lead #{0} · created {1}</value>
+  </data>
+  <data name="Lead created from {0}" xml:space="preserve">
+    <value>Lead created from {0}</value>
+  </data>
+  <data name="Write a note first." xml:space="preserve">
+    <value>Write a note first.</value>
+  </data>
+  <data name="Choose the follow-up date." xml:space="preserve">
+    <value>Choose the follow-up date.</value>
+  </data>
+  <data name="Write what was discussed." xml:space="preserve">
+    <value>Write what was discussed.</value>
+  </data>
+  <data name="The follow-up could not be saved. Check the date and notes." xml:space="preserve">
+    <value>The follow-up could not be saved. Check the date and notes.</value>
+  </data>
+  <data name="This follow-up is already done." xml:space="preserve">
+    <value>This follow-up is already done.</value>
+  </data>
+  <data name="Follow-up marked done." xml:space="preserve">
+    <value>Follow-up marked done.</value>
+  </data>
+  <data name="Follow-up marked done" xml:space="preserve">
+    <value>Follow-up marked done</value>
+  </data>
+  <data name="Mark done" xml:space="preserve">
+    <value>Mark done</value>
+  </data>
+  <data name="Write the reason for cancelling this visit." xml:space="preserve">
+    <value>Write the reason for cancelling this visit.</value>
+  </data>
+  <data name="Reason for cancelling (required)" xml:space="preserve">
+    <value>Reason for cancelling (required)</value>
+  </data>
+  <data name="Last activity" xml:space="preserve">
+    <value>Last activity</value>
+  </data>
+  <data name="Lost leads in range" xml:space="preserve">
+    <value>Lost leads in range</value>
+  </data>
+  <data name="From today, any date (not filtered by the range)" xml:space="preserve">
+    <value>From today, any date (not filtered by the range)</value>
+  </data>
+  <data name="{0} rating(s), all time" xml:space="preserve">
+    <value>{0} rating(s), all time</value>
+  </data>
 </root>
