@@ -27,7 +27,9 @@ public class HomeController : Controller
     public async Task<IActionResult> Index(CancellationToken ct = default)
     {
         // C-02: a real customer home page with shortcuts and the counts the customer already has.
-        if (User.IsInRole(Roles.Customer))
+        // IsCustomer() is the same test the CustomerOnly policy uses, so the redirect cannot send
+        // an account to a page its own policy then refuses.
+        if (User.IsCustomer())
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty;
             var today = DateOnly.FromDateTime(DateTime.Now);

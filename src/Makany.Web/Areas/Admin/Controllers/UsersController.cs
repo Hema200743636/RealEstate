@@ -187,8 +187,10 @@ public class UsersController : Controller
             return View(model);
         }
 
+        // The role chosen on the form becomes the account's only role, so saving reconciles an
+        // account that arrived holding more than one role instead of leaving the extra one behind.
         var currentRoles = await _users.GetRolesAsync(user);
-        if (!currentRoles.Contains(model.Role))
+        if (currentRoles.Count != 1 || currentRoles[0] != model.Role)
         {
             await _users.RemoveFromRolesAsync(user, currentRoles);
             await _users.AddToRoleAsync(user, model.Role);
