@@ -68,7 +68,7 @@ public class UnitsController : Controller
         vm.Locations = await _search.GetLocationsAsync(ct);
         vm.FavoriteUnitIds = favorites;
         vm.CompareIds = compareIds;
-        vm.CanFavorite = User.IsInRole(Roles.Customer);
+        vm.CanFavorite = User.IsCustomer();
 
         return View(vm);
     }
@@ -96,8 +96,8 @@ public class UnitsController : Controller
                             ?? media.FirstOrDefault(m => m.MediaType == MediaType.Image)?.Url,
             IsFavorite = favorites.Contains(unit.Id),
             IsCompared = _compare.Contains(unit.Id),
-            CanFavorite = User.IsInRole(Roles.Customer),
-            CanBookVisit = User.IsInRole(Roles.Customer) && unit.Status == UnitStatus.Available,
+            CanFavorite = User.IsCustomer(),
+            CanBookVisit = User.IsCustomer() && unit.Status == UnitStatus.Available,
             SimilarUnits = (await _search.GetSimilarAsync(unit, 3, ct)).Select(u => u.ToCard(favorites)).ToList()
         };
 
@@ -132,7 +132,7 @@ public class UnitsController : Controller
         ModelState.TryGetValue(key, out var entry) && entry!.Errors.Count > 0;
 
     /// <summary>FR-22: side-by-side comparison of 2 to 4 units. Customer-only (role matrix).</summary>
-    [Authorize(Roles = Roles.Customer)]
+    [Authorize(Policy = Policies.CustomerOnly)]
     public async Task<IActionResult> Compare(CancellationToken ct)
     {
         var ids = _compare.Get();
@@ -154,7 +154,7 @@ public class UnitsController : Controller
     }
 
     [HttpPost]
-    [Authorize(Roles = Roles.Customer)]
+    [Authorize(Policy = Policies.CustomerOnly)]
     [ValidateAntiForgeryToken]
     public IActionResult AddToCompare(int id, string? returnUrl = null)
     {
@@ -174,7 +174,7 @@ public class UnitsController : Controller
     }
 
     [HttpPost]
-    [Authorize(Roles = Roles.Customer)]
+    [Authorize(Policy = Policies.CustomerOnly)]
     [ValidateAntiForgeryToken]
     public IActionResult RemoveFromCompare(int id, string? returnUrl = null)
     {
@@ -184,7 +184,7 @@ public class UnitsController : Controller
 
     /// <summary>FR-25 / BR-10: showing interest creates or updates the customer's lead.</summary>
     [HttpPost]
-    [Authorize(Roles = Roles.Customer)]
+    [Authorize(Policy = Policies.CustomerOnly)]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Interest(int id, string? returnUrl = null, CancellationToken ct = default)
     {
@@ -236,7 +236,7 @@ public class UnitsController : Controller
 
     private async Task<HashSet<int>> FavoriteIdsAsync()
     {
-        if (!User.IsInRole(Roles.Customer)) return new HashSet<int>();
+        if (!User.IsCustomer()) return new HashSet<int>();
         var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
         if (string.IsNullOrEmpty(userId)) return new HashSet<int>();
 

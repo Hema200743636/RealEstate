@@ -1,4 +1,4 @@
-@inject INotificationService Notifications
+﻿@inject INotificationService Notifications
 @inject CompareList Compare
 @{
     var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -15,10 +15,11 @@
     string ActiveAt(string exact, params string[] prefixes) =>
         current.Equals(exact, StringComparison.OrdinalIgnoreCase) ||
         prefixes.Any(p => current.StartsWith(p, StringComparison.OrdinalIgnoreCase)) ? "active" : "";
-    var isCustomer = User.IsInRole(Roles.Customer);
-    var isSales = User.IsInRole(Roles.Sales);
-    var isManager = User.IsInRole(Roles.Manager);
     var isAdmin = User.IsInRole(Roles.Admin);
+    // AD-01: an admin session gets the Administration section only, never a customer or staff menu.
+    var isSales = !isAdmin && User.IsInRole(Roles.Sales);
+    var isManager = !isAdmin && User.IsInRole(Roles.Manager);
+    var isCustomer = User.IsCustomer();
     var compareCount = isCustomer ? Compare.Get().Count : 0;
     // Arabic is the only right-to-left language in this build: the whole document flips direction.
     var culture = System.Globalization.CultureInfo.CurrentUICulture;
@@ -111,32 +112,6 @@
                 }
                 @if (isAdmin)
                 {
-                    <div class="nav-section">@L["Workspace"]</div>
-                    <a class="nav-link @Active("/Dashboard/Sales")" asp-area="" asp-controller="Dashboard" asp-action="Sales">
-                        <svg class="icon"><use href="#i-grid" /></svg> @L["Sales dashboard"]
-                    </a>
-                    <a class="nav-link @ActiveNot("/Leads/MyFollowUps", "/Leads")" asp-area="" asp-controller="Leads" asp-action="Index">
-                        <svg class="icon"><use href="#i-users" /></svg> @L["Leads"]
-                    </a>
-                    <a class="nav-link @Active("/Leads/MyFollowUps")" asp-area="" asp-controller="Leads" asp-action="MyFollowUps">
-                        <svg class="icon"><use href="#i-clock" /></svg> @L["My follow-ups"]
-                    </a>
-                    <a class="nav-link @Active("/Visits/Manage")" asp-area="" asp-controller="Visits" asp-action="Manage">
-                        <svg class="icon"><use href="#i-calendar" /></svg> @L["Site visits"]
-                    </a>
-                    <div class="nav-section">@L["Management"]</div>
-                    <a class="nav-link @Active("/Dashboard/Manager")" asp-area="" asp-controller="Dashboard" asp-action="Manager">
-                        <svg class="icon"><use href="#i-chart" /></svg> @L["Manager dashboard"]
-                    </a>
-                    <a class="nav-link @Active("/Dashboard/Analytics")" asp-area="" asp-controller="Dashboard" asp-action="Analytics">
-                        <svg class="icon"><use href="#i-layers" /></svg> @L["Sales analytics"]
-                    </a>
-                    <a class="nav-link @Active("/Dashboard/LostAnalysis")" asp-area="" asp-controller="Dashboard" asp-action="LostAnalysis">
-                        <svg class="icon"><use href="#i-alert" /></svg> @L["Lost lead analysis"]
-                    </a>
-                    <a class="nav-link @Active("/Ratings/Overview")" asp-area="" asp-controller="Ratings" asp-action="Overview">
-                        <svg class="icon"><use href="#i-star" /></svg> @L["Agent ratings"]
-                    </a>
                     <div class="nav-section">@L["Administration"]</div>
                     <a class="nav-link @Active("/Admin/Home")" asp-area="Admin" asp-controller="Home" asp-action="Index">
                         <svg class="icon"><use href="#i-settings" /></svg> @L["Admin overview"]

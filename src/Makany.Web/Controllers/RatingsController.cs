@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -29,7 +29,7 @@ public class RatingsController : Controller
         _users = users;
     }
 
-    [Authorize(Roles = Roles.Customer)]
+    [Authorize(Policy = Policies.CustomerOnly)]
     public async Task<IActionResult> Index(CancellationToken ct)
     {
         var userId = _users.GetUserId(User);
@@ -41,7 +41,7 @@ public class RatingsController : Controller
         });
     }
 
-    [Authorize(Roles = Roles.Customer)]
+    [Authorize(Policy = Policies.CustomerOnly)]
     public async Task<IActionResult> Rate(int leadId, CancellationToken ct)
     {
         var userId = _users.GetUserId(User);
@@ -74,7 +74,7 @@ public class RatingsController : Controller
         });
     }
 
-    [Authorize(Roles = Roles.Customer)]
+    [Authorize(Policy = Policies.CustomerOnly)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Rate(RatingInputViewModel model, CancellationToken ct)

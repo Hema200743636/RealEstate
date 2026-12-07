@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -28,7 +28,7 @@ public class VisitsController : Controller
     }
 
     /// <summary>FR-34: a customer sees and cancels their own visits.</summary>
-    [Authorize(Roles = Roles.Customer)]
+    [Authorize(Policy = Policies.CustomerOnly)]
     public async Task<IActionResult> Index(CancellationToken ct)
     {
         var userId = _users.GetUserId(User);
@@ -44,7 +44,7 @@ public class VisitsController : Controller
     }
 
     /// <summary>FR-32: book a site visit by choosing a project, date and time.</summary>
-    [Authorize(Roles = Roles.Customer)]
+    [Authorize(Policy = Policies.CustomerOnly)]
     public async Task<IActionResult> Book(int? unitId, int? projectId, CancellationToken ct)
     {
         var vm = new VisitBookingViewModel();
@@ -57,7 +57,7 @@ public class VisitsController : Controller
         return View(vm);
     }
 
-    [Authorize(Roles = Roles.Customer)]
+    [Authorize(Policy = Policies.CustomerOnly)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Book(VisitBookingViewModel model, CancellationToken ct)
@@ -91,7 +91,7 @@ public class VisitsController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    [Authorize(Roles = Roles.Customer)]
+    [Authorize(Policy = Policies.CustomerOnly)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Cancel(int id, string? reason, CancellationToken ct)
@@ -149,7 +149,7 @@ public class VisitsController : Controller
     }
 
     /// <summary>Units of a project for the booking form (only available units, BR-07).</summary>
-    [Authorize(Roles = Roles.Customer)]
+    [Authorize(Policy = Policies.CustomerOnly)]
     public async Task<IActionResult> UnitsForProject(int projectId, CancellationToken ct)
     {
         var units = await _db.Units.AsNoTracking()

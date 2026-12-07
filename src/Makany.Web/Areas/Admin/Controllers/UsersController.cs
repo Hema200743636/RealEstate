@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -40,9 +40,9 @@ public class UsersController : Controller
         var rows = new List<UserRowViewModel>();
         foreach (var user in list)
         {
-            var roles = await _users.GetRolesAsync(user);
+            var roles = (await _users.GetRolesAsync(user)).ToList();
             var userRole = roles.FirstOrDefault() ?? string.Empty;
-            if (!string.IsNullOrEmpty(role) && userRole != role) continue;
+            if (!string.IsNullOrEmpty(role) && !roles.Contains(role)) continue;
 
             var ratings = await _db.AgentRatings.Where(r => r.AgentId == user.Id).Select(r => r.Stars).ToListAsync(ct);
             rows.Add(new UserRowViewModel
@@ -52,6 +52,7 @@ public class UsersController : Controller
                 Email = user.Email ?? string.Empty,
                 PhoneNumber = user.PhoneNumber ?? string.Empty,
                 Role = userRole,
+                Roles = roles,
                 IsActive = user.IsActive,
                 CreatedAt = user.CreatedAt,
                 LeadCount = await _db.Leads.CountAsync(l => l.AssignedAgentId == user.Id, ct),

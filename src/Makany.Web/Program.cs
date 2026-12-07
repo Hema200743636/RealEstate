@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.DataProtection;
@@ -137,7 +137,13 @@ builder.Services.AddAuthorization(options =>
     options.AddPolicy(Policies.AdminOnly, p => p.RequireRole(Roles.Admin));
     options.AddPolicy(Policies.Management, p => p.RequireRole(Roles.Admin, Roles.Manager));
     options.AddPolicy(Policies.Staff, p => p.RequireRole(Roles.Admin, Roles.Manager, Roles.Sales));
-    options.AddPolicy(Policies.CustomerOnly, p => p.RequireRole(Roles.Customer));
+    // Customer-only screens: a staff or admin session is refused even when the account also
+    // carries the customer role (AD-44, AD-45).
+    options.AddPolicy(Policies.CustomerOnly, p => p.RequireAssertion(context =>
+        context.User.IsInRole(Roles.Customer) &&
+        !context.User.IsInRole(Roles.Admin) &&
+        !context.User.IsInRole(Roles.Manager) &&
+        !context.User.IsInRole(Roles.Sales)));
 });
 
 var app = builder.Build();

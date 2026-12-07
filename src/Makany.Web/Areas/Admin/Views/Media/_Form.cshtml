@@ -36,6 +36,7 @@
     <div class="full">
         <label asp-for="File"></label>
         <input asp-for="File" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp,.gif,.svg,.mp4,.webm" />
+        <span asp-validation-for="File" class="field-error"></span>
         <div class="hint">@L["Up to 25 MB. Images, mp4/webm video, or floor plans."]</div>
     </div>
     <div>

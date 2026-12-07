@@ -2404,4 +2404,16 @@
   <data name="Reserved and sold units are shown greyed out and cannot be picked." xml:space="preserve">
     <value>الوحدات المحجوزة والمباعة تظهر باهتة ولا يمكن اختيارها.</value>
   </data>
+  <data name="Interest %" xml:space="preserve">
+    <value>الفائدة %</value>
+  </data>
+  <data name="Choose a file to upload." xml:space="preserve">
+    <value>اختر ملفًا لرفعه.</value>
+  </data>
+  <data name="The file is larger than 25 MB." xml:space="preserve">
+    <value>حجم الملف أكبر من 25 ميجابايت.</value>
+  </data>
+  <data name="Only images (jpg, png, webp, gif, svg) and videos (mp4, webm) are allowed." xml:space="preserve">
+    <value>يُسمح فقط بالصور (jpg, png, webp, gif, svg) والفيديو (mp4, webm).</value>
+  </data>
 </root>

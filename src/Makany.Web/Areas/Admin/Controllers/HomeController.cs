@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Makany.Data;
@@ -16,10 +16,14 @@ public class HomeController : Controller
 
     public async Task<IActionResult> Index(CancellationToken ct)
     {
+        // Counted the way the admin lists count them: a row whose parent is hidden does not count (AD-02).
         ViewBag.Projects = await _db.Projects.CountAsync(ct);
-        ViewBag.Buildings = await _db.Buildings.CountAsync(ct);
-        ViewBag.Floors = await _db.Floors.CountAsync(ct);
-        ViewBag.Units = await _db.Units.CountAsync(ct);
+        ViewBag.Buildings = await _db.Buildings.CountAsync(b => b.Project != null && !b.Project.IsDeleted, ct);
+        ViewBag.Floors = await _db.Floors.CountAsync(f => f.Building != null && !f.Building.IsDeleted
+            && f.Building.Project != null && !f.Building.Project.IsDeleted, ct);
+        ViewBag.Units = await _db.Units.CountAsync(u => u.Floor != null && !u.Floor.IsDeleted
+            && u.Floor.Building != null && !u.Floor.Building.IsDeleted
+            && u.Floor.Building.Project != null && !u.Floor.Building.Project.IsDeleted, ct);
         ViewBag.Users = await _db.Users.CountAsync(ct);
         ViewBag.Leads = await _db.Leads.CountAsync(ct);
         ViewBag.Media = await _db.UnitMedia.CountAsync(m =>

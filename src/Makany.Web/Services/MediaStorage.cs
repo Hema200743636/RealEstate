@@ -1,4 +1,4 @@
-namespace Makany.Web.Services;
+﻿namespace Makany.Web.Services;
 
 public interface IMediaStorage
 {
@@ -23,14 +23,14 @@ public class MediaStorage : IMediaStorage
     public async Task<(bool Ok, string? Url, string? Error)> SaveAsync(IFormFile file, string folder)
     {
         if (file is null || file.Length == 0)
-            return (false, null, "Choose a file to upload.");
+            return (false, null, Resources.Strings.Get("Choose a file to upload."));
 
         if (file.Length > MaxBytes)
-            return (false, null, "The file is larger than 25 MB.");
+            return (false, null, Resources.Strings.Get("The file is larger than 25 MB."));
 
         var extension = Path.GetExtension(file.FileName);
         if (string.IsNullOrWhiteSpace(extension) || !AllowedExtensions.Contains(extension))
-            return (false, null, "Only images (jpg, png, webp, gif, svg) and videos (mp4, webm) are allowed.");
+            return (false, null, Resources.Strings.Get("Only images (jpg, png, webp, gif, svg) and videos (mp4, webm) are allowed."));
 
         folder = string.IsNullOrWhiteSpace(folder) ? "misc" : folder.Trim().ToLowerInvariant();
         var relativeFolder = Path.Combine("uploads", folder);

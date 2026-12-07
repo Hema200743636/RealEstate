@@ -75,7 +75,7 @@
                                 <input type="hidden" name="direction" value="1" />
                                 <button type="submit" class="btn btn-ghost btn-sm">↓</button>
                             </form>
-                            @if (!item.IsCover)
+                            @if (!item.IsCover && item.MediaType == MediaType.Image)
                             {
                                 <form asp-action="SetCover" method="post" style="display:inline">
                                     @Html.AntiForgeryToken()

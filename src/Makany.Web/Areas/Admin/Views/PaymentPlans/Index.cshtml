@@ -1,4 +1,4 @@
-@model List<PaymentPlan>
+﻿@model List<PaymentPlan>
 @{
     ViewData["Title"] = L["Payment plans"];
     ViewData["Subtitle"] = L["Down payment, duration and frequency per unit."];
@@ -16,7 +16,7 @@
     </div>
     <div class="table-wrap">
         <table class="table">
-            <thead><tr><th>@L["Unit"]</th><th>@L["Plan"]</th><th class="num">@L["Down %"]</th><th class="num">@L["Years"]</th><th>@L["Frequency"]</th><th class="actions"></th></tr></thead>
+            <thead><tr><th>@L["Unit"]</th><th>@L["Plan"]</th><th class="num">@L["Down %"]</th><th class="num">@L["Years"]</th><th class="num">@L["Interest %"]</th><th>@L["Frequency"]</th><th class="actions"></th></tr></thead>
             <tbody>
             @foreach (var plan in Model)
             {
@@ -28,6 +28,7 @@
                     <td>@Ui.PlanLabel(plan.Name, plan.DownPaymentPercent, plan.Years)</td>
                     <td class="num">@plan.DownPaymentPercent.ToString("0.#")%</td>
                     <td class="num">@plan.Years</td>
+                    <td class="num">@plan.AnnualInterestRate.ToString("0.#")%</td>
                     <td>@plan.Frequency.Label()</td>
                     <td class="actions">
                         <a class="btn btn-outline btn-sm" asp-action="Edit" asp-route-id="@plan.Id">@L["Edit"]</a>

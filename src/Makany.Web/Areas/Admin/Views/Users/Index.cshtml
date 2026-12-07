@@ -1,4 +1,4 @@
-@model UserListViewModel
+﻿@model UserListViewModel
 @{
     ViewData["Title"] = L["Users"];
     ViewData["Subtitle"] = L["Admin, Manager, Sales and Customer accounts."];
@@ -45,9 +45,14 @@
                             </div>
                         </div>
                     </td>
-                    <td><span class="chip">@L[user.Role]</span></td>
+                    <td>
+                        @foreach (var role in user.Roles.Any() ? user.Roles : new List<string> { user.Role })
+                        {
+                            <span class="chip">@L[role]</span>
+                        }
+                    </td>
                     <td class="cell-sub">@user.PhoneNumber</td>
-                    <td class="num">@(user.Role == Roles.Sales ? user.LeadCount.ToString() : "—")</td>
+                    <td class="num">@(user.Roles.Contains(Roles.Sales) ? user.LeadCount.ToString() : "—")</td>
                     <td class="num">@(user.AverageRating.HasValue ? user.AverageRating.Value.ToString("0.0") + " ★" : "—")</td>
                     <td><span class="@(user.IsActive ? "badge badge-success" : "badge badge-muted")">@(user.IsActive ? L["Active"] : L["Inactive"])</span></td>
                     <td class="actions">

@@ -1,4 +1,4 @@
-@model UnitDetailsViewModel
+﻿@model UnitDetailsViewModel
 @{
     ViewData["Title"] = $"{Model.Unit.UnitType.Label()} {Model.Unit.UnitNumber}";
     ViewData["Subtitle"] = $"{Model.ProjectName} · {Model.Location} · {Model.BuildingName} · {Model.FloorName}";
@@ -51,7 +51,7 @@
                             </button>
                         </form>
                     }
-                    @if (User.IsInRole(Roles.Customer))
+                    @if (User.IsCustomer())
                     {
                         <form asp-controller="Units" asp-action="AddToCompare" method="post">
                             @Html.AntiForgeryToken()
@@ -78,7 +78,7 @@
                 ? Model.Unit.Description
                 : L["{0} of {1} m² in {2}, {3}.", Model.Unit.UnitType.Label(), Model.Unit.Area.ToString("0"), Model.ProjectName, Model.BuildingName].Value)</p>
 
-            @if (User.IsInRole(Roles.Customer))
+            @if (User.IsCustomer())
             {
                 <div class="row mt-3">
                     @if (Model.CanBookVisit)
@@ -248,7 +248,7 @@
         <div class="card">
             <h2 class="card-title">@L["Interested in this unit?"]</h2>
             <p class="card-sub">@L["A sales agent will call you. Your interest is added to your lead automatically."]</p>
-            @if (User.IsInRole(Roles.Customer))
+            @if (User.IsCustomer())
             {
                 <a class="btn btn-primary" asp-controller="Visits" asp-action="Book" asp-route-unitId="@Model.Unit.Id">@L["Book a visit"]</a>
             }

@@ -1,11 +1,11 @@
-@model UnitCardViewModel
+﻿@model UnitCardViewModel
 <div class="unit-card">
     <div class="unit-media">
         <a asp-controller="Units" asp-action="Details" asp-route-id="@Model.Id">
             <img src="@(Model.CoverImageUrl ?? "/img/unit-placeholder-1.svg")" alt="@Model.ProjectName unit @Model.UnitNumber" loading="lazy" />
         </a>
         <span class="@Ui.StatusClass(Model.Status)">@Model.Status.Label()</span>
-        @if (User.IsInRole(Roles.Customer))
+        @if (User.IsCustomer())
         {
             <form asp-controller="Favorites" asp-action="Toggle" method="post">
                 @Html.AntiForgeryToken()
@@ -31,7 +31,7 @@
         </div>
         <div class="row" style="margin-top:10px">
             <a class="btn btn-outline btn-sm" asp-controller="Units" asp-action="Details" asp-route-id="@Model.Id">@L["View unit"]</a>
-            @if (User.IsInRole(Roles.Customer))
+            @if (User.IsCustomer())
             {
                 <form asp-controller="Units" asp-action="AddToCompare" method="post">
                     @Html.AntiForgeryToken()

@@ -1,7 +1,8 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Makany.Domain.Entities;
 using Makany.Domain.Enums;
+using Makany.Web.Resources;
 using Makany.Web.ViewModels.Common;
 
 namespace Makany.Web.ViewModels.Admin;
@@ -106,16 +107,19 @@ public class PaymentPlanFormViewModel
     [Required(ErrorMessage = "The {0} field is required."), StringLength(80)]
     public string Name { get; set; } = string.Empty;
 
-    [Range(0, 100), Display(Name = "Down payment %")]
+    [Range(0, 100, ErrorMessageResourceType = typeof(ValidationMessages),
+        ErrorMessageResourceName = nameof(ValidationMessages.DownPaymentRange)), Display(Name = "Down payment %")]
     public decimal DownPaymentPercent { get; set; } = 10;
 
-    [Range(1, 30)]
+    [Range(1, 30, ErrorMessageResourceType = typeof(ValidationMessages),
+        ErrorMessageResourceName = nameof(ValidationMessages.YearsRange))]
     public int Years { get; set; } = 8;
 
     [Display(Name = "Installment frequency")]
     public InstallmentFrequency Frequency { get; set; } = InstallmentFrequency.Monthly;
 
-    [Range(0, 100), Display(Name = "Annual interest rate %")]
+    [Range(0, 100, ErrorMessageResourceType = typeof(ValidationMessages),
+        ErrorMessageResourceName = nameof(ValidationMessages.InterestRange)), Display(Name = "Annual interest rate %")]
     public decimal AnnualInterestRate { get; set; }
 
     public string? UnitName { get; set; }
@@ -207,6 +211,7 @@ public class UserRowViewModel
     public string Email { get; set; } = string.Empty;
     public string PhoneNumber { get; set; } = string.Empty;
     public string Role { get; set; } = string.Empty;
+    public List<string> Roles { get; set; } = new();
     public bool IsActive { get; set; }
     public DateTime CreatedAt { get; set; }
     public int LeadCount { get; set; }

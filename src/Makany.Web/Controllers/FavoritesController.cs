@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -12,7 +12,7 @@ using Makany.Web.Resources;
 namespace Makany.Web.Controllers;
 
 /// <summary>Favorites are a customer-only feature (FR-21, role matrix).</summary>
-[Authorize(Roles = Roles.Customer)]
+[Authorize(Policy = Policies.CustomerOnly)]
 public class FavoritesController : Controller
 {
     private readonly MakanyDbContext _db;
