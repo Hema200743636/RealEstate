@@ -10,11 +10,35 @@
     // 1. Payment calculator (FR-20) - posts the form and fills the result block.
     var calcForm = document.getElementById('calc-form');
     if (calcForm) {
+        var calcBox = document.getElementById('calc-result');
+        var calcError = document.getElementById('calc-error');
+        var invalidLabel = calcForm.getAttribute('data-invalid-label') || 'Could not calculate. Check the values and try again.';
+
+        var clearCalc = function () {
+            if (calcBox) { calcBox.hidden = true; }
+            ['calc-installment', 'calc-down', 'calc-remaining'].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el) { el.textContent = '-'; }
+            });
+        };
+
+        // A refused calculation shows the message and clears the old numbers, so nothing stale stays on screen.
+        var showCalcError = function (message) {
+            clearCalc();
+            if (calcError) {
+                calcError.textContent = message || invalidLabel;
+                calcError.hidden = false;
+            }
+        };
+
         calcForm.addEventListener('submit', function (event) {
             event.preventDefault();
             var url = calcForm.getAttribute('data-calc-url');
             var token = calcForm.querySelector('input[name="__RequestVerificationToken"]');
             var body = new URLSearchParams(new FormData(calcForm));
+
+            clearCalc();
+            if (calcError) { calcError.hidden = true; }
 
             fetch(url, {
                 method: 'POST',
@@ -33,7 +57,6 @@
                     return response.json();
                 })
                 .then(function (result) {
-                    var box = document.getElementById('calc-result');
                     var installment = document.getElementById('calc-installment');
                     var down = document.getElementById('calc-down');
                     var remaining = document.getElementById('calc-remaining');
@@ -46,17 +69,13 @@
                     }
                     if (down) { down.textContent = money(result.downPayment); }
                     if (remaining) { remaining.textContent = money(result.remainingBalance); }
-                    if (box) { box.hidden = false; }
+                    if (calcBox) { calcBox.hidden = false; }
                 })
                 .catch(function (error) {
-                    var box = document.getElementById('calc-result');
-                    var installment = document.getElementById('calc-installment');
-                    if (installment) {
-                        installment.textContent = (error && error.message && error.message !== 'bad response')
-                            ? error.message
-                            : 'Could not calculate. Check the values and try again.';
-                    }
-                    if (box) { box.hidden = false; }
+                    var message = (error && error.message && error.message !== 'bad response')
+                        ? error.message
+                        : invalidLabel;
+                    showCalcError(message);
                 });
         });
     }

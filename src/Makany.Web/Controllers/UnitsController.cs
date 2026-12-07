@@ -109,11 +109,27 @@ public class UnitsController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Calculate(CalculatorInput input)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(new { error = "Enter a valid price, down payment and duration." });
+        // Every rule is checked here too, so a value the browser lets through (0 years, a cleared
+        // field) is refused with a visible message instead of producing a made-up result.
+        var errors = new List<string>();
+        if (input.Price <= 0 || input.Price > 1_000_000_000 || HasModelError(nameof(input.Price)))
+            errors.Add(Strings.Get("Enter a unit price greater than 0."));
+        if (input.DownPaymentPercent < 0 || input.DownPaymentPercent > 100 || HasModelError(nameof(input.DownPaymentPercent)))
+            errors.Add(Strings.Get("The down payment must be between 0 and 100%."));
+        if (input.Years < 1 || input.Years > 30 || HasModelError(nameof(input.Years)))
+            errors.Add(Strings.Get("Choose a number of years between 1 and 30."));
+        if (input.AnnualInterestRate < 0 || input.AnnualInterestRate > 100 || HasModelError(nameof(input.AnnualInterestRate)))
+            errors.Add(Strings.Get("The annual interest rate must be between 0 and 100%."));
+
+        if (errors.Count > 0)
+            return BadRequest(new { error = string.Join(" ", errors) });
 
         return Json(_calculator.Calculate(input));
     }
+
+    /// <summary>True when binding already recorded an error for this field (an empty value, for example).</summary>
+    private bool HasModelError(string key) =>
+        ModelState.TryGetValue(key, out var entry) && entry!.Errors.Count > 0;
 
     /// <summary>FR-22: side-by-side comparison of 2 to 4 units. Customer-only (role matrix).</summary>
     [Authorize(Roles = Roles.Customer)]

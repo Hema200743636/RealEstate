@@ -5,7 +5,7 @@
 }
 <div class="grid grid-sidebar">
     <div class="card">
-        <form method="post" asp-action="Book" class="stack" id="visit-form" data-units-url="@Url.Action("UnitsForProject", "Visits")">
+        <form method="post" asp-action="Book" class="stack" id="visit-form" novalidate data-units-url="@Url.Action("UnitsForProject", "Visits")">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             @if (!string.IsNullOrEmpty(Model.UnitName))
             {

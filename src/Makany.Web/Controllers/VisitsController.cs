@@ -62,9 +62,14 @@ public class VisitsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Book(VisitBookingViewModel model, CancellationToken ct)
     {
-        // A required field left empty must never create a visit.
-        if (model.ProjectId <= 0)
-            ModelState.AddModelError(nameof(model.ProjectId), Strings.Get("Choose a project."));
+        // A required field left empty must never create a visit, and the message under the field
+        // must be ours instead of the framework's "The value '' is invalid." conversion text.
+        if (model.ProjectId <= 0 || HasModelError(nameof(model.ProjectId)))
+            RequireField(nameof(model.ProjectId), "Choose a project.");
+        if (HasModelError(nameof(model.VisitDate)))
+            RequireField(nameof(model.VisitDate), "Choose a date.");
+        if (HasModelError(nameof(model.VisitTime)))
+            RequireField(nameof(model.VisitTime), "Choose a time.");
 
         if (!ModelState.IsValid)
         {
@@ -160,6 +165,25 @@ public class VisitsController : Controller
                 : $"{u.UnitType.Label()} {u.UnitNumber} - {Ui.Area(u.Area)} - {u.Status.Label()}",
             disabled = u.Status != UnitStatus.Available
         }).ToList());
+    }
+
+    /// <summary>True when binding already recorded an error for this field (an empty value, for example).</summary>
+    private bool HasModelError(string key) =>
+        ModelState.TryGetValue(key, out var entry) && entry!.Errors.Count > 0;
+
+    /// <summary>
+    /// Replaces the framework's binding message for an empty required field with our own text,
+    /// keeping whatever the customer typed in the field.
+    /// </summary>
+    private void RequireField(string key, string message)
+    {
+        var hasEntry = ModelState.TryGetValue(key, out var entry);
+        var raw = hasEntry ? entry!.RawValue : null;
+        var attempted = hasEntry ? entry!.AttemptedValue : null;
+        ModelState.Remove(key);
+        if (hasEntry)
+            ModelState.SetModelValue(key, raw, attempted);
+        ModelState.AddModelError(key, Strings.Get(message));
     }
 
     private async Task FillBookingListsAsync(VisitBookingViewModel vm, int? unitId, int? projectId, CancellationToken ct)
