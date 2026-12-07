@@ -1192,9 +1192,6 @@
   <data name="Once a sales agent closes your request you can rate them here." xml:space="preserve">
     <value>بعد أن يُغلق مندوب المبيعات طلبك يمكنك تقييمه هنا.</value>
   </data>
-  <data name="Only available units are listed. Reserved and sold units cannot be visited." xml:space="preserve">
-    <value>تُعرض الوحدات المتاحة فقط، ولا يمكن زيارة الوحدات المحجوزة أو المبيعة.</value>
-  </data>
   <data name="Open" xml:space="preserve">
     <value>فتح</value>
   </data>
@@ -2403,5 +2400,8 @@
   </data>
   <data name="Choose a time." xml:space="preserve">
     <value>اختر وقتًا.</value>
+  </data>
+  <data name="Reserved and sold units are shown greyed out and cannot be picked." xml:space="preserve">
+    <value>الوحدات المحجوزة والمباعة تظهر باهتة ولا يمكن اختيارها.</value>
   </data>
 </root>

@@ -26,7 +26,7 @@
                 <select asp-for="UnitId" asp-items="Model.Units" class="form-control" id="unit-select">
                     <option value="">@L["General visit (no specific unit)"]</option>
                 </select>
-                <div class="hint">@L["Only available units are listed. Reserved and sold units cannot be visited."]</div>
+                <div class="hint">@L["Reserved and sold units are shown greyed out and cannot be picked."]</div>
             </div>
             <div class="grid grid-2" style="gap:12px">
                 <div>
